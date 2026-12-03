@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {chromium} from 'playwright';
+const dist=resolve('dist');
+const prefix='/kotoba-no-tatsujin/';
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json'};
+const server=createServer(async(req,res)=>{
+ try{
+  const u=new URL(req.url,'http://localhost');
+  if(!u.pathname.startsWith(prefix)){res.writeHead(404);res.end();return}
+  const file=resolve(dist,decodeURIComponent(u.pathname.slice(prefix.length)||'index.html'));
+  if(!file.startsWith(dist+sep)){res.writeHead(403);res.end();return}
+  const body=await readFile(file);
+  res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(body);
+ }catch{res.writeHead(404);res.end()}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+let browser;
+try{
+ browser=await chromium.launch({headless:true});
+ const base='http://127.0.0.1:'+server.address().port+prefix;
+ for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+  const context=await browser.newContext({viewport,serviceWorkers:'block'});
+  const page=await context.newPage();
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(r.status()+' '+r.url())});
+  for(const [route,heading] of [['home','ことばを知る。'],['dictionary','ことば図鑑'],['quiz','ことばクイズ'],['print','プリント工房'],['exam','ことば検定'],['records','学習の記録'],['ehon','ことばのえほん'],['cards','カード工房'],['games','ことば遊び']]){
+   await page.goto(base+'#/'+route,{waitUntil:'networkidle'});
+   await page.locator('main h1').filter({hasText:heading}).waitFor({state:'visible'});
+   assert.equal(await page.locator('#startup').count(),0,'startup shell did not mount');
+   assert.equal(await page.getByText('画面の表示中にエラーが発生しました。',{exact:false}).count(),0);
+  }
+  await page.goto(base+'#/quiz');
+  await page.getByRole('button',{name:/すべてのことば/}).click();
+  await page.getByRole('button',{name:/すべてのレベル/}).click();
+  await page.getByRole('button',{name:/意味から言葉を選ぶ/}).click();
+  await page.getByRole('button',{name:/5問/}).click();
+  await page.locator('.quiz-option').first().click();
+  await page.locator('.quiz-feedback').waitFor({state:'visible'});
+  assert.deepEqual(errors,[],'browser errors '+JSON.stringify(errors));
+  await context.close();
+  console.log('Browser smoke test passed at '+viewport.width+'x'+viewport.height);
+ }
+}finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}

@@ -39,3 +39,6 @@
 
 ## 0.8.0 — Phase 04〜08 開発版
 プリント工房・練習検定・学習記録・復習・幼児向け絵本/カード工房・応用ゲームを追加。図鑑221語、挿絵付き70語、絵本196枚。開発目標1500語・300カードには未到達。詳細は [開発状況](docs/STATUS.md) を参照。販売用カードは [note準備資料](products/note/README.md) を参照。全機能は試用版であり、教材の内容・実機・印刷の確認が残っている。
+
+## 0.8.1 — 公開時の白画面対策
+GitHub Pages は開発用 index.html / TSX を直接配信せず、GitHub Actions のビルド済み dist を公開する。Settings → Pages → Build and deployment → Source を GitHub Actions に設定する（main をそのまま配信する方式は不可）。自動ワークフローは npm test、ビルド、静的配信物検査、Chromium で PC/スマホサイズの主要画面起動とクイズ操作を確認してから Pages にデプロイする。起動時・描画時のエラー画面を追加し、学習記録の削除はしない。

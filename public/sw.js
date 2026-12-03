@@ -1,7 +1,7 @@
 /* アプリ内の静的資産だけをキャッシュする。別アプリの保存領域には触れない。 */
 const scope = new URL(self.registration.scope);
 const prefix = 'kotoba-tatsujin-' + scope.pathname + '-';
-const cacheName = prefix + 'v8';
+const cacheName = prefix + 'v9';
 const within = url => url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
@@ -12,6 +12,7 @@ self.addEventListener('install', event => {
     await cache.addAll([...new Set([...catalog,...ehon])].map(path=>new URL(path,scope).href));
     const html = await (await cache.match(new URL('./index.html',scope).href)).text();
     const assets = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>new URL(m[1],scope)).filter(u=>within(u)&&u.pathname.startsWith(scope.pathname+'assets/')).map(u=>u.href);
+    if(!assets.some(url=>url.endsWith('.js')))throw new Error('compiled app missing; do not cache a development page');
     await cache.addAll([...new Set(assets)]);
   })());
 });
