@@ -10,7 +10,8 @@
     "example": "料理が得意な父も今日は焦がしてしまった。猿も木から落ちるというものだ。",
     "origin": null,
     "synonyms": [
-      "弘法にも筆の誤り"
+      "弘法にも筆の誤り",
+      "河童の川流れ"
     ],
     "antonyms": [],
     "tags": [
@@ -125,7 +126,9 @@
     "easyMeaning": "なんどころんでも、また立ちあがること。",
     "example": "七転八起の精神で、失敗しても挑戦を続けた。",
     "origin": null,
-    "synonyms": [],
+    "synonyms": [
+      "捲土重来"
+    ],
     "antonyms": [],
     "tags": [
       "努力"
@@ -267,6 +270,1351 @@
       "身体",
       "会話"
     ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0005",
+    "category": "proverb",
+    "level": 1,
+    "word": "石の上にも三年",
+    "reading": "いしのうえにもさんねん",
+    "meaning": "辛いことでも根気よく続ければ、やがて成果が得られる。",
+    "easyMeaning": "つらくても、こつこつ続けると力になる。",
+    "example": "石の上にも三年だと思って練習を続けた。",
+    "tags": [
+      "努力",
+      "時間"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0006",
+    "category": "proverb",
+    "level": 1,
+    "word": "ちりも積もれば山となる",
+    "reading": "ちりもつもればやまとなる",
+    "meaning": "小さなものでも積み重なると大きなものになる。",
+    "easyMeaning": "少しずつ集めると、大きくなるよ。",
+    "example": "少額の貯金でも、ちりも積もれば山となる。",
+    "tags": [
+      "努力",
+      "積み重ね"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0007",
+    "category": "proverb",
+    "level": 1,
+    "word": "鬼に金棒",
+    "reading": "おににかなぼう",
+    "meaning": "もともと強い者に力が加わり、いっそう強くなること。",
+    "easyMeaning": "強い人がもっと強くなること。",
+    "example": "強いチームに名選手が加われば鬼に金棒だ。",
+    "tags": [
+      "強さ",
+      "道具"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0008",
+    "category": "proverb",
+    "level": 1,
+    "word": "笑う門には福来る",
+    "reading": "わらうかどにはふくきたる",
+    "meaning": "明るく笑顔の絶えない家には幸せがやってくるということ。",
+    "easyMeaning": "笑顔でいると、幸せがやってくるよ。",
+    "example": "笑う門には福来ると言って家族で笑い合った。",
+    "tags": [
+      "幸福",
+      "家族"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0009",
+    "category": "proverb",
+    "level": 2,
+    "word": "二兎を追う者は一兎をも得ず",
+    "reading": "にとをおうものはいっとをもえず",
+    "meaning": "二つのものを同時に欲張り、結局どちらも得られないこと。",
+    "easyMeaning": "二つとも欲しがって、どちらも手に入らないこと。",
+    "example": "二兎を追う者は一兎をも得ず。まず一つの課題に集中しよう。",
+    "tags": [
+      "動物",
+      "欲張り"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0010",
+    "category": "proverb",
+    "level": 2,
+    "word": "井の中の蛙大海を知らず",
+    "reading": "いのなかのかわずたいかいをしらず",
+    "meaning": "狭い世界のことしか知らず、広い世界に気づかないこと。",
+    "easyMeaning": "自分の周りだけを知って、広い世界を知らないこと。",
+    "example": "他の学校を訪れ、井の中の蛙大海を知らずだったと気づいた。",
+    "tags": [
+      "動物",
+      "視点"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0011",
+    "category": "proverb",
+    "level": 2,
+    "word": "雨降って地固まる",
+    "reading": "あめふってじかたまる",
+    "meaning": "もめ事や困難の後、かえって以前よりよい状態になること。",
+    "easyMeaning": "もめた後に、前より仲よくなることもある。",
+    "example": "話し合いで仲直りし、雨降って地固まる結果となった。",
+    "tags": [
+      "人間関係",
+      "困難"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0012",
+    "category": "proverb",
+    "level": 2,
+    "word": "転ばぬ先の杖",
+    "reading": "ころばぬさきのつえ",
+    "meaning": "失敗する前に、あらかじめ用心や準備をしておくこと。",
+    "easyMeaning": "失敗する前に準備すること。",
+    "example": "転ばぬ先の杖として資料の予備を作った。",
+    "tags": [
+      "準備",
+      "安全"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0013",
+    "category": "proverb",
+    "level": 2,
+    "word": "善は急げ",
+    "reading": "ぜんはいそげ",
+    "meaning": "よいことはためらわず早く実行するのがよい。",
+    "easyMeaning": "よいことはすぐに始めよう。",
+    "example": "善は急げと、すぐに手伝いを申し出た。",
+    "tags": [
+      "行動",
+      "親切"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0014",
+    "category": "proverb",
+    "level": 2,
+    "word": "弘法にも筆の誤り",
+    "reading": "こうぼうにもふでのあやまり",
+    "meaning": "その道の名人でも失敗することがある。",
+    "easyMeaning": "名人でも間違えることがあるよ。",
+    "example": "達筆な先生も字を間違えた。弘法にも筆の誤りだ。",
+    "tags": [
+      "失敗",
+      "書道"
+    ],
+    "origin": null,
+    "synonyms": [
+      "猿も木から落ちる",
+      "河童の川流れ"
+    ],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0015",
+    "category": "proverb",
+    "level": 2,
+    "word": "能ある鷹は爪を隠す",
+    "reading": "のうあるたかはつめをかくす",
+    "meaning": "本当に実力がある人はむやみにそれを見せびらかさない。",
+    "easyMeaning": "力がある人は自慢ばかりしない。",
+    "example": "彼は実績を自慢しない。能ある鷹は爪を隠すということだ。",
+    "tags": [
+      "動物",
+      "謙虚"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0016",
+    "category": "proverb",
+    "level": 2,
+    "word": "馬の耳に念仏",
+    "reading": "うまのみみにねんぶつ",
+    "meaning": "言い聞かせても、聞く気がなく効果がないこと。",
+    "easyMeaning": "何度言っても聞く気がないと役に立たない。",
+    "example": "何度注意しても聞かず、馬の耳に念仏だ。",
+    "tags": [
+      "動物",
+      "助言"
+    ],
+    "origin": null,
+    "synonyms": [
+      "糠に釘"
+    ],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0017",
+    "category": "proverb",
+    "level": 2,
+    "word": "猫に小判",
+    "reading": "ねこにこばん",
+    "meaning": "価値が分からない人に貴重なものを与えても役立たないこと。",
+    "easyMeaning": "よさが分からない人に大切なものをあげても生かせないこと。",
+    "example": "使い方を知らずに高価な道具を持っても猫に小判だ。",
+    "tags": [
+      "動物",
+      "価値"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0018",
+    "category": "proverb",
+    "level": 3,
+    "word": "河童の川流れ",
+    "reading": "かっぱのかわながれ",
+    "meaning": "得意なことでも、ときには失敗すること。",
+    "easyMeaning": "得意なことでも失敗することがある。",
+    "example": "泳ぎの名人が流された。河童の川流れだ。",
+    "tags": [
+      "動物",
+      "失敗"
+    ],
+    "origin": null,
+    "synonyms": [
+      "猿も木から落ちる",
+      "弘法にも筆の誤り"
+    ],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0019",
+    "category": "proverb",
+    "level": 3,
+    "word": "口は災いの元",
+    "reading": "くちはわざわいのもと",
+    "meaning": "不用意な発言が思わぬトラブルの原因になること。",
+    "easyMeaning": "考えずに話すと困ったことになるよ。",
+    "example": "口は災いの元だから、確かめてから話そう。",
+    "tags": [
+      "会話",
+      "注意"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0020",
+    "category": "proverb",
+    "level": 3,
+    "word": "人の振り見て我が振り直せ",
+    "reading": "ひとのふりみてわがふりなおせ",
+    "meaning": "他人の行動を見て、自分の行動のよしあしも考え直すこと。",
+    "easyMeaning": "ほかの人の行いを見て、自分の行いも見直そう。",
+    "example": "人の振り見て我が振り直せと、自分の態度を反省した。",
+    "tags": [
+      "反省",
+      "行動"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0021",
+    "category": "proverb",
+    "level": 3,
+    "word": "灯台下暗し",
+    "reading": "とうだいもとくらし",
+    "meaning": "身近なことはかえって気づきにくいこと。",
+    "easyMeaning": "すぐ近くにあるものほど気づかないことがある。",
+    "example": "探していた鍵が机の上にあった。灯台下暗しだ。",
+    "tags": [
+      "発見",
+      "視点"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0022",
+    "category": "proverb",
+    "level": 3,
+    "word": "百聞は一見にしかず",
+    "reading": "ひゃくぶんはいっけんにしかず",
+    "meaning": "何度も話を聞くより、一度自分で見る方がよく分かる。",
+    "easyMeaning": "何回も聞くより、一度見るとよく分かるよ。",
+    "example": "百聞は一見にしかずと思い、工場を見学した。",
+    "tags": [
+      "観察",
+      "学習"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0023",
+    "category": "proverb",
+    "level": 3,
+    "word": "捕らぬ狸の皮算用",
+    "reading": "とらぬたぬきのかわざんよう",
+    "meaning": "まだ手に入れていない利益を当てにして計画すること。",
+    "easyMeaning": "まだ手に入らないものを、もう手に入れたように考えること。",
+    "example": "賞金をもらう前から買い物を決めるのは捕らぬ狸の皮算用だ。",
+    "tags": [
+      "動物",
+      "計画"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0024",
+    "category": "proverb",
+    "level": 3,
+    "word": "覆水盆に返らず",
+    "reading": "ふくすいぼんにかえらず",
+    "meaning": "一度起きてしまったことは元の状態には戻せないこと。",
+    "easyMeaning": "一度してしまったことは元に戻せないことがある。",
+    "example": "不注意で消した記録は取り戻せず、覆水盆に返らずだ。",
+    "tags": [
+      "後悔",
+      "注意"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0025",
+    "category": "proverb",
+    "level": 3,
+    "word": "後悔先に立たず",
+    "reading": "こうかいさきにたたず",
+    "meaning": "事が終わってから悔やんでも手遅れであること。",
+    "easyMeaning": "終わってからしまったと思っても遅いことがある。",
+    "example": "後悔先に立たずだから、提出前に確認しよう。",
+    "tags": [
+      "後悔",
+      "準備"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0026",
+    "category": "proverb",
+    "level": 4,
+    "word": "餅は餅屋",
+    "reading": "もちはもちや",
+    "meaning": "物事はその道の専門家に任せるのがよい。",
+    "easyMeaning": "得意な人に任せるとうまくいくよ。",
+    "example": "修理は餅は餅屋と、専門業者に依頼した。",
+    "tags": [
+      "専門",
+      "仕事"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0027",
+    "category": "proverb",
+    "level": 4,
+    "word": "海老で鯛を釣る",
+    "reading": "えびでたいをつる",
+    "meaning": "少ない元手で大きな利益を得ること。",
+    "easyMeaning": "少しのもので、大きなものを手に入れること。",
+    "example": "小さな贈り物で立派な品をもらい、海老で鯛を釣ったようだ。",
+    "tags": [
+      "動物",
+      "利益"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0028",
+    "category": "proverb",
+    "level": 4,
+    "word": "鶴の一声",
+    "reading": "つるのひとこえ",
+    "meaning": "権威のある人の一言で議論などが決まること。",
+    "easyMeaning": "力のある人の一言でみんなの意見が決まること。",
+    "example": "会長の鶴の一声で方針が決まった。",
+    "tags": [
+      "動物",
+      "判断"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0029",
+    "category": "proverb",
+    "level": 4,
+    "word": "瓢箪から駒",
+    "reading": "ひょうたんからこま",
+    "meaning": "思いがけないことや、あり得ないようなことが実際に起こること。",
+    "easyMeaning": "思ってもいないことが本当になること。",
+    "example": "冗談で出した企画が採用された。瓢箪から駒だ。",
+    "tags": [
+      "意外",
+      "動物"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0030",
+    "category": "proverb",
+    "level": 4,
+    "word": "糠に釘",
+    "reading": "ぬかにくぎ",
+    "meaning": "手応えがなく、働きかけても効き目がないこと。",
+    "easyMeaning": "何をしても手応えがないこと。",
+    "example": "何度忠告しても変化がなく、糠に釘だった。",
+    "tags": [
+      "助言",
+      "道具"
+    ],
+    "origin": null,
+    "synonyms": [
+      "馬の耳に念仏"
+    ],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0005",
+    "category": "yoji",
+    "level": 1,
+    "word": "一生懸命",
+    "reading": "いっしょうけんめい",
+    "meaning": "物事に全力で取り組むこと。",
+    "easyMeaning": "できる限りの力を出すこと。",
+    "example": "運動会に向けて一生懸命練習した。",
+    "tags": [
+      "努力"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0006",
+    "category": "yoji",
+    "level": 1,
+    "word": "以心伝心",
+    "reading": "いしんでんしん",
+    "meaning": "言葉で説明しなくても互いの気持ちや考えが通じ合うこと。",
+    "easyMeaning": "言わなくても気持ちが通じること。",
+    "example": "二人は以心伝心で同じ案を思いついた。",
+    "tags": [
+      "人間関係",
+      "心"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0007",
+    "category": "yoji",
+    "level": 1,
+    "word": "十人十色",
+    "reading": "じゅうにんといろ",
+    "meaning": "人によって考えや好みがそれぞれ違うこと。",
+    "easyMeaning": "人によって好きなものや考えが違うこと。",
+    "example": "好きな色は十人十色だ。",
+    "tags": [
+      "個性",
+      "色"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0008",
+    "category": "yoji",
+    "level": 1,
+    "word": "一期一会",
+    "reading": "いちごいちえ",
+    "meaning": "一生に一度かもしれない出会いを大切にすること。",
+    "easyMeaning": "出会いを大切にしようということ。",
+    "example": "旅先での出会いを一期一会と思い大切にした。",
+    "tags": [
+      "出会い",
+      "人間関係"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0009",
+    "category": "yoji",
+    "level": 2,
+    "word": "自業自得",
+    "reading": "じごうじとく",
+    "meaning": "自分のした行いの結果を自分が受けること。悪い結果について使うことが多い。",
+    "easyMeaning": "自分のしたことの結果が自分に返ってくること。",
+    "example": "練習を怠って試合で負けたのは自業自得だ。",
+    "tags": [
+      "責任",
+      "行動"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0010",
+    "category": "yoji",
+    "level": 2,
+    "word": "異口同音",
+    "reading": "いくどうおん",
+    "meaning": "多くの人が口をそろえて同じことを言うこと。",
+    "easyMeaning": "みんなが同じことを言うこと。",
+    "example": "見学した児童は異口同音に楽しかったと言った。",
+    "tags": [
+      "会話",
+      "一致"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0011",
+    "category": "yoji",
+    "level": 2,
+    "word": "切磋琢磨",
+    "reading": "せっさたくま",
+    "meaning": "互いに励まし合い、競い合いながら能力を高めること。",
+    "easyMeaning": "仲間と一緒に力を伸ばすこと。",
+    "example": "友達と切磋琢磨して記録を伸ばした。",
+    "tags": [
+      "努力",
+      "仲間"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0012",
+    "category": "yoji",
+    "level": 2,
+    "word": "試行錯誤",
+    "reading": "しこうさくご",
+    "meaning": "いろいろ試して失敗や修正を重ねながら解決方法を探すこと。",
+    "easyMeaning": "何度も試してよい方法を見つけること。",
+    "example": "試行錯誤しながら模型を完成させた。",
+    "tags": [
+      "工夫",
+      "学習"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0013",
+    "category": "yoji",
+    "level": 3,
+    "word": "起死回生",
+    "reading": "きしかいせい",
+    "meaning": "絶望的な状態から立ち直り、危機を切り抜けること。",
+    "easyMeaning": "もうだめだと思うところから立ち直ること。",
+    "example": "最後の得点が起死回生の一打となった。",
+    "tags": [
+      "困難",
+      "逆転"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0014",
+    "category": "yoji",
+    "level": 3,
+    "word": "優柔不断",
+    "reading": "ゆうじゅうふだん",
+    "meaning": "なかなか決断できず迷ってばかりいること。",
+    "easyMeaning": "なかなか決められないこと。",
+    "example": "優柔不断で注文する料理を決められなかった。",
+    "tags": [
+      "判断",
+      "迷い"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0015",
+    "category": "yoji",
+    "level": 3,
+    "word": "大器晩成",
+    "reading": "たいきばんせい",
+    "meaning": "大人物は長い時間をかけて成長し、遅れて大成することがある。",
+    "easyMeaning": "時間をかけて大きく成長すること。",
+    "example": "焦らず努力を続けよう。大器晩成という言葉もある。",
+    "tags": [
+      "成長",
+      "努力"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0016",
+    "category": "yoji",
+    "level": 3,
+    "word": "画竜点睛",
+    "reading": "がりょうてんせい",
+    "meaning": "物事を完成させるための最後の大切な仕上げ。",
+    "easyMeaning": "最後の大切な仕上げ。",
+    "example": "この装飾が作品の画竜点睛となった。",
+    "tags": [
+      "完成",
+      "故事成語"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0017",
+    "category": "yoji",
+    "level": 4,
+    "word": "呉越同舟",
+    "reading": "ごえつどうしゅう",
+    "meaning": "仲の悪い者同士が同じ場所や状況にいること。共通の危機では協力することもある。",
+    "easyMeaning": "仲の悪い人が同じ場所にいて、協力することもある。",
+    "example": "ライバル企業が同じ事業に参加し、呉越同舟となった。",
+    "tags": [
+      "人間関係",
+      "故事成語"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0018",
+    "category": "yoji",
+    "level": 4,
+    "word": "捲土重来",
+    "reading": "けんどちょうらい",
+    "meaning": "一度失敗した者が勢いを取り戻して再び挑戦すること。",
+    "easyMeaning": "一度負けても力をつけてまた挑戦すること。",
+    "example": "敗戦したチームは捲土重来を期した。",
+    "tags": [
+      "努力",
+      "再挑戦"
+    ],
+    "origin": null,
+    "synonyms": [
+      "七転八起"
+    ],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0019",
+    "category": "yoji",
+    "level": 4,
+    "word": "付和雷同",
+    "reading": "ふわらいどう",
+    "meaning": "自分の意見を持たず、他人の意見に軽々しく同調すること。",
+    "easyMeaning": "自分で考えずほかの人に合わせること。",
+    "example": "付和雷同せず、自分で確かめて判断しよう。",
+    "tags": [
+      "判断",
+      "会話"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0020",
+    "category": "yoji",
+    "level": 4,
+    "word": "泰然自若",
+    "reading": "たいぜんじじゃく",
+    "meaning": "何が起きても落ち着いていて慌てない様子。",
+    "easyMeaning": "何があっても落ち着いている様子。",
+    "example": "突然の変更にも彼は泰然自若としていた。",
+    "tags": [
+      "心",
+      "冷静"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0005",
+    "category": "idiom",
+    "level": 1,
+    "word": "目が回る",
+    "reading": "めがまわる",
+    "meaning": "非常に忙しく落ち着く暇もない様子。",
+    "easyMeaning": "とても忙しいこと。",
+    "example": "行事の準備で目が回るほど忙しい。",
+    "tags": [
+      "身体",
+      "忙しさ"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0006",
+    "category": "idiom",
+    "level": 1,
+    "word": "胸を張る",
+    "reading": "むねをはる",
+    "meaning": "誇りや自信を持つ様子。",
+    "easyMeaning": "自信を持っていること。",
+    "example": "努力したことに胸を張ろう。",
+    "tags": [
+      "身体",
+      "自信"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0007",
+    "category": "idiom",
+    "level": 1,
+    "word": "手を焼く",
+    "reading": "てをやく",
+    "meaning": "扱いに困って苦労すること。",
+    "easyMeaning": "どうしたらいいか困ること。",
+    "example": "いたずらを繰り返す子犬に手を焼いている。",
+    "tags": [
+      "身体",
+      "困難"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0008",
+    "category": "idiom",
+    "level": 1,
+    "word": "足が出る",
+    "reading": "あしがでる",
+    "meaning": "使ったお金が予定の金額を超えること。",
+    "easyMeaning": "使えるお金よりたくさん使ってしまうこと。",
+    "example": "旅行の費用が予算から足が出た。",
+    "tags": [
+      "身体",
+      "お金"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0009",
+    "category": "idiom",
+    "level": 2,
+    "word": "口が軽い",
+    "reading": "くちがかるい",
+    "meaning": "秘密などをすぐ他人に話してしまう性質。",
+    "easyMeaning": "秘密をすぐ話してしまうこと。",
+    "example": "口が軽い人には秘密を話さない方がよい。",
+    "tags": [
+      "身体",
+      "会話"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0010",
+    "category": "idiom",
+    "level": 2,
+    "word": "肩の荷が下りる",
+    "reading": "かたのにがおりる",
+    "meaning": "重い責任や心配事から解放されて気が楽になること。",
+    "easyMeaning": "心配事がなくなってほっとすること。",
+    "example": "大役を終え、肩の荷が下りた。",
+    "tags": [
+      "身体",
+      "安心"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0011",
+    "category": "idiom",
+    "level": 2,
+    "word": "水に流す",
+    "reading": "みずにながす",
+    "meaning": "過去のもめ事などをなかったことにして関係を改めること。",
+    "easyMeaning": "前のもめ事を忘れてやり直すこと。",
+    "example": "今回の行き違いは水に流し、また協力しよう。",
+    "tags": [
+      "人間関係",
+      "和解"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0012",
+    "category": "idiom",
+    "level": 2,
+    "word": "顔が広い",
+    "reading": "かおがひろい",
+    "meaning": "知り合いが多く、人とのつながりが広いこと。",
+    "easyMeaning": "知っている人がたくさんいること。",
+    "example": "地域で顔が広い祖母に相談した。",
+    "tags": [
+      "身体",
+      "人間関係"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0013",
+    "category": "idiom",
+    "level": 3,
+    "word": "鼻が高い",
+    "reading": "はながたかい",
+    "meaning": "誇らしい気持ちになること。",
+    "easyMeaning": "誇らしい気持ちになること。",
+    "example": "娘が表彰されて鼻が高い。",
+    "tags": [
+      "身体",
+      "自信"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0014",
+    "category": "idiom",
+    "level": 3,
+    "word": "首を長くする",
+    "reading": "くびをながくする",
+    "meaning": "物事を待ち望むこと。",
+    "easyMeaning": "早く来ないかなと楽しみに待つこと。",
+    "example": "祖父は孫の帰省を首を長くして待っている。",
+    "tags": [
+      "身体",
+      "期待"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0015",
+    "category": "idiom",
+    "level": 3,
+    "word": "腕を磨く",
+    "reading": "うでをみがく",
+    "meaning": "練習や経験を重ねて技術を高めること。",
+    "easyMeaning": "練習してもっと上手になること。",
+    "example": "毎日演奏して腕を磨いている。",
+    "tags": [
+      "身体",
+      "努力"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0016",
+    "category": "idiom",
+    "level": 3,
+    "word": "目を光らせる",
+    "reading": "めをひからせる",
+    "meaning": "悪いことや間違いが起こらないよう注意深く見張ること。",
+    "easyMeaning": "間違いがないかよく見張ること。",
+    "example": "係員は危険な行為がないか目を光らせていた。",
+    "tags": [
+      "身体",
+      "注意"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0017",
+    "category": "idiom",
+    "level": 4,
+    "word": "歯に衣着せぬ",
+    "reading": "はにきぬきせぬ",
+    "meaning": "遠慮や取り繕いをせず思ったことを率直に言う様子。",
+    "easyMeaning": "思ったことを飾らずはっきり言うこと。",
+    "example": "歯に衣着せぬ意見が会議を活発にした。",
+    "tags": [
+      "身体",
+      "会話"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0018",
+    "category": "idiom",
+    "level": 4,
+    "word": "肝を冷やす",
+    "reading": "きもをひやす",
+    "meaning": "非常に恐ろしい思いをすること。",
+    "easyMeaning": "とても怖い思いをすること。",
+    "example": "車が急に飛び出してきて肝を冷やした。",
+    "tags": [
+      "身体",
+      "恐怖"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0019",
+    "category": "idiom",
+    "level": 4,
+    "word": "気を揉む",
+    "reading": "きをもむ",
+    "meaning": "心配して落ち着かず、やきもきすること。",
+    "easyMeaning": "心配でそわそわすること。",
+    "example": "連絡が来ないので気を揉んでいた。",
+    "tags": [
+      "心",
+      "心配"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0020",
+    "category": "idiom",
+    "level": 4,
+    "word": "足元を見る",
+    "reading": "あしもとをみる",
+    "meaning": "相手の弱い立場や困った事情につけ込むこと。",
+    "easyMeaning": "相手が困っていることを利用すること。",
+    "example": "急いでいると知って足元を見られた。",
+    "tags": [
+      "身体",
+      "交渉"
+    ],
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
     "images": {
       "literal": null,
       "situation": null
