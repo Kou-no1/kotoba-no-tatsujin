@@ -1170,49 +1170,49 @@
         "id": "proverbs-001",
         "word": "さるもきからおちる",
         "prompt": "じょうずな人でも失敗することがあるよ。",
-        "image": "illustrations/proverb-0001.svg",
+        "image": "illustrations/proverb-0001.webp",
         "alt": "さるもきからおちるを表した絵"
       },
       {
         "id": "proverbs-002",
         "word": "いそがばまわれ",
         "prompt": "急ぐときこそ安全な方法を選ぼう。",
-        "image": "illustrations/proverb-0002.svg",
+        "image": "illustrations/proverb-0002.webp",
         "alt": "いそがばまわれを表した絵"
       },
       {
         "id": "proverbs-003",
         "word": "いしのうえにもさんねん",
         "prompt": "こつこつ続けると力になるよ。",
-        "image": "illustrations/proverb-0005.svg",
+        "image": "illustrations/proverb-0005.webp",
         "alt": "いしのうえにもさんねんを表した絵"
       },
       {
         "id": "proverbs-004",
         "word": "ちりもつもればやまとなる",
         "prompt": "小さなものも積み重なると大きくなるよ。",
-        "image": "illustrations/proverb-0006.svg",
+        "image": "illustrations/proverb-0006.webp",
         "alt": "ちりもつもればやまとなるを表した絵"
       },
       {
         "id": "proverbs-005",
         "word": "おににかなぼう",
         "prompt": "強いものがもっと強くなること。",
-        "image": "illustrations/proverb-0007.svg",
+        "image": "illustrations/proverb-0007.webp",
         "alt": "おににかなぼうを表した絵"
       },
       {
         "id": "proverbs-006",
         "word": "わらうかどにはふくきたる",
         "prompt": "笑顔の絶えない家に幸せが来るという教え。",
-        "image": "illustrations/proverb-0008.svg",
+        "image": "illustrations/proverb-0008.webp",
         "alt": "わらうかどにはふくきたるを表した絵"
       },
       {
         "id": "proverbs-007",
         "word": "にとをおうものはいっとをもえず",
         "prompt": "二つ欲張るとどちらも手に入らないことがある。",
-        "image": "illustrations/proverb-0009.svg",
+        "image": "illustrations/proverb-0009.webp",
         "alt": "にとをおうものはいっとをもえずを表した絵"
       },
       {

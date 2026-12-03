@@ -19,12 +19,12 @@
       "失敗"
     ],
     "images": {
-      "literal": "illustrations/proverb-0001.svg",
+      "literal": "illustrations/proverb-0001.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "木の枝から落ちる猿。",
+    "imageAlt": "木の枝から落ち、驚いた表情を浮かべる猿。",
     "imageKind": "literal"
   },
   {
@@ -44,12 +44,12 @@
       "安全"
     ],
     "images": {
-      "literal": "illustrations/proverb-0002.svg",
+      "literal": "illustrations/proverb-0002.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "川を避けて橋のある安全な道を選ぶ人。",
+    "imageAlt": "流れの速い川を直接渡らず、安全な橋のある回り道を考える少年。",
     "imageKind": "literal"
   },
   {
@@ -70,11 +70,11 @@
     ],
     "images": {
       "literal": null,
-      "situation": "illustrations/proverb-0003.svg"
+      "situation": "illustrations/proverb-0003.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "荷物を持つ人を助け、あとで別の人から助けてもらう。",
+    "imageAlt": "荷物を運ぶお年寄りを助けた少年が、別の場面で落とした果物を拾ってもらう。",
     "imageKind": "situation"
   },
   {
@@ -94,12 +94,12 @@
       "判断"
     ],
     "images": {
-      "literal": "illustrations/proverb-0004.svg",
+      "literal": "illustrations/proverb-0004.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "目の前の木だけを見て後ろの森に気づかない人。",
+    "imageAlt": "虫眼鏡で目の前の木の幹に集中し、背後の広い森に気づかない少年。",
     "imageKind": "literal"
   },
   {
@@ -321,12 +321,12 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0005.svg",
+      "literal": "illustrations/proverb-0005.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "石の上に腰をおろして長い間待つ人。",
+    "imageAlt": "春夏秋冬が移り変わる中、石の上で辛抱強く座り続ける少年。",
     "imageKind": "literal"
   },
   {
@@ -348,12 +348,12 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0006.svg",
+      "literal": "illustrations/proverb-0006.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "小さな粒が集まって大きな山になる。",
+    "imageAlt": "少しずつ砂粒を加え、大きな山をつくる子供。",
     "imageKind": "literal"
   },
   {
@@ -373,12 +373,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0007.svg",
+      "literal": "illustrations/proverb-0007.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "鬼が大きな金棒を持っている。",
+    "imageAlt": "大きな金棒を肩にかつぐ、力強い赤鬼。",
     "imageKind": "literal"
   },
   {
@@ -398,12 +398,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0008.svg",
+      "literal": "illustrations/proverb-0008.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "家の前で笑う家族。",
+    "imageAlt": "日差しが入る家の中で明るく笑う家族。",
     "imageKind": "literal"
   },
   {
@@ -423,12 +423,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0009.svg",
+      "literal": "illustrations/proverb-0009.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "二羽のうさぎが左右に逃げる。",
+    "imageAlt": "左右へ逃げる二羽のうさぎを同時に追い、捕まえられない少年。",
     "imageKind": "literal"
   },
   {
@@ -448,12 +448,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0010.svg",
+      "literal": "illustrations/proverb-0010.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "井戸の中の蛙と、外に広がる海。",
+    "imageAlt": "石積みの井戸の中にいる蛙と、その外に広がる海。",
     "imageKind": "literal"
   },
   {
