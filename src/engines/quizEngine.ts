@@ -72,6 +72,7 @@ function similarEntries(bank:Bank,entry:Entry):Entry[]{
   return bank.entries.filter(e=>e.id!==entry.id&&entry.synonyms.includes(e.word));
 }
 function blankedWord(entry:Entry,card:PracticeCard):string{
+  if(!card.blank)return '';
   const i=entry.word.indexOf(card.blank);
   return i<0?'':entry.word.slice(0,i)+'□'.repeat(Array.from(card.blank).length)+entry.word.slice(i+card.blank.length);
 }
@@ -80,7 +81,7 @@ function availableTypes(bank:Bank,entry:Entry,card:PracticeCard):QuizType[]{
   const enough=others.length>=3;
   const types:QuizType[]=[];
   if(enough){
-    if(card.image&&getPicture(entry)&&others.filter(e=>getPicture(e)).length>=3)types.push('image-word','word-image');
+    if(card.image&&getPicture(entry)){types.push('image-word');if(others.filter(e=>getPicture(e)).length>=3)types.push('word-image')}
     if(others.filter(e=>e.meaning!==entry.meaning).length>=3)types.push('meaning-word','word-meaning');
     if(new Set(others.map(e=>e.reading).filter(r=>r!==entry.reading)).size>=3)types.push('reading');
     if(card.context&&!card.context.includes(entry.word))types.push('context');

@@ -13,8 +13,8 @@ function database():Promise<IDBDatabase>{
 }
 async function getDB():Promise<unknown>{const db=await database();try{return await new Promise((resolve,reject)=>{const r=db.transaction('state','readonly').objectStore('state').get('learning');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}finally{db.close()}}
 async function setDB(value:Learning):Promise<void>{const db=await database();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('state','readwrite');tx.objectStore('state').put(value,'learning');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}finally{db.close()}}
-function local():Learning{try{const v:unknown=JSON.parse(localStorage.getItem(key)||'null');return validLearning(v)?v:emptyLearning()}catch{return emptyLearning()}}
-async function read():Promise<Learning>{try{const v=await getDB();return validLearning(v)?v:local()}catch{return local()}}
+function local():Learning|null{try{const v:unknown=JSON.parse(localStorage.getItem(key)||'null');return validLearning(v)?v:null}catch{return null}}
+async function read():Promise<Learning>{const fallback=local();if(fallback)return fallback;try{const v=await getDB();return validLearning(v)?v:emptyLearning()}catch{return emptyLearning()}}
 export async function loadLearning():Promise<Learning>{await pending.catch(()=>undefined);return read()}
 export function updateLearning(change:(old:Learning)=>Learning):Promise<Learning>{
  const job=pending.catch(()=>undefined).then(async()=>{const next=change(await read());if(!validLearning(next))throw new Error('invalid learning record');try{await setDB(next);try{localStorage.removeItem(key)}catch{/* noop */}}catch{localStorage.setItem(key,JSON.stringify(next))}return next});

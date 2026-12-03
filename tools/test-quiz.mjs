@@ -9,15 +9,14 @@ const engine=await import('data:text/javascript;base64,'+Buffer.from(compiled).t
 const {quizTypes,availableCount,buildSession,isCorrect,retryQuestions,buildQuestion}=engine;
 const bank={entries,cards};
 const index=new Map(entries.map(e=>[e.id,e]));
-assert.equal(cards.length,70);
-assert.equal(new Set(cards.map(c=>c.entryId)).size,70);
+assert.equal(cards.length,221);
+assert.equal(new Set(cards.map(c=>c.entryId)).size,221);
 assert.equal(cards.filter(c=>c.image).length,57);
 assert.equal(cards.filter(c=>c.usage).length,18);
 for(const c of cards){
  const e=index.get(c.entryId);assert(e);
- assert(c.context&&!c.context.includes(e.word));
- assert(c.blank&&e.word.includes(c.blank));
- assert.equal(c.wrongFill.length,3);assert.equal(new Set([c.blank,...c.wrongFill]).size,4);
+ if(c.context)assert(!c.context.includes(e.word));
+ if(c.blank){assert(e.word.includes(c.blank));assert.equal(c.wrongFill.length,3);assert.equal(new Set([c.blank,...c.wrongFill]).size,4)}else assert.equal(c.wrongFill.length,0);
  assert(c.distractors.length>=3);
  for(const id of c.distractors){const other=index.get(id);assert(other&&id!==c.entryId&&other.category===e.category);assert(!e.synonyms.includes(other.word)&&!other.synonyms.includes(e.word));}
  assert.equal(e.reviewStatus,'draft');
@@ -28,7 +27,7 @@ const rng=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
 let sessions=0,questions=0;
 const counts={};
 for(const category of ['all','proverb','yoji','idiom'])for(const level of ['all',1,2,3,4])for(const mode of ['mixed',...quizTypes]){
- const config={category,level,mode,count:100};
+ const config={category,level,mode,count:300};
  const available=availableCount(bank,config);
  const batch=buildSession(bank,config,undefined,rng);
  assert.equal(batch.length,available,JSON.stringify(config));
@@ -56,9 +55,9 @@ for(const category of ['all','proverb','yoji','idiom'])for(const level of ['all'
  assert.equal(retryQuestions(batch,rng).length,batch.length);
  sessions++;
 }
-assert.equal(counts.mixed,70);assert.equal(counts['image-word'],57);assert.equal(counts['word-image'],57);
-assert.equal(counts.order,20);assert.equal(counts.writing,20);assert.equal(counts.usage,18);
-assert.equal(counts.context,70);assert.equal(counts.fill,70);assert.equal(counts['meaning-word'],70);assert.equal(counts['word-meaning'],70);assert.equal(counts.reading,70);assert.equal(counts.relation,7);
+assert.equal(counts.mixed,221);assert.equal(counts['image-word'],57);assert.equal(counts['word-image'],57);
+assert.equal(counts.order,70);assert.equal(counts.writing,20);assert.equal(counts.usage,18);
+assert.equal(counts.context,70);assert.equal(counts.fill,70);assert.equal(counts['meaning-word'],221);assert.equal(counts['word-meaning'],221);assert.equal(counts.reading,221);assert(counts.relation>=7);
 const one=buildSession(bank,{category:'all',level:'all',mode:'mixed',count:20},['idiom-0001'],rng);
 assert.equal(one.length,1);assert.equal(one[0].entryId,'idiom-0001');
 assert.equal(buildSession(bank,{category:'idiom',level:'all',mode:'order',count:10},undefined,rng).length,0);

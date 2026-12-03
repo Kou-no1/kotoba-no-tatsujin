@@ -15,6 +15,7 @@ function readFavorites():string[]{
 }
 function illustration(entry:Entry){return entry.images[entry.imageKind]||''}
 function Art({entry,large=false}:{entry:Entry;large?:boolean}){
+  if(!illustration(entry))return <div className={'dictionary-art text-only-art'+(large?' detail-art':'')}><strong>{entry.word}</strong><small>文字教材・挿絵準備中</small></div>;
   return <img className={large?'dictionary-art detail-art':'dictionary-art'} src={import.meta.env.BASE_URL+illustration(entry)} alt={entry.imageAlt} width={320} height={210} loading={large?'eager':'lazy'} decoding="async"/>;
 }
 function Favorite({saved,onClick,label}:{saved:boolean;onClick:()=>void;label:string}){
@@ -63,14 +64,14 @@ export function Dictionary({category,setCategory,entryId}:{category:CategoryFilt
       <div className="eyebrow">{categories[selected.category]} / {levels[selected.level]}</div>
       <p className="reading detail-reading">{selected.reading}</p>
       <h2 ref={heading} tabIndex={-1} className="dictionary-heading">{selected.word}</h2>
-      <figure className="dictionary-figure"><Art entry={selected} large/><figcaption>{selected.imageKind==='literal'?'言葉を絵にしたイラスト':'使う場面のイラスト'}</figcaption></figure>
+      <figure className="dictionary-figure"><Art entry={selected} large/><figcaption>{!illustration(selected)?'文字教材（挿絵は準備中）':selected.imageKind==='literal'?'言葉を絵にしたイラスト':'使う場面のイラスト'}</figcaption></figure>
       <div className="meaning"><div className="dictionary-topline"><strong>意味</strong><button className="secondary easy-button" aria-pressed={simple} onClick={()=>setSimple(v=>!v)}>{simple?'ふつうの説明':'やさしい説明'}</button></div><p>{simple?selected.easyMeaning:selected.meaning}</p></div>
       <h3>使い方・例文</h3><p className="example">{selected.example}</p>
       {!!selected.origin&&<><h3>由来</h3><p>{selected.origin}</p></>}
       {selected.synonyms.length>0&&<><h3>似た意味・関連する言葉</h3>{relatedWords(selected.synonyms)}</>}
       {selected.antonyms.length>0&&<><h3>反対の意味の言葉</h3>{relatedWords(selected.antonyms)}</>}
       <h3>テーマ</h3><div className="related-words">{selected.tags.map(t=><a key={t} href="#/dictionary" onClick={()=>{clear();setTag(t)}}>{t} →</a>)}</div>
-      <a className="primary dictionary-quiz-link" href={'#/quiz/'+selected.id}>この言葉を練習する →</a>
+      <a className="primary dictionary-quiz-link" href={'#/quiz/'+selected.id}>この言葉を練習する →</a><a className="secondary dictionary-print-link" href={'#/print/'+selected.id}>プリントに追加 →</a>
       {selected.category==='yoji'&&<a className="secondary kanken-link" href={kankenUrl}>漢字の読み書きは漢検まなび帖へ →</a>}
     </article>:<div className="notice">その言葉は見つかりませんでした。<a href="#/dictionary">図鑑に戻る</a></div>):<>
       <label className="search">ことばを探す<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="言葉・読み方・意味・テーマ"/></label>

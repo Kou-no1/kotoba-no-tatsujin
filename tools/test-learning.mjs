@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';import ts from 'typescript';import {readFileSync} from 'node:fs';
+const raw=readFileSync(new URL('../src/engines/learning.ts',import.meta.url),'utf8');
+const js=ts.transpileModule(raw,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const {emptyLearning,applyAttempt,mastered,validLearning,dueIds,wrongIds,nextRank,ranks,completeSession}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const id='proverb-0001';
+let s=emptyLearning();assert(validLearning(s));assert.equal(nextRank(s),0);
+s=applyAttempt(s,{entryId:id,type:'reading',correct:true,at:'2026-01-01T12:00:00Z'});assert.equal(s.words[id].due,'2026-01-02');assert(!mastered(s.words[id]));assert.deepEqual(dueIds(s,'2026-01-02'),[id]);
+s=applyAttempt(s,{entryId:id,type:'fill',correct:true,at:'2026-01-02T12:00:00Z'});assert(mastered(s.words[id]));assert.equal(s.words[id].due,'2026-01-05');
+s=applyAttempt(s,{entryId:id,type:'fill',correct:false,at:'2026-01-05T12:00:00Z'});assert(!mastered(s.words[id]));assert.deepEqual(wrongIds(s),[id]);assert.equal(s.words[id].due,'2026-01-06');
+s=completeSession(s,[{question:{entryId:id,type:'meaning-word'},correct:true}],'2026-01-06T12:00:00Z');assert.equal(s.sessions,1);assert.equal(s.words[id].attempts,4);assert(validLearning(s));
+assert.equal(ranks.length,15);s={...s,ranks:[{rank:0,score:8,total:10,at:'2026-01-01T12:00:00Z'}]};assert.equal(nextRank(s),0);s.ranks.push({rank:0,score:9,total:10,at:'2026-01-02T12:00:00Z'});assert.equal(nextRank(s),1);assert(validLearning(s));
+assert(!validLearning({version:0,words:{},ranks:[],sessions:0}));assert(!validLearning({...s,words:{[id]:{attempts:1}}}));console.log('Learning: intervals, mastery, wrong/due, session, backup validation and rank unlocking passed.');
