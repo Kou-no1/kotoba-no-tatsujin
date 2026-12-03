@@ -1,0 +1,37 @@
+/* アプリ内の静的資産だけをキャッシュする。別アプリの保存領域には触れない。 */
+const scope = new URL(self.registration.scope);
+const prefix = 'kotoba-tatsujin-' + scope.pathname + '-';
+const cacheName = prefix + 'v1';
+const within = url => url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
+self.addEventListener('install', event => {
+  event.waitUntil((async()=>{
+    const cache = await caches.open(cacheName);
+    await cache.addAll(['./','./index.html','./manifest.webmanifest','./favicon.svg','./hero.svg'].map(path=>new URL(path,scope).href));
+    const html = await (await cache.match(new URL('./index.html',scope).href)).text();
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>new URL(m[1],scope)).filter(u=>within(u)&&u.pathname.startsWith(scope.pathname+'assets/')).map(u=>u.href);
+    await cache.addAll([...new Set(assets)]);
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', event => {
+  const url=new URL(event.request.url);
+  if(event.request.method!=='GET'||!within(url))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(cacheName);
+    if(event.request.mode==='navigate'){
+      try{const response=await fetch(event.request);if(response.ok)return response;}catch{/* オフライン */}
+      return await cache.match(new URL('./index.html',scope).href)||Response.error();
+    }
+    const cached=await cache.match(event.request);
+    if(cached)return cached;
+    const response=await fetch(event.request);
+    if(response.ok&&response.type!=='opaque')await cache.put(event.request,response.clone());
+    return response;
+  })());
+});

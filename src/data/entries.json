@@ -1,0 +1,277 @@
+[
+  {
+    "id": "proverb-0001",
+    "category": "proverb",
+    "level": 1,
+    "word": "猿も木から落ちる",
+    "reading": "さるもきからおちる",
+    "meaning": "どんなに得意な人でも、ときには失敗することがある。",
+    "easyMeaning": "じょうずな人も、しっぱいすることがあるよ。",
+    "example": "料理が得意な父も今日は焦がしてしまった。猿も木から落ちるというものだ。",
+    "origin": null,
+    "synonyms": [
+      "弘法にも筆の誤り"
+    ],
+    "antonyms": [],
+    "tags": [
+      "動物",
+      "失敗"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0002",
+    "category": "proverb",
+    "level": 2,
+    "word": "急がば回れ",
+    "reading": "いそがばまわれ",
+    "meaning": "急ぐときほど、危険な近道よりも安全で確実な方法を選ぶ方がよい。",
+    "easyMeaning": "いそぐときこそ、あんぜんな道をえらぼう。",
+    "example": "近道は足元が悪いから、急がば回れで舗装された道を行こう。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "判断",
+      "安全"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0003",
+    "category": "proverb",
+    "level": 3,
+    "word": "情けは人のためならず",
+    "reading": "なさけはひとのためならず",
+    "meaning": "人に親切にすることは、巡り巡って自分のためにもなる。",
+    "easyMeaning": "人にやさしくすると、いつか自分にもよいことがかえってくる。",
+    "example": "困っている人を助けよう。情けは人のためならずというからね。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "親切",
+      "誤用注意"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "proverb-0004",
+    "category": "proverb",
+    "level": 4,
+    "word": "木を見て森を見ず",
+    "reading": "きをみてもりをみず",
+    "meaning": "細部に気を取られ、全体を見失うこと。",
+    "easyMeaning": "小さなところだけ見て、ぜんぶのようすをわすれること。",
+    "example": "細かな誤差に集中しすぎて計画全体の遅れを見落とした。木を見て森を見ずだ。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "視点",
+      "判断"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0001",
+    "category": "yoji",
+    "level": 1,
+    "word": "一石二鳥",
+    "reading": "いっせきにちょう",
+    "meaning": "一つの行動で二つの利益を得ること。",
+    "easyMeaning": "一つのことで、二つのいいことがあるよ。",
+    "example": "徒歩で買い物に行けば運動にもなるので一石二鳥だ。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "工夫"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0002",
+    "category": "yoji",
+    "level": 2,
+    "word": "七転八起",
+    "reading": "しちてんはっき",
+    "meaning": "何度失敗してもくじけずに立ち上がること。",
+    "easyMeaning": "なんどころんでも、また立ちあがること。",
+    "example": "七転八起の精神で、失敗しても挑戦を続けた。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "努力"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0003",
+    "category": "yoji",
+    "level": 3,
+    "word": "温故知新",
+    "reading": "おんこちしん",
+    "meaning": "昔のことを学び直し、そこから新しい知識や考えを得ること。",
+    "easyMeaning": "昔のことを学んで、新しいことに気づくこと。",
+    "example": "古い資料を読み直し、新しい研究の手がかりを得た。まさに温故知新だ。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "学習",
+      "故事成語"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "yoji-0004",
+    "category": "yoji",
+    "level": 4,
+    "word": "臨機応変",
+    "reading": "りんきおうへん",
+    "meaning": "その場の状況に応じて適切に対応すること。",
+    "easyMeaning": "そのときのようすに合わせて、やり方をかえること。",
+    "example": "雨が降ったため、臨機応変に室内の活動へ切り替えた。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "判断"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0001",
+    "category": "idiom",
+    "level": 1,
+    "word": "猫の手も借りたい",
+    "reading": "ねこのてもかりたい",
+    "meaning": "とても忙しく、誰でもよいから手伝ってほしいこと。",
+    "easyMeaning": "とてもいそがしくて、だれかにてつだってほしいこと。",
+    "example": "開店前は猫の手も借りたいほど忙しかった。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "動物",
+      "忙しさ"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0002",
+    "category": "idiom",
+    "level": 2,
+    "word": "頭が下がる",
+    "reading": "あたまがさがる",
+    "meaning": "相手の行動や努力に感心し、尊敬する気持ちになること。",
+    "easyMeaning": "すごいなあと、心から思うこと。",
+    "example": "毎朝欠かさず公園を掃除する人には頭が下がる。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "身体",
+      "尊敬"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0003",
+    "category": "idiom",
+    "level": 3,
+    "word": "耳が痛い",
+    "reading": "みみがいたい",
+    "meaning": "自分の弱点や欠点を指摘され、聞くのがつらいこと。",
+    "easyMeaning": "自分のわるいところを言われて、聞くのがつらいこと。",
+    "example": "計画性がないという指摘は、私には耳が痛い。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "身体",
+      "指摘"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "idiom-0004",
+    "category": "idiom",
+    "level": 4,
+    "word": "腹を割る",
+    "reading": "はらをわる",
+    "meaning": "隠し事をせず、本心を打ち明けること。",
+    "easyMeaning": "かくさず、本当の気もちを話すこと。",
+    "example": "互いに腹を割って話し合おう。",
+    "origin": null,
+    "synonyms": [],
+    "antonyms": [],
+    "tags": [
+      "身体",
+      "会話"
+    ],
+    "images": {
+      "literal": null,
+      "situation": null
+    },
+    "quizTypes": [],
+    "reviewStatus": "draft"
+  }
+]
