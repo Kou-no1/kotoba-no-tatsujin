@@ -4,6 +4,8 @@ import {categories,entries,levels} from '../../data/catalog';
 import {practiceBank} from '../../data/practice';
 import {availableCount,buildSession,isCorrect,quizDescriptions,quizLabels,quizTypes,responseLabel,retryQuestions} from '../../engines/quizEngine';
 import type {Picture,Question,QuizMode,QuizSettings} from '../../engines/quizEngine';
+import {completeSession,ranks} from '../../engines/learning';
+import {updateLearning} from '../../storage/learningStore';
 import './quiz.css';
 
 type Result={question:Question;value:string;correct:boolean};
@@ -17,7 +19,7 @@ function QuizPicture({picture}:{picture:Picture}){
   return failed?<div className="quiz-picture-fallback" role="img" aria-label={picture.alt}>{picture.alt}</div>:<img src={import.meta.env.BASE_URL+picture.path} alt={picture.alt} onError={()=>setFailed(true)} width={320} height={210}/>;
 }
 
-function QuestionView({q,number,total,onAnswer,onNext,onQuit}:{q:Question;number:number;total:number;onAnswer:(r:Result)=>void;onNext:()=>void;onQuit:()=>void}){
+function QuestionView({q,number,total,onAnswer,onNext,onQuit,exam=false}:{q:Question;number:number;total:number;onAnswer:(r:Result)=>void;onNext:()=>void;onQuit:()=>void;exam?:boolean}){
   const [value,setValue]=useState('');
   const [tileIds,setTileIds]=useState<string[]>([]);
   const [response,setResponse]=useState<Result|null>(null);
@@ -43,8 +45,8 @@ function QuestionView({q,number,total,onAnswer,onNext,onQuit}:{q:Question;number
       {q.display&&<p className={'quiz-display '+(['meaning-word','context','order'].includes(q.type)?'is-sentence':'')}>{q.display}</p>}
       {q.mode==='choice'&&<div className={'quiz-options '+(q.type==='word-image'?'quiz-image-options':'')} role="group" aria-label="選択肢">
         {q.options.map((opt,i)=>{
-          const good=response&&opt.id===q.answer;
-          const bad=response&&!response.correct&&response.value===opt.id;
+          const good=!exam&&response&&opt.id===q.answer;
+          const bad=!exam&&response&&!response.correct&&response.value===opt.id;
           return <button key={opt.id} type="button" disabled={!!response} className={'quiz-option'+(good?' is-correct':'')+(bad?' is-wrong':'')} onClick={()=>submit(opt.id)}>
             <span className="quiz-option-no">{i+1}</span>
             {opt.picture?<span className="quiz-option-picture"><QuizPicture key={opt.picture.path} picture={opt.picture}/><span>イラスト {i+1}</span></span>:<span>{opt.label}</span>}
@@ -62,7 +64,8 @@ function QuestionView({q,number,total,onAnswer,onNext,onQuit}:{q:Question;number
         <div className="quiz-actions"><button type="button" className="secondary" disabled={!!response||tileIds.length===0} onClick={()=>setTileIds([])}>やり直す</button><button className="primary" type="button" disabled={!!response||tileIds.length!==4} onClick={()=>submit(built)}>答え合わせ</button></div>
       </div>}
     </article>
-    {response&&<div className={'quiz-feedback '+(response.correct?'feedback-correct':'feedback-wrong')} role="status">
+    {response&&exam&&<div className="quiz-feedback" role="status"><p>回答を受け付けました。</p><button className="primary quiz-next" onClick={onNext}>{number===total?'結果を見る →':'次の問題へ →'}</button></div>}
+    {response&&!exam&&<div className={'quiz-feedback '+(response.correct?'feedback-correct':'feedback-wrong')} role="status">
       <h3>{response.correct?'○ 正解！':'× もう一度覚えよう'}</h3>
       {!response.correct&&<p>あなたの答え：{responseLabel(q,response.value)}</p>}
       <p className="quiz-right-answer">答え：{q.answerText}</p>
@@ -73,11 +76,14 @@ function QuestionView({q,number,total,onAnswer,onNext,onQuit}:{q:Question;number
   </section>
 }
 
-export function Quiz({focusId}:{focusId:string|null}){
+export function Quiz({focusId,reviewScope,rankIndex,onExit}:{focusId:string|null;reviewScope?:string[];rankIndex?:number;onExit?:()=>void}){
   const focus=entries.find(e=>e.id===focusId);
-  const scope=focus?[focus.id]:undefined;
-  const [settings,setSettings]=useState<QuizSettings>(()=>focus?{...defaults,category:focus.category,level:focus.level,count:1}:defaults);
-  const [step,setStep]=useState(focus?2:0);
+  const scope=focus?[focus.id]:reviewScope;
+  const rank=rankIndex===undefined?undefined:ranks[rankIndex];
+  const exam=!!rank;
+  const [saveStatus,setSaveStatus]=useState('');
+  const [settings,setSettings]=useState<QuizSettings>(()=>rank?{...defaults,level:rank.level as QuizSettings['level'],mode:'meaning-word',count:10}:focus?{...defaults,category:focus.category,level:focus.level,count:1}:defaults);
+  const [step,setStep]=useState(focus||reviewScope?2:0);
   const [questions,setQuestions]=useState<Question[]>([]);
   const [responses,setResponses]=useState<Result[]>([]);
   const [position,setPosition]=useState(0);
@@ -92,7 +98,7 @@ export function Quiz({focusId}:{focusId:string|null}){
   const count=countFor(settings.mode);
   function start(batch:Question[]){
     if(!batch.length){setError('この条件で出題できる問題がありません。条件を選び直そう。');return}
-    setQuestions(batch);setResponses([]);setPosition(0);setError('');setRun(v=>v+1);nextLock.current=false;setScreen('playing');
+    setSaveStatus('');setQuestions(batch);setResponses([]);setPosition(0);setError('');setRun(v=>v+1);nextLock.current=false;setScreen('playing');
   }
   function begin(requested:number){
     const config={...settings,count:requested};setSettings(config);
@@ -101,24 +107,34 @@ export function Quiz({focusId}:{focusId:string|null}){
   function next(){
     if(nextLock.current)return;
     nextLock.current=true;
-    if(position+1>=questions.length){setScreen('result');window.scrollTo(0,0)}
+    if(position+1>=questions.length){
+      setScreen('result');window.scrollTo(0,0);setSaveStatus('保存中…');
+      const at=new Date().toISOString();
+      updateLearning(old=>{
+        const next=completeSession(old,responses,at);
+        if(rank&&responses.length===10)return {...next,ranks:[...next.ranks,{rank:rank.index,score:responses.filter(r=>r.correct).length,total:10,at}]};
+        return next;
+      }).then(()=>setSaveStatus('この端末に保存しました')).catch(()=>setSaveStatus('保存できませんでした。結果を確認してください。'));
+    }
     else setPosition(p=>p+1);
   }
-  function changeSettings(){setScreen('setup');setStep(focus?2:0);setError('')}
+  function changeSettings(){if(onExit){onExit();return}setScreen('setup');setStep(focus||reviewScope?2:0);setError('')}
   const wrong=responses.filter(r=>!r.correct);
   const correct=responses.length-wrong.length;
   const rate=responses.length?Math.round(correct/responses.length*100):0;
   const stepNames=['ジャンル','難易度','問題形式','問題数'];
   const titles=['何を練習する？','どのレベルにする？','どんな問題にする？','何問に挑戦する？'];
   return <section className="quiz-root">
-    <div className="chapter"><span>第二章</span><h1>ことばクイズ</h1></div>
+    <div className="chapter"><span>第二章</span><h1>{exam?rank!.label+' 練習検定':'ことばクイズ'}</h1></div>
     {focusId&&!focus&&<p className="notice">指定された言葉が見つからなかったため、通常の練習を表示しています。</p>}
-    {screen==='setup'&&<>
+    {screen==='setup'&&exam&&<div className="quiz-settings"><h2>{rank!.label}に挑戦</h2><p>10問中9問以上で合格。途中では正誤を表示せず、最後に答え合わせをします。</p><p className="notice">まなびたね独自の練習検定です。公式資格ではありません。教材不足の場合は受検できません。</p><button className="primary" disabled={count<10} onClick={()=>begin(10)}>10問の検定を開始</button>{count<10&&<p>現在の出題可能数：{count}問</p>}<button className="secondary" onClick={changeSettings}>戻る</button></div>}
+    {screen==='setup'&&!exam&&<>
       <p className="notice">まなびたね独自の練習クイズ（試用版）。公式検定ではありません。難易度は学習の目安です。</p>
+      {reviewScope&&<p className="notice">復習対象：{reviewScope.length}語</p>}
       {focus&&<div className="quiz-focus"><strong>この言葉を練習：{focus.word}</strong><a href="#/quiz">すべての言葉から選ぶ →</a></div>}
       <ol className="quiz-steps" aria-label="設定の手順">{stepNames.map((name,i)=><li key={name} className={i===step?'current':i<step?'done':''} aria-current={i===step?'step':undefined}><span>{i+1}</span>{name}</li>)}</ol>
       <div className="quiz-settings">
-        <div className="quiz-row"><h2 ref={setupHeading} tabIndex={-1}>{titles[step]}</h2>{step>(focus?2:0)&&<button className="quiz-plain" onClick={()=>setStep(s=>s-1)}>← 戻る</button>}</div>
+        <div className="quiz-row"><h2 ref={setupHeading} tabIndex={-1}>{titles[step]}</h2>{step>(focus||reviewScope?2:0)&&<button className="quiz-plain" onClick={()=>setStep(s=>s-1)}>← 戻る</button>}</div>
         {step===0&&<div className="quiz-menu">{categoryOptions.map(opt=><button key={opt.value} onClick={()=>{setSettings(s=>({...s,category:opt.value,level:'all',mode:'mixed'}));setStep(1)}}><strong>{opt.label}</strong><small>{availableCount(practiceBank,{...defaults,category:opt.value})}語</small><span aria-hidden="true">→</span></button>)}</div>}
         {step===1&&<div className="quiz-menu">{levelOptions.map(opt=>{const n=availableCount(practiceBank,{...settings,level:opt.value,mode:'mixed'});return <button key={opt.value} disabled={!n} onClick={()=>{setSettings(s=>({...s,level:opt.value,mode:'mixed'}));setStep(2)}}><strong>{opt.label}</strong><small>{n}語</small><span aria-hidden="true">→</span></button>})}</div>}
         {step===2&&<div className="quiz-menu quiz-type-menu">{modes.map(mode=>{const n=countFor(mode);return <button key={mode} disabled={!n} onClick={()=>{setSettings(s=>({...s,mode}));setStep(3)}}><strong>{quizLabels[mode]}</strong><small>{quizDescriptions[mode]} / {n}問</small><span aria-hidden="true">{n?'→':'—'}</span></button>})}</div>}
@@ -130,16 +146,16 @@ export function Quiz({focusId}:{focusId:string|null}){
       </div>
       <p className="quiz-caption">選択肢には、同ジャンル・近い難易度の言葉を使用する場合があります。問題の結果は練習用です。</p>
     </>}
-    {screen==='playing'&&questions[position]&&<QuestionView key={run+':'+position} q={questions[position]} number={position+1} total={questions.length} onAnswer={r=>setResponses(prev=>[...prev,r])} onNext={next} onQuit={()=>{if(window.confirm('練習を中止しますか？ この回の結果は残りません。'))changeSettings()}}/>}
+    {screen==='playing'&&questions[position]&&<QuestionView key={run+':'+position} q={questions[position]} exam={exam} number={position+1} total={questions.length} onAnswer={r=>setResponses(prev=>[...prev,r])} onNext={next} onQuit={()=>{if(window.confirm('練習を中止しますか？ この回の結果は残りません。'))changeSettings()}}/>}
     {screen==='result'&&<div className="quiz-results">
-      <div className="quiz-result-hero"><p className="quiz-kicker">練習終了</p><h2>{rate===100?'全問正解！':rate>=80?'よくできました！':'おつかれさま！'}</h2><div className="quiz-score"><strong>{correct}</strong><span> / {responses.length} 問正解</span></div><p>正答率 {rate}%</p><progress className="quiz-progress" max={100} value={rate} aria-label={'正答率 '+rate+'%'} /></div>
-      <div className="quiz-result-actions">{wrong.length>0&&<button className="primary" onClick={()=>start(retryQuestions(wrong.map(r=>r.question)))}>間違えた {wrong.length} 問をもう一度</button>}<button className="secondary" onClick={()=>begin(settings.count)}>同じ条件で再挑戦</button><button className="secondary" onClick={changeSettings}>条件を選び直す</button></div>
+      <div className="quiz-result-hero"><p className="quiz-kicker">{exam?rank!.label+' 練習検定終了':'練習終了'}</p><h2>{exam?(correct>=9&&responses.length===10?'合格！':'もう一度挑戦しよう'):rate===100?'全問正解！':rate>=80?'よくできました！':'おつかれさま！'}</h2><div className="quiz-score"><strong>{correct}</strong><span> / {responses.length} 問正解</span></div><p>正答率 {rate}%</p><progress className="quiz-progress" max={100} value={rate} aria-label={'正答率 '+rate+'%'} /></div>
+      <div className="quiz-result-actions">{!exam&&wrong.length>0&&<button className="primary" onClick={()=>start(retryQuestions(wrong.map(r=>r.question)))}>間違えた {wrong.length} 問をもう一度</button>}<button className="secondary" onClick={()=>begin(settings.count)}>同じ条件で再挑戦</button><button className="secondary" onClick={changeSettings}>条件を選び直す</button></div>
       <h3>答え合わせ</h3>
       <div className="quiz-review-list">{responses.map(r=>{
         const e=entries.find(x=>x.id===r.question.entryId)!;
         return <article className="quiz-review" key={r.question.id}><div className="quiz-review-title"><span className={r.correct?'review-good':'review-bad'}>{r.correct?'○':'×'}</span><div><small>{quizLabels[r.question.type]}</small><strong>{e.word}</strong></div><a href={'#/dictionary/'+e.id}>図鑑 →</a></div>{!r.correct&&<p>あなたの答え：{responseLabel(r.question,r.value)}</p>}<p><strong>答え：</strong>{r.question.answerText}</p><p>{r.question.explanation}</p></article>
       })}</div>
-      <p className="quiz-caption">今回は練習結果の確認と再挑戦まで対応。継続的な学習記録・復習日程・正式検定は今後追加します。</p>
+      <p className="quiz-caption" role="status">{saveStatus}</p>{exam&&<a className="secondary" href="#/records">記録・認定証を見る →</a>}
     </div>}
   </section>
 }

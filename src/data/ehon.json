@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "feelings",
+    "title": "きもちのことば",
+    "description": "自分や相手の気持ちを話してみよう。",
+    "cards": [
+      {
+        "id": "feelings-001",
+        "word": "うれしい",
+        "prompt": "うれしいときは、どんな顔になる？",
+        "image": "ehon/feelings-001.svg",
+        "alt": "うれしいを表した絵"
+      },
+      {
+        "id": "feelings-002",
+        "word": "かなしい",
+        "prompt": "かなしいとき、どうしてほしい？",
+        "image": "ehon/feelings-002.svg",
+        "alt": "かなしいを表した絵"
+      },
+      {
+        "id": "feelings-003",
+        "word": "くやしい",
+        "prompt": "うまくいかないとき、どんな気持ち？",
+        "image": "ehon/feelings-003.svg",
+        "alt": "くやしいを表した絵"
+      },
+      {
+        "id": "feelings-004",
+        "word": "びっくり",
+        "prompt": "急に音がしたら、どんな顔になる？",
+        "image": "ehon/feelings-004.svg",
+        "alt": "びっくりを表した絵"
+      },
+      {
+        "id": "feelings-005",
+        "word": "こわい",
+        "prompt": "こわいとき、だれに話す？",
+        "image": "ehon/feelings-005.svg",
+        "alt": "こわいを表した絵"
+      },
+      {
+        "id": "feelings-006",
+        "word": "はずかしい",
+        "prompt": "みんなの前に出るとき、どう感じる？",
+        "image": "ehon/feelings-006.svg",
+        "alt": "はずかしいを表した絵"
+      },
+      {
+        "id": "feelings-007",
+        "word": "たのしい",
+        "prompt": "何をしていると楽しい？",
+        "image": "ehon/feelings-007.svg",
+        "alt": "たのしいを表した絵"
+      },
+      {
+        "id": "feelings-008",
+        "word": "さびしい",
+        "prompt": "大好きな人と離れたとき、どう感じる？",
+        "image": "ehon/feelings-008.svg",
+        "alt": "さびしいを表した絵"
+      },
+      {
+        "id": "feelings-009",
+        "word": "いらいら",
+        "prompt": "思い通りにならないとき、どうする？",
+        "image": "ehon/feelings-009.svg",
+        "alt": "いらいらを表した絵"
+      },
+      {
+        "id": "feelings-010",
+        "word": "ほっとする",
+        "prompt": "心配なことが終わると、どんな気持ち？",
+        "image": "ehon/feelings-010.svg",
+        "alt": "ほっとするを表した絵"
+      },
+      {
+        "id": "feelings-011",
+        "word": "わくわく",
+        "prompt": "楽しみなことは何？",
+        "image": "ehon/feelings-011.svg",
+        "alt": "わくわくを表した絵"
+      },
+      {
+        "id": "feelings-012",
+        "word": "どきどき",
+        "prompt": "何かを待つとき、胸はどうなる？",
+        "image": "ehon/feelings-012.svg",
+        "alt": "どきどきを表した絵"
+      },
+      {
+        "id": "feelings-013",
+        "word": "がっかり",
+        "prompt": "楽しみにしていたことができなかったら？",
+        "image": "ehon/feelings-013.svg",
+        "alt": "がっかりを表した絵"
+      },
+      {
+        "id": "feelings-014",
+        "word": "ほこらしい",
+        "prompt": "がんばってできたことを教えて。",
+        "image": "ehon/feelings-014.svg",
+        "alt": "ほこらしいを表した絵"
+      },
+      {
+        "id": "feelings-015",
+        "word": "やさしい",
+        "prompt": "困っている人に何ができる？",
+        "image": "ehon/feelings-015.svg",
+        "alt": "やさしいを表した絵"
+      },
+      {
+        "id": "feelings-016",
+        "word": "ありがとう",
+        "prompt": "どんなときにありがとうを言う？",
+        "image": "ehon/feelings-016.svg",
+        "alt": "ありがとうを表した絵"
+      },
+      {
+        "id": "feelings-017",
+        "word": "ごめんね",
+        "prompt": "失敗したとき、どんな言葉をかける？",
+        "image": "ehon/feelings-017.svg",
+        "alt": "ごめんねを表した絵"
+      },
+      {
+        "id": "feelings-018",
+        "word": "しんぱい",
+        "prompt": "気になることを話してみよう。",
+        "image": "ehon/feelings-018.svg",
+        "alt": "しんぱいを表した絵"
+      },
+      {
+        "id": "feelings-019",
+        "word": "あんしん",
+        "prompt": "安心する場所はどこ？",
+        "image": "ehon/feelings-019.svg",
+        "alt": "あんしんを表した絵"
+      },
+      {
+        "id": "feelings-020",
+        "word": "ねむい",
+        "prompt": "ねむくなったとき、どうする？",
+        "image": "ehon/feelings-020.svg",
+        "alt": "ねむいを表した絵"
+      },
+      {
+        "id": "feelings-021",
+        "word": "つかれた",
+        "prompt": "たくさん遊んだあと、何をしたい？",
+        "image": "ehon/feelings-021.svg",
+        "alt": "つかれたを表した絵"
+      },
+      {
+        "id": "feelings-022",
+        "word": "まんぞく",
+        "prompt": "がんばったあとに満足したことは？",
+        "image": "ehon/feelings-022.svg",
+        "alt": "まんぞくを表した絵"
+      },
+      {
+        "id": "feelings-023",
+        "word": "あいたい",
+        "prompt": "だれに会いたい？",
+        "image": "ehon/feelings-023.svg",
+        "alt": "あいたいを表した絵"
+      },
+      {
+        "id": "feelings-024",
+        "word": "おどろき",
+        "prompt": "思いがけないことがあったね。",
+        "image": "ehon/feelings-024.svg",
+        "alt": "おどろきを表した絵"
+      }
+    ]
+  },
+  {
+    "id": "opposites",
+    "title": "はんたいことば",
+    "description": "二枚を並べ、違いを見つけよう。",
+    "cards": [
+      {
+        "id": "opposites-001",
+        "word": "おおきい",
+        "prompt": "どちらが大きい？",
+        "image": "ehon/opposites-001.svg",
+        "alt": "おおきいを表した絵"
+      },
+      {
+        "id": "opposites-002",
+        "word": "ちいさい",
+        "prompt": "どちらが小さい？",
+        "image": "ehon/opposites-002.svg",
+        "alt": "ちいさいを表した絵"
+      },
+      {
+        "id": "opposites-003",
+        "word": "ながい",
+        "prompt": "長いものを探そう。",
+        "image": "ehon/opposites-003.svg",
+        "alt": "ながいを表した絵"
+      },
+      {
+        "id": "opposites-004",
+        "word": "みじかい",
+        "prompt": "短いものを探そう。",
+        "image": "ehon/opposites-004.svg",
+        "alt": "みじかいを表した絵"
+      },
+      {
+        "id": "opposites-005",
+        "word": "たかい",
+        "prompt": "高く積んでみよう。",
+        "image": "ehon/opposites-005.svg",
+        "alt": "たかいを表した絵"
+      },
+      {
+        "id": "opposites-006",
+        "word": "ひくい",
+        "prompt": "低く積んでみよう。",
+        "image": "ehon/opposites-006.svg",
+        "alt": "ひくいを表した絵"
+      },
+      {
+        "id": "opposites-007",
+        "word": "おもい",
+        "prompt": "重いものはどれ？",
+        "image": "ehon/opposites-007.svg",
+        "alt": "おもいを表した絵"
+      },
+      {
+        "id": "opposites-008",
+        "word": "かるい",
+        "prompt": "軽いものはどれ？",
+        "image": "ehon/opposites-008.svg",
+        "alt": "かるいを表した絵"
+      },
+      {
+        "id": "opposites-009",
+        "word": "あつい",
+        "prompt": "熱いものには気をつけよう。",
+        "image": "ehon/opposites-009.svg",
+        "alt": "あついを表した絵"
+      },
+      {
+        "id": "opposites-010",
+        "word": "つめたい",
+        "prompt": "冷たいものはどれ？",
+        "image": "ehon/opposites-010.svg",
+        "alt": "つめたいを表した絵"
+      },
+      {
+        "id": "opposites-011",
+        "word": "あかるい",
+        "prompt": "明るいとよく見えるね。",
+        "image": "ehon/opposites-011.svg",
+        "alt": "あかるいを表した絵"
+      },
+      {
+        "id": "opposites-012",
+        "word": "くらい",
+        "prompt": "暗くなったら何が見える？",
+        "image": "ehon/opposites-012.svg",
+        "alt": "くらいを表した絵"
+      },
+      {
+        "id": "opposites-013",
+        "word": "はやい",
+        "prompt": "速く動くものは？",
+        "image": "ehon/opposites-013.svg",
+        "alt": "はやいを表した絵"
+      },
+      {
+        "id": "opposites-014",
+        "word": "おそい",
+        "prompt": "ゆっくり動くものは？",
+        "image": "ehon/opposites-014.svg",
+        "alt": "おそいを表した絵"
+      },
+      {
+        "id": "opposites-015",
+        "word": "おおい",
+        "prompt": "いくつあるかな？",
+        "image": "ehon/opposites-015.svg",
+        "alt": "おおいを表した絵"
+      },
+      {
+        "id": "opposites-016",
+        "word": "すくない",
+        "prompt": "どちらが少ない？",
+        "image": "ehon/opposites-016.svg",
+        "alt": "すくないを表した絵"
+      },
+      {
+        "id": "opposites-017",
+        "word": "うえ",
+        "prompt": "上にあるものは？",
+        "image": "ehon/opposites-017.svg",
+        "alt": "うえを表した絵"
+      },
+      {
+        "id": "opposites-018",
+        "word": "した",
+        "prompt": "下にあるものは？",
+        "image": "ehon/opposites-018.svg",
+        "alt": "したを表した絵"
+      },
+      {
+        "id": "opposites-019",
+        "word": "ひだり",
+        "prompt": "左の印を見つけよう。",
+        "image": "ehon/opposites-019.svg",
+        "alt": "ひだりを表した絵"
+      },
+      {
+        "id": "opposites-020",
+        "word": "みぎ",
+        "prompt": "右の印を見つけよう。",
+        "image": "ehon/opposites-020.svg",
+        "alt": "みぎを表した絵"
+      },
+      {
+        "id": "opposites-021",
+        "word": "まえ",
+        "prompt": "前にあるものを指そう。",
+        "image": "ehon/opposites-021.svg",
+        "alt": "まえを表した絵"
+      },
+      {
+        "id": "opposites-022",
+        "word": "うしろ",
+        "prompt": "後ろにあるものを探そう。",
+        "image": "ehon/opposites-022.svg",
+        "alt": "うしろを表した絵"
+      },
+      {
+        "id": "opposites-023",
+        "word": "ひろい",
+        "prompt": "広い場所はどこ？",
+        "image": "ehon/opposites-023.svg",
+        "alt": "ひろいを表した絵"
+      },
+      {
+        "id": "opposites-024",
+        "word": "せまい",
+        "prompt": "狭い場所はどこ？",
+        "image": "ehon/opposites-024.svg",
+        "alt": "せまいを表した絵"
+      },
+      {
+        "id": "opposites-025",
+        "word": "あける",
+        "prompt": "箱を開けてみよう。",
+        "image": "ehon/opposites-025.svg",
+        "alt": "あけるを表した絵"
+      },
+      {
+        "id": "opposites-026",
+        "word": "しめる",
+        "prompt": "箱を閉めてみよう。",
+        "image": "ehon/opposites-026.svg",
+        "alt": "しめるを表した絵"
+      },
+      {
+        "id": "opposites-027",
+        "word": "いれる",
+        "prompt": "箱の中に入れよう。",
+        "image": "ehon/opposites-027.svg",
+        "alt": "いれるを表した絵"
+      },
+      {
+        "id": "opposites-028",
+        "word": "だす",
+        "prompt": "箱から出そう。",
+        "image": "ehon/opposites-028.svg",
+        "alt": "だすを表した絵"
+      },
+      {
+        "id": "opposites-029",
+        "word": "あがる",
+        "prompt": "上がる向きはどちら？",
+        "image": "ehon/opposites-029.svg",
+        "alt": "あがるを表した絵"
+      },
+      {
+        "id": "opposites-030",
+        "word": "さがる",
+        "prompt": "下がる向きはどちら？",
+        "image": "ehon/opposites-030.svg",
+        "alt": "さがるを表した絵"
+      },
+      {
+        "id": "opposites-031",
+        "word": "ふとい",
+        "prompt": "太い線はどれ？",
+        "image": "ehon/opposites-031.svg",
+        "alt": "ふといを表した絵"
+      },
+      {
+        "id": "opposites-032",
+        "word": "ほそい",
+        "prompt": "細い線はどれ？",
+        "image": "ehon/opposites-032.svg",
+        "alt": "ほそいを表した絵"
+      },
+      {
+        "id": "opposites-033",
+        "word": "かたい",
+        "prompt": "硬いものは何かな？",
+        "image": "ehon/opposites-033.svg",
+        "alt": "かたいを表した絵"
+      },
+      {
+        "id": "opposites-034",
+        "word": "やわらかい",
+        "prompt": "柔らかいものは何かな？",
+        "image": "ehon/opposites-034.svg",
+        "alt": "やわらかいを表した絵"
+      },
+      {
+        "id": "opposites-035",
+        "word": "まるい",
+        "prompt": "丸いものを探そう。",
+        "image": "ehon/opposites-035.svg",
+        "alt": "まるいを表した絵"
+      },
+      {
+        "id": "opposites-036",
+        "word": "しかくい",
+        "prompt": "四角いものを探そう。",
+        "image": "ehon/opposites-036.svg",
+        "alt": "しかくいを表した絵"
+      },
+      {
+        "id": "opposites-037",
+        "word": "あたらしい",
+        "prompt": "新しいものと古いものを比べよう。",
+        "image": "ehon/opposites-037.svg",
+        "alt": "あたらしいを表した絵"
+      },
+      {
+        "id": "opposites-038",
+        "word": "ふるい",
+        "prompt": "長く使ったものはある？",
+        "image": "ehon/opposites-038.svg",
+        "alt": "ふるいを表した絵"
+      },
+      {
+        "id": "opposites-039",
+        "word": "きれい",
+        "prompt": "きれいに片づけよう。",
+        "image": "ehon/opposites-039.svg",
+        "alt": "きれいを表した絵"
+      },
+      {
+        "id": "opposites-040",
+        "word": "よごれた",
+        "prompt": "汚れたらどうする？",
+        "image": "ehon/opposites-040.svg",
+        "alt": "よごれたを表した絵"
+      },
+      {
+        "id": "opposites-041",
+        "word": "しずか",
+        "prompt": "静かなとき、どんな音が聞こえる？",
+        "image": "ehon/opposites-041.svg",
+        "alt": "しずかを表した絵"
+      },
+      {
+        "id": "opposites-042",
+        "word": "にぎやか",
+        "prompt": "にぎやかな場所はどこ？",
+        "image": "ehon/opposites-042.svg",
+        "alt": "にぎやかを表した絵"
+      },
+      {
+        "id": "opposites-043",
+        "word": "ぬれる",
+        "prompt": "水がかかるとどうなる？",
+        "image": "ehon/opposites-043.svg",
+        "alt": "ぬれるを表した絵"
+      },
+      {
+        "id": "opposites-044",
+        "word": "かわく",
+        "prompt": "干すとどうなる？",
+        "image": "ehon/opposites-044.svg",
+        "alt": "かわくを表した絵"
+      },
+      {
+        "id": "opposites-045",
+        "word": "ちかい",
+        "prompt": "近くにあるものは？",
+        "image": "ehon/opposites-045.svg",
+        "alt": "ちかいを表した絵"
+      },
+      {
+        "id": "opposites-046",
+        "word": "とおい",
+        "prompt": "遠くにあるものは？",
+        "image": "ehon/opposites-046.svg",
+        "alt": "とおいを表した絵"
+      },
+      {
+        "id": "opposites-047",
+        "word": "たつ",
+        "prompt": "立ってみよう。",
+        "image": "ehon/opposites-047.svg",
+        "alt": "たつを表した絵"
+      },
+      {
+        "id": "opposites-048",
+        "word": "すわる",
+        "prompt": "座ってみよう。",
+        "image": "ehon/opposites-048.svg",
+        "alt": "すわるを表した絵"
+      }
+    ]
+  },
+  {
+    "id": "sounds",
+    "title": "ようすのことば",
+    "description": "音や動きを言葉でまねしよう。",
+    "cards": [
+      {
+        "id": "sounds-001",
+        "word": "ふわふわ",
+        "prompt": "柔らかいものに触ってみよう。",
+        "image": "ehon/sounds-001.svg",
+        "alt": "ふわふわを表した絵"
+      },
+      {
+        "id": "sounds-002",
+        "word": "ぴかぴか",
+        "prompt": "光っているものを探そう。",
+        "image": "ehon/sounds-002.svg",
+        "alt": "ぴかぴかを表した絵"
+      },
+      {
+        "id": "sounds-003",
+        "word": "どきどき",
+        "prompt": "胸がどきどきすることは？",
+        "image": "ehon/sounds-003.svg",
+        "alt": "どきどきを表した絵"
+      },
+      {
+        "id": "sounds-004",
+        "word": "にこにこ",
+        "prompt": "どんな顔かな？",
+        "image": "ehon/sounds-004.svg",
+        "alt": "にこにこを表した絵"
+      },
+      {
+        "id": "sounds-005",
+        "word": "ぽかぽか",
+        "prompt": "お日さまの暖かさを感じよう。",
+        "image": "ehon/sounds-005.svg",
+        "alt": "ぽかぽかを表した絵"
+      },
+      {
+        "id": "sounds-006",
+        "word": "ざあざあ",
+        "prompt": "雨の音をまねしよう。",
+        "image": "ehon/sounds-006.svg",
+        "alt": "ざあざあを表した絵"
+      },
+      {
+        "id": "sounds-007",
+        "word": "ころころ",
+        "prompt": "丸いものを転がそう。",
+        "image": "ehon/sounds-007.svg",
+        "alt": "ころころを表した絵"
+      },
+      {
+        "id": "sounds-008",
+        "word": "ぐんぐん",
+        "prompt": "伸びていくものは何？",
+        "image": "ehon/sounds-008.svg",
+        "alt": "ぐんぐんを表した絵"
+      },
+      {
+        "id": "sounds-009",
+        "word": "ぱちぱち",
+        "prompt": "手をたたいてみよう。",
+        "image": "ehon/sounds-009.svg",
+        "alt": "ぱちぱちを表した絵"
+      },
+      {
+        "id": "sounds-010",
+        "word": "すやすや",
+        "prompt": "眠っているね。",
+        "image": "ehon/sounds-010.svg",
+        "alt": "すやすやを表した絵"
+      },
+      {
+        "id": "sounds-011",
+        "word": "わんわん",
+        "prompt": "犬の声をまねしよう。",
+        "image": "ehon/sounds-011.svg",
+        "alt": "わんわんを表した絵"
+      },
+      {
+        "id": "sounds-012",
+        "word": "にゃあにゃあ",
+        "prompt": "猫の声をまねしよう。",
+        "image": "ehon/sounds-012.svg",
+        "alt": "にゃあにゃあを表した絵"
+      },
+      {
+        "id": "sounds-013",
+        "word": "ぽたぽた",
+        "prompt": "水のしずくを見つけよう。",
+        "image": "ehon/sounds-013.svg",
+        "alt": "ぽたぽたを表した絵"
+      },
+      {
+        "id": "sounds-014",
+        "word": "きらきら",
+        "prompt": "何が光っているかな？",
+        "image": "ehon/sounds-014.svg",
+        "alt": "きらきらを表した絵"
+      },
+      {
+        "id": "sounds-015",
+        "word": "さらさら",
+        "prompt": "砂が流れる様子をまねしよう。",
+        "image": "ehon/sounds-015.svg",
+        "alt": "さらさらを表した絵"
+      },
+      {
+        "id": "sounds-016",
+        "word": "ぐるぐる",
+        "prompt": "回る動きをまねしよう。",
+        "image": "ehon/sounds-016.svg",
+        "alt": "ぐるぐるを表した絵"
+      },
+      {
+        "id": "sounds-017",
+        "word": "ぎゅうぎゅう",
+        "prompt": "いっぱい詰まっているね。",
+        "image": "ehon/sounds-017.svg",
+        "alt": "ぎゅうぎゅうを表した絵"
+      },
+      {
+        "id": "sounds-018",
+        "word": "ぱくぱく",
+        "prompt": "食べるまねをしよう。",
+        "image": "ehon/sounds-018.svg",
+        "alt": "ぱくぱくを表した絵"
+      },
+      {
+        "id": "sounds-019",
+        "word": "ごくごく",
+        "prompt": "飲むまねをしよう。",
+        "image": "ehon/sounds-019.svg",
+        "alt": "ごくごくを表した絵"
+      },
+      {
+        "id": "sounds-020",
+        "word": "とことこ",
+        "prompt": "小さな歩幅で歩こう。",
+        "image": "ehon/sounds-020.svg",
+        "alt": "とことこを表した絵"
+      },
+      {
+        "id": "sounds-021",
+        "word": "ぴょんぴょん",
+        "prompt": "跳んでみよう。",
+        "image": "ehon/sounds-021.svg",
+        "alt": "ぴょんぴょんを表した絵"
+      },
+      {
+        "id": "sounds-022",
+        "word": "すいすい",
+        "prompt": "魚が泳いでいるよ。",
+        "image": "ehon/sounds-022.svg",
+        "alt": "すいすいを表した絵"
+      },
+      {
+        "id": "sounds-023",
+        "word": "ごろごろ",
+        "prompt": "雷の音をまねしよう。",
+        "image": "ehon/sounds-023.svg",
+        "alt": "ごろごろを表した絵"
+      },
+      {
+        "id": "sounds-024",
+        "word": "しとしと",
+        "prompt": "静かな雨の音を聞こう。",
+        "image": "ehon/sounds-024.svg",
+        "alt": "しとしとを表した絵"
+      }
+    ]
+  },
+  {
+    "id": "actions",
+    "title": "うごきのことば",
+    "description": "絵を見て体を動かしてみよう。",
+    "cards": [
+      {
+        "id": "actions-001",
+        "word": "あるく",
+        "prompt": "ゆっくり歩こう。",
+        "image": "ehon/actions-001.svg",
+        "alt": "あるくを表した絵"
+      },
+      {
+        "id": "actions-002",
+        "word": "はしる",
+        "prompt": "走るまねをしよう。",
+        "image": "ehon/actions-002.svg",
+        "alt": "はしるを表した絵"
+      },
+      {
+        "id": "actions-003",
+        "word": "とぶ",
+        "prompt": "ぴょんと跳んでみよう。",
+        "image": "ehon/actions-003.svg",
+        "alt": "とぶを表した絵"
+      },
+      {
+        "id": "actions-004",
+        "word": "およぐ",
+        "prompt": "水の中ではどんな動き？",
+        "image": "ehon/actions-004.svg",
+        "alt": "およぐを表した絵"
+      },
+      {
+        "id": "actions-005",
+        "word": "たべる",
+        "prompt": "食べるときは何を使う？",
+        "image": "ehon/actions-005.svg",
+        "alt": "たべるを表した絵"
+      },
+      {
+        "id": "actions-006",
+        "word": "のむ",
+        "prompt": "水を飲むまねをしよう。",
+        "image": "ehon/actions-006.svg",
+        "alt": "のむを表した絵"
+      },
+      {
+        "id": "actions-007",
+        "word": "よむ",
+        "prompt": "何の本が好き？",
+        "image": "ehon/actions-007.svg",
+        "alt": "よむを表した絵"
+      },
+      {
+        "id": "actions-008",
+        "word": "かく",
+        "prompt": "何を描きたい？",
+        "image": "ehon/actions-008.svg",
+        "alt": "かくを表した絵"
+      },
+      {
+        "id": "actions-009",
+        "word": "きく",
+        "prompt": "どんな音が聞こえる？",
+        "image": "ehon/actions-009.svg",
+        "alt": "きくを表した絵"
+      },
+      {
+        "id": "actions-010",
+        "word": "はなす",
+        "prompt": "今日のことを話そう。",
+        "image": "ehon/actions-010.svg",
+        "alt": "はなすを表した絵"
+      },
+      {
+        "id": "actions-011",
+        "word": "ねる",
+        "prompt": "おやすみのまねをしよう。",
+        "image": "ehon/actions-011.svg",
+        "alt": "ねるを表した絵"
+      },
+      {
+        "id": "actions-012",
+        "word": "おきる",
+        "prompt": "朝起きたら何をする？",
+        "image": "ehon/actions-012.svg",
+        "alt": "おきるを表した絵"
+      },
+      {
+        "id": "actions-013",
+        "word": "あらう",
+        "prompt": "手を洗うまねをしよう。",
+        "image": "ehon/actions-013.svg",
+        "alt": "あらうを表した絵"
+      },
+      {
+        "id": "actions-014",
+        "word": "はこぶ",
+        "prompt": "両手で荷物を運ぼう。",
+        "image": "ehon/actions-014.svg",
+        "alt": "はこぶを表した絵"
+      },
+      {
+        "id": "actions-015",
+        "word": "おす",
+        "prompt": "箱を押すまねをしよう。",
+        "image": "ehon/actions-015.svg",
+        "alt": "おすを表した絵"
+      },
+      {
+        "id": "actions-016",
+        "word": "ひく",
+        "prompt": "箱を引くまねをしよう。",
+        "image": "ehon/actions-016.svg",
+        "alt": "ひくを表した絵"
+      },
+      {
+        "id": "actions-017",
+        "word": "うたう",
+        "prompt": "好きな歌を歌おう。",
+        "image": "ehon/actions-017.svg",
+        "alt": "うたうを表した絵"
+      },
+      {
+        "id": "actions-018",
+        "word": "おどる",
+        "prompt": "音楽に合わせて踊ろう。",
+        "image": "ehon/actions-018.svg",
+        "alt": "おどるを表した絵"
+      },
+      {
+        "id": "actions-019",
+        "word": "なげる",
+        "prompt": "ボールを投げるまねをしよう。",
+        "image": "ehon/actions-019.svg",
+        "alt": "なげるを表した絵"
+      },
+      {
+        "id": "actions-020",
+        "word": "つかむ",
+        "prompt": "手でつかんでみよう。",
+        "image": "ehon/actions-020.svg",
+        "alt": "つかむを表した絵"
+      },
+      {
+        "id": "actions-021",
+        "word": "きる",
+        "prompt": "紙を切るときは大人と一緒に。",
+        "image": "ehon/actions-021.svg",
+        "alt": "きるを表した絵"
+      },
+      {
+        "id": "actions-022",
+        "word": "つくる",
+        "prompt": "何を作りたい？",
+        "image": "ehon/actions-022.svg",
+        "alt": "つくるを表した絵"
+      },
+      {
+        "id": "actions-023",
+        "word": "かたづける",
+        "prompt": "おもちゃを片づけよう。",
+        "image": "ehon/actions-023.svg",
+        "alt": "かたづけるを表した絵"
+      },
+      {
+        "id": "actions-024",
+        "word": "てつだう",
+        "prompt": "どんなお手伝いができる？",
+        "image": "ehon/actions-024.svg",
+        "alt": "てつだうを表した絵"
+      }
+    ]
+  },
+  {
+    "id": "things",
+    "title": "みのまわりのことば",
+    "description": "おうちや外で同じものを探そう。",
+    "cards": [
+      {
+        "id": "things-001",
+        "word": "りんご",
+        "prompt": "どんな色のりんごがある？",
+        "image": "ehon/things-001.svg",
+        "alt": "りんごを表した絵"
+      },
+      {
+        "id": "things-002",
+        "word": "みかん",
+        "prompt": "みかんはどんな形？",
+        "image": "ehon/things-002.svg",
+        "alt": "みかんを表した絵"
+      },
+      {
+        "id": "things-003",
+        "word": "ばなな",
+        "prompt": "皮をむくとどうなる？",
+        "image": "ehon/things-003.svg",
+        "alt": "ばななを表した絵"
+      },
+      {
+        "id": "things-004",
+        "word": "いちご",
+        "prompt": "どんな味かな？",
+        "image": "ehon/things-004.svg",
+        "alt": "いちごを表した絵"
+      },
+      {
+        "id": "things-005",
+        "word": "ぱん",
+        "prompt": "朝ごはんに食べることはある？",
+        "image": "ehon/things-005.svg",
+        "alt": "ぱんを表した絵"
+      },
+      {
+        "id": "things-006",
+        "word": "おにぎり",
+        "prompt": "どんな具が好き？",
+        "image": "ehon/things-006.svg",
+        "alt": "おにぎりを表した絵"
+      },
+      {
+        "id": "things-007",
+        "word": "くるま",
+        "prompt": "何で動くのかな？",
+        "image": "ehon/things-007.svg",
+        "alt": "くるまを表した絵"
+      },
+      {
+        "id": "things-008",
+        "word": "でんしゃ",
+        "prompt": "どこへ行きたい？",
+        "image": "ehon/things-008.svg",
+        "alt": "でんしゃを表した絵"
+      },
+      {
+        "id": "things-009",
+        "word": "ばす",
+        "prompt": "バスに乗ったことはある？",
+        "image": "ehon/things-009.svg",
+        "alt": "ばすを表した絵"
+      },
+      {
+        "id": "things-010",
+        "word": "ひこうき",
+        "prompt": "どこを飛ぶのかな？",
+        "image": "ehon/things-010.svg",
+        "alt": "ひこうきを表した絵"
+      },
+      {
+        "id": "things-011",
+        "word": "ふね",
+        "prompt": "どこを進むのかな？",
+        "image": "ehon/things-011.svg",
+        "alt": "ふねを表した絵"
+      },
+      {
+        "id": "things-012",
+        "word": "じてんしゃ",
+        "prompt": "何で進むのかな？",
+        "image": "ehon/things-012.svg",
+        "alt": "じてんしゃを表した絵"
+      },
+      {
+        "id": "things-013",
+        "word": "いぬ",
+        "prompt": "どんな声で鳴く？",
+        "image": "ehon/things-013.svg",
+        "alt": "いぬを表した絵"
+      },
+      {
+        "id": "things-014",
+        "word": "ねこ",
+        "prompt": "どんな声で鳴く？",
+        "image": "ehon/things-014.svg",
+        "alt": "ねこを表した絵"
+      },
+      {
+        "id": "things-015",
+        "word": "うさぎ",
+        "prompt": "耳はどんな形？",
+        "image": "ehon/things-015.svg",
+        "alt": "うさぎを表した絵"
+      },
+      {
+        "id": "things-016",
+        "word": "くま",
+        "prompt": "どんな動物かな？",
+        "image": "ehon/things-016.svg",
+        "alt": "くまを表した絵"
+      },
+      {
+        "id": "things-017",
+        "word": "さかな",
+        "prompt": "どこに住むかな？",
+        "image": "ehon/things-017.svg",
+        "alt": "さかなを表した絵"
+      },
+      {
+        "id": "things-018",
+        "word": "とり",
+        "prompt": "羽は何に使う？",
+        "image": "ehon/things-018.svg",
+        "alt": "とりを表した絵"
+      },
+      {
+        "id": "things-019",
+        "word": "ほん",
+        "prompt": "好きな本は？",
+        "image": "ehon/things-019.svg",
+        "alt": "ほんを表した絵"
+      },
+      {
+        "id": "things-020",
+        "word": "えんぴつ",
+        "prompt": "何を書こう？",
+        "image": "ehon/things-020.svg",
+        "alt": "えんぴつを表した絵"
+      },
+      {
+        "id": "things-021",
+        "word": "かさ",
+        "prompt": "いつ使う？",
+        "image": "ehon/things-021.svg",
+        "alt": "かさを表した絵"
+      },
+      {
+        "id": "things-022",
+        "word": "くつ",
+        "prompt": "どこへ行こう？",
+        "image": "ehon/things-022.svg",
+        "alt": "くつを表した絵"
+      },
+      {
+        "id": "things-023",
+        "word": "とけい",
+        "prompt": "何時かな？",
+        "image": "ehon/things-023.svg",
+        "alt": "とけいを表した絵"
+      },
+      {
+        "id": "things-024",
+        "word": "ぼうし",
+        "prompt": "どんなときにかぶる？",
+        "image": "ehon/things-024.svg",
+        "alt": "ぼうしを表した絵"
+      }
+    ]
+  },
+  {
+    "id": "seasons",
+    "title": "きせつのことば",
+    "description": "季節の自然や暮らしを楽しもう。",
+    "cards": [
+      {
+        "id": "seasons-001",
+        "word": "さくら",
+        "prompt": "春に咲く花を探そう。",
+        "image": "ehon/seasons-001.svg",
+        "alt": "さくらを表した絵"
+      },
+      {
+        "id": "seasons-002",
+        "word": "ちょうちょ",
+        "prompt": "花のそばにいるかな？",
+        "image": "ehon/seasons-002.svg",
+        "alt": "ちょうちょを表した絵"
+      },
+      {
+        "id": "seasons-003",
+        "word": "たんぽぽ",
+        "prompt": "黄色い花を探そう。",
+        "image": "ehon/seasons-003.svg",
+        "alt": "たんぽぽを表した絵"
+      },
+      {
+        "id": "seasons-004",
+        "word": "はる",
+        "prompt": "春に何を見つけた？",
+        "image": "ehon/seasons-004.svg",
+        "alt": "はるを表した絵"
+      },
+      {
+        "id": "seasons-005",
+        "word": "ひまわり",
+        "prompt": "大きな黄色い花だね。",
+        "image": "ehon/seasons-005.svg",
+        "alt": "ひまわりを表した絵"
+      },
+      {
+        "id": "seasons-006",
+        "word": "すいか",
+        "prompt": "夏に食べたことがある？",
+        "image": "ehon/seasons-006.svg",
+        "alt": "すいかを表した絵"
+      },
+      {
+        "id": "seasons-007",
+        "word": "せみ",
+        "prompt": "どんな鳴き声かな？",
+        "image": "ehon/seasons-007.svg",
+        "alt": "せみを表した絵"
+      },
+      {
+        "id": "seasons-008",
+        "word": "なつ",
+        "prompt": "夏には何をしたい？",
+        "image": "ehon/seasons-008.svg",
+        "alt": "なつを表した絵"
+      },
+      {
+        "id": "seasons-009",
+        "word": "どんぐり",
+        "prompt": "木の下で探してみよう。",
+        "image": "ehon/seasons-009.svg",
+        "alt": "どんぐりを表した絵"
+      },
+      {
+        "id": "seasons-010",
+        "word": "もみじ",
+        "prompt": "秋になると葉の色は？",
+        "image": "ehon/seasons-010.svg",
+        "alt": "もみじを表した絵"
+      },
+      {
+        "id": "seasons-011",
+        "word": "くり",
+        "prompt": "どんな形かな？",
+        "image": "ehon/seasons-011.svg",
+        "alt": "くりを表した絵"
+      },
+      {
+        "id": "seasons-012",
+        "word": "あき",
+        "prompt": "秋の色を探そう。",
+        "image": "ehon/seasons-012.svg",
+        "alt": "あきを表した絵"
+      },
+      {
+        "id": "seasons-013",
+        "word": "ゆき",
+        "prompt": "雪に触れたことはある？",
+        "image": "ehon/seasons-013.svg",
+        "alt": "ゆきを表した絵"
+      },
+      {
+        "id": "seasons-014",
+        "word": "ゆきだるま",
+        "prompt": "雪で何を作ろう？",
+        "image": "ehon/seasons-014.svg",
+        "alt": "ゆきだるまを表した絵"
+      },
+      {
+        "id": "seasons-015",
+        "word": "てぶくろ",
+        "prompt": "寒い日に使うものだね。",
+        "image": "ehon/seasons-015.svg",
+        "alt": "てぶくろを表した絵"
+      },
+      {
+        "id": "seasons-016",
+        "word": "ふゆ",
+        "prompt": "冬は何をして遊ぶ？",
+        "image": "ehon/seasons-016.svg",
+        "alt": "ふゆを表した絵"
+      }
+    ]
+  },
+  {
+    "id": "proverbs",
+    "title": "はじめてのことわざ",
+    "description": "絵を見て、言葉の意味をお話ししよう。",
+    "cards": [
+      {
+        "id": "proverbs-001",
+        "word": "さるもきからおちる",
+        "prompt": "じょうずな人でも失敗することがあるよ。",
+        "image": "illustrations/proverb-0001.svg",
+        "alt": "さるもきからおちるを表した絵"
+      },
+      {
+        "id": "proverbs-002",
+        "word": "いそがばまわれ",
+        "prompt": "急ぐときこそ安全な方法を選ぼう。",
+        "image": "illustrations/proverb-0002.svg",
+        "alt": "いそがばまわれを表した絵"
+      },
+      {
+        "id": "proverbs-003",
+        "word": "いしのうえにもさんねん",
+        "prompt": "こつこつ続けると力になるよ。",
+        "image": "illustrations/proverb-0005.svg",
+        "alt": "いしのうえにもさんねんを表した絵"
+      },
+      {
+        "id": "proverbs-004",
+        "word": "ちりもつもればやまとなる",
+        "prompt": "小さなものも積み重なると大きくなるよ。",
+        "image": "illustrations/proverb-0006.svg",
+        "alt": "ちりもつもればやまとなるを表した絵"
+      },
+      {
+        "id": "proverbs-005",
+        "word": "おににかなぼう",
+        "prompt": "強いものがもっと強くなること。",
+        "image": "illustrations/proverb-0007.svg",
+        "alt": "おににかなぼうを表した絵"
+      },
+      {
+        "id": "proverbs-006",
+        "word": "わらうかどにはふくきたる",
+        "prompt": "笑顔の絶えない家に幸せが来るという教え。",
+        "image": "illustrations/proverb-0008.svg",
+        "alt": "わらうかどにはふくきたるを表した絵"
+      },
+      {
+        "id": "proverbs-007",
+        "word": "にとをおうものはいっとをもえず",
+        "prompt": "二つ欲張るとどちらも手に入らないことがある。",
+        "image": "illustrations/proverb-0009.svg",
+        "alt": "にとをおうものはいっとをもえずを表した絵"
+      },
+      {
+        "id": "proverbs-008",
+        "word": "ころばぬさきのつえ",
+        "prompt": "失敗する前に準備しておこう。",
+        "image": "illustrations/proverb-0012.svg",
+        "alt": "ころばぬさきのつえを表した絵"
+      },
+      {
+        "id": "proverbs-009",
+        "word": "ぜんはいそげ",
+        "prompt": "よいことはすぐに始めよう。",
+        "image": "illustrations/proverb-0013.svg",
+        "alt": "ぜんはいそげを表した絵"
+      },
+      {
+        "id": "proverbs-010",
+        "word": "ねこにこばん",
+        "prompt": "価値が分からないと貴重なものも役立たない。",
+        "image": "illustrations/proverb-0017.svg",
+        "alt": "ねこにこばんを表した絵"
+      },
+      {
+        "id": "proverbs-011",
+        "word": "とうだいもとくらし",
+        "prompt": "近くにあるものほど気づかないことがある。",
+        "image": "illustrations/proverb-0021.svg",
+        "alt": "とうだいもとくらしを表した絵"
+      },
+      {
+        "id": "proverbs-012",
+        "word": "もちはもちや",
+        "prompt": "得意な人に任せるとうまくいくよ。",
+        "image": "illustrations/proverb-0026.svg",
+        "alt": "もちはもちやを表した絵"
+      }
+    ]
+  },
+  {
+    "id": "shapes",
+    "title": "かたち・いろ・おおきさ",
+    "description": "同じ色や形を探してみよう。",
+    "cards": [
+      {
+        "id": "shapes-001",
+        "word": "まる",
+        "prompt": "丸い形を探そう。",
+        "image": "ehon/shapes-001.svg",
+        "alt": "まるを表した絵"
+      },
+      {
+        "id": "shapes-002",
+        "word": "さんかく",
+        "prompt": "三つの角があるね。",
+        "image": "ehon/shapes-002.svg",
+        "alt": "さんかくを表した絵"
+      },
+      {
+        "id": "shapes-003",
+        "word": "しかく",
+        "prompt": "四つの角があるね。",
+        "image": "ehon/shapes-003.svg",
+        "alt": "しかくを表した絵"
+      },
+      {
+        "id": "shapes-004",
+        "word": "ほし",
+        "prompt": "星の形を見つけよう。",
+        "image": "ehon/shapes-004.svg",
+        "alt": "ほしを表した絵"
+      },
+      {
+        "id": "shapes-005",
+        "word": "はーと",
+        "prompt": "ハートの形を探そう。",
+        "image": "ehon/shapes-005.svg",
+        "alt": "はーとを表した絵"
+      },
+      {
+        "id": "shapes-006",
+        "word": "だえん",
+        "prompt": "丸をのばしたような形だね。",
+        "image": "ehon/shapes-006.svg",
+        "alt": "だえんを表した絵"
+      },
+      {
+        "id": "shapes-007",
+        "word": "あか",
+        "prompt": "赤いものは何？",
+        "image": "ehon/shapes-007.svg",
+        "alt": "あかを表した絵"
+      },
+      {
+        "id": "shapes-008",
+        "word": "あお",
+        "prompt": "青いものは何？",
+        "image": "ehon/shapes-008.svg",
+        "alt": "あおを表した絵"
+      },
+      {
+        "id": "shapes-009",
+        "word": "きいろ",
+        "prompt": "黄色いものは何？",
+        "image": "ehon/shapes-009.svg",
+        "alt": "きいろを表した絵"
+      },
+      {
+        "id": "shapes-010",
+        "word": "みどり",
+        "prompt": "緑のものは何？",
+        "image": "ehon/shapes-010.svg",
+        "alt": "みどりを表した絵"
+      },
+      {
+        "id": "shapes-011",
+        "word": "むらさき",
+        "prompt": "紫のものは何？",
+        "image": "ehon/shapes-011.svg",
+        "alt": "むらさきを表した絵"
+      },
+      {
+        "id": "shapes-012",
+        "word": "ぴんく",
+        "prompt": "桃色のものは何？",
+        "image": "ehon/shapes-012.svg",
+        "alt": "ぴんくを表した絵"
+      },
+      {
+        "id": "shapes-013",
+        "word": "しろ",
+        "prompt": "白いものは何？",
+        "image": "ehon/shapes-013.svg",
+        "alt": "しろを表した絵"
+      },
+      {
+        "id": "shapes-014",
+        "word": "くろ",
+        "prompt": "黒いものは何？",
+        "image": "ehon/shapes-014.svg",
+        "alt": "くろを表した絵"
+      },
+      {
+        "id": "shapes-015",
+        "word": "ちゃいろ",
+        "prompt": "茶色いものは何？",
+        "image": "ehon/shapes-015.svg",
+        "alt": "ちゃいろを表した絵"
+      },
+      {
+        "id": "shapes-016",
+        "word": "おれんじ",
+        "prompt": "橙色のものは何？",
+        "image": "ehon/shapes-016.svg",
+        "alt": "おれんじを表した絵"
+      },
+      {
+        "id": "shapes-017",
+        "word": "おおきい",
+        "prompt": "大きな丸はどれ？",
+        "image": "ehon/shapes-017.svg",
+        "alt": "おおきいを表した絵"
+      },
+      {
+        "id": "shapes-018",
+        "word": "ちいさい",
+        "prompt": "小さな丸はどれ？",
+        "image": "ehon/shapes-018.svg",
+        "alt": "ちいさいを表した絵"
+      },
+      {
+        "id": "shapes-019",
+        "word": "ながい",
+        "prompt": "長さを比べよう。",
+        "image": "ehon/shapes-019.svg",
+        "alt": "ながいを表した絵"
+      },
+      {
+        "id": "shapes-020",
+        "word": "みじかい",
+        "prompt": "短い方を見つけよう。",
+        "image": "ehon/shapes-020.svg",
+        "alt": "みじかいを表した絵"
+      },
+      {
+        "id": "shapes-021",
+        "word": "たかい",
+        "prompt": "高さを比べよう。",
+        "image": "ehon/shapes-021.svg",
+        "alt": "たかいを表した絵"
+      },
+      {
+        "id": "shapes-022",
+        "word": "ひくい",
+        "prompt": "低い方を見つけよう。",
+        "image": "ehon/shapes-022.svg",
+        "alt": "ひくいを表した絵"
+      },
+      {
+        "id": "shapes-023",
+        "word": "おおい",
+        "prompt": "数を比べよう。",
+        "image": "ehon/shapes-023.svg",
+        "alt": "おおいを表した絵"
+      },
+      {
+        "id": "shapes-024",
+        "word": "すくない",
+        "prompt": "少ない方はどれ？",
+        "image": "ehon/shapes-024.svg",
+        "alt": "すくないを表した絵"
+      }
+    ]
+  }
+]
