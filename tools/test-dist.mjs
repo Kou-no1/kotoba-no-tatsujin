@@ -7,8 +7,8 @@ assert(!html.includes('/src/main.tsx'),'development TSX must not be deployed');
 const assets=[...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map(m=>m[1]);
 assert(assets.some(p=>p.endsWith('.js')),'compiled JS missing');
 assert(assets.some(p=>p.endsWith('.css')),'compiled CSS missing');
-for(const path of [...assets,'./sw.js','./manifest.webmanifest','./favicon.svg','./hero.svg','./illustrations/catalog.json','./ehon/catalog.json'])assert(existsSync(resolve(dist,path)),'missing '+path);
-for(const file of ['illustrations/catalog.json','ehon/catalog.json']){
+for(const path of [...assets,'./sw.js','./manifest.webmanifest','./favicon.svg','./art-catalog.json','./illustrations/catalog.json','./ehon/catalog.json'])assert(existsSync(resolve(dist,path)),'missing '+path);
+for(const file of ['illustrations/catalog.json','ehon/catalog.json','art-catalog.json']){
  const paths=JSON.parse(readFileSync(resolve(dist,file),'utf8'));
  for(const path of paths)assert(existsSync(resolve(dist,path)),'missing '+path);
 }

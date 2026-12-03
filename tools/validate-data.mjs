@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {validateArt} from './art-validation.mjs';
 const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const entries=json('../src/data/entries.json'),manifest=json('../public/illustrations/catalog.json');
 assert.equal(entries.length,221);assert.equal(manifest.length,70);
@@ -15,11 +17,13 @@ for(const e of entries){
  assert(['literal','situation'].includes(e.imageKind));
  const p=e.images[e.imageKind];
  if(p!==null){
-  assert.equal(p,'illustrations/'+e.id+'.svg');assert(!paths.has(p));paths.add(p);assert(e.imageAlt.trim());
-  const svg=readFileSync(new URL('../public/'+p,import.meta.url),'utf8');assert(svg.startsWith('<svg ')&&svg.trim().endsWith('</svg>'));
-  assert(svg.includes('viewBox="0 0 320 210"')&&svg.includes('<title>'));
-  assert(!/<(?:text|script|image|foreignObject)\b/i.test(svg));
-  assert(!drawings.has(svg));drawings.add(svg);
+  assert(['illustrations/'+e.id+'.svg','illustrations/'+e.id+'.webp'].includes(p));assert(!paths.has(p));paths.add(p);assert(e.imageAlt.trim());
+  const bytes=validateArt(new URL('../public/'+p,import.meta.url),p);
+  if(p.endsWith('.svg')){
+    const svg=bytes.toString('utf8');assert(svg.includes('viewBox="0 0 320 210"')&&svg.includes('<title>'));
+    assert(!/<(?:text|script|image|foreignObject)\b/i.test(svg));
+  }
+  const digest=createHash('sha256').update(bytes).digest('hex');assert(!drawings.has(digest));drawings.add(digest);
  }else{assert.equal(e.images.literal,null);assert.equal(e.images.situation,null)}
  assert(e.images[e.imageKind==='literal'?'situation':'literal']===null);
  if(e.reviewStatus==='draft')assert(e.quizTypes.length===0);
@@ -27,4 +31,4 @@ for(const e of entries){
 assert.deepEqual(counts,{proverb:81,yoji:70,idiom:70});
 assert.deepEqual(new Set(manifest),paths);
 for(const e of entries)for(const w of [...e.synonyms,...e.antonyms])assert(words.has(w)&&w!==e.word,'related word '+w);
-console.log('221 entries and 70 unique dictionary SVGs: structural validation passed; semantic review pending.');
+console.log('221 entries and 70 unique dictionary illustrations: structural validation passed; semantic review pending.');
