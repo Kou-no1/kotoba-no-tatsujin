@@ -19,11 +19,13 @@
       "失敗"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0001.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "木の枝から落ちる猿。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0002",
@@ -42,11 +44,13 @@
       "安全"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0002.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "川を避けて橋のある安全な道を選ぶ人。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0003",
@@ -66,10 +70,12 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0003.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "荷物を持つ人を助け、あとで別の人から助けてもらう。",
+    "imageKind": "situation"
   },
   {
     "id": "proverb-0004",
@@ -88,11 +94,13 @@
       "判断"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0004.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "目の前の木だけを見て後ろの森に気づかない人。",
+    "imageKind": "literal"
   },
   {
     "id": "yoji-0001",
@@ -110,11 +118,13 @@
       "工夫"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0001.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "一つの石の先に二羽の鳥がいる。",
+    "imageKind": "literal"
   },
   {
     "id": "yoji-0002",
@@ -134,11 +144,13 @@
       "努力"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0002.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "転がっただるまが起き上がる。",
+    "imageKind": "literal"
   },
   {
     "id": "yoji-0003",
@@ -158,10 +170,12 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0003.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "昔の本を開いて新しい発見をした人。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0004",
@@ -180,10 +194,12 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0004.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "雨のため外遊びから室内の遊びに切り替える。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0001",
@@ -203,10 +219,12 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0001.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "仕事が山積みで猫にも手伝ってほしい人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0002",
@@ -226,10 +244,12 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0002.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "努力する人に頭を下げて敬意を示す人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0003",
@@ -249,10 +269,12 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0003.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "注意を聞いてつらそうな人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0004",
@@ -272,10 +294,12 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0004.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "二人が向かい合って本心を話す。",
+    "imageKind": "situation"
   },
   {
     "id": "proverb-0005",
@@ -294,11 +318,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0005.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "石の上に腰をおろして長い間待つ人。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0006",
@@ -317,11 +343,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0006.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "小さな粒が集まって大きな山になる。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0007",
@@ -340,11 +368,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0007.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "鬼が大きな金棒を持っている。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0008",
@@ -363,11 +393,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0008.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "家の前で笑う家族。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0009",
@@ -386,11 +418,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0009.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "二羽のうさぎが左右に逃げる。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0010",
@@ -409,11 +443,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0010.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "井戸の中の蛙と、外に広がる海。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0011",
@@ -433,10 +469,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0011.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "雨のあとに仲直りする二人。",
+    "imageKind": "situation"
   },
   {
     "id": "proverb-0012",
@@ -455,11 +493,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0012.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "石に気づいて先に杖を用意する人。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0013",
@@ -479,10 +519,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0013.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "落とし物を見つけ、持ち主に届けようとする人。",
+    "imageKind": "situation"
   },
   {
     "id": "proverb-0014",
@@ -504,11 +546,13 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0014.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "書き損じた紙と筆を見て困る書き手。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0015",
@@ -527,11 +571,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0015.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "枝にとまって爪を目立たせない鷹。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0016",
@@ -552,11 +598,13 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0016.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "話をする人と別の方向を向いた馬。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0017",
@@ -575,11 +623,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0017.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "小判より遊びに夢中な猫。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0018",
@@ -601,11 +651,13 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0018.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "川で流される河童。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0019",
@@ -625,10 +677,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0019.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "軽率な発言で困った相手。",
+    "imageKind": "situation"
   },
   {
     "id": "proverb-0020",
@@ -648,10 +702,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0020.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "相手の行動を見て、鏡で自分の姿を振り返る人。",
+    "imageKind": "situation"
   },
   {
     "id": "proverb-0021",
@@ -670,11 +726,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0021.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "灯明の明るい周囲と真下の暗い場所。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0022",
@@ -694,10 +752,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0022.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "耳で聞く場面から自分の目で観察する場面へ。",
+    "imageKind": "situation"
   },
   {
     "id": "proverb-0023",
@@ -716,11 +776,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0023.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "狸が逃げるそばで利益を計算する人。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0024",
@@ -739,11 +801,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0024.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "傾いた器から水がこぼれて広がる。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0025",
@@ -763,10 +827,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0025.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "提出してから間違いに気づいて困る人。",
+    "imageKind": "situation"
   },
   {
     "id": "proverb-0026",
@@ -785,11 +851,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0026.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "餅屋が杵と臼で餅をつく。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0027",
@@ -808,11 +876,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0027.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "小さな海老を餌に大きな鯛を釣る。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0028",
@@ -831,11 +901,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0028.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "鶴の鳴き声に周りの鳥が注目する。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0029",
@@ -854,11 +926,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0029.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "ひょうたんから馬が現れる。",
+    "imageKind": "literal"
   },
   {
     "id": "proverb-0030",
@@ -879,11 +953,13 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0030.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "柔らかい糠に釘が沈んでいく。",
+    "imageKind": "literal"
   },
   {
     "id": "yoji-0005",
@@ -902,10 +978,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0005.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "汗をかきながら全力で走る人。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0006",
@@ -925,10 +1003,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0006.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "二人が同じ気持ちを抱く。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0007",
@@ -948,10 +1028,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0007.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "十人がそれぞれ違う色の服を着ている。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0008",
@@ -971,10 +1053,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0008.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "お茶をはさんで出会った二人がほほえむ。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0009",
@@ -994,10 +1078,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0009.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "練習をさぼった人が後で残念な思いをする。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0010",
@@ -1017,10 +1103,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0010.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "三人が同じ意見を口にしている。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0011",
@@ -1040,10 +1128,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0011.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "二人が机を並べて勉強し、共に上達する。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0012",
@@ -1063,10 +1153,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0012.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "失敗した模型から工夫を重ねて完成に近づく。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0013",
@@ -1086,10 +1178,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0013.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "低い位置から立ち直り危機を抜け出す人。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0014",
@@ -1109,10 +1203,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0014.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "二つの道の前で迷う人。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0015",
@@ -1132,10 +1228,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0015.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "小さな芽が長い時間を経て大きな木になる。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0016",
@@ -1154,11 +1252,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0016.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "龍の絵に最後の目を描き入れる。",
+    "imageKind": "literal"
   },
   {
     "id": "yoji-0017",
@@ -1177,11 +1277,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0017.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "荒れた水の上で同じ船に乗る二人。",
+    "imageKind": "literal"
   },
   {
     "id": "yoji-0018",
@@ -1203,10 +1305,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0018.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "一度倒れた人が再び目標へ向かって進む。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0019",
@@ -1226,10 +1330,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0019.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "他の人と同じ向きへ流される人。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0020",
@@ -1249,10 +1355,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0020.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "周りが慌ただしい中、落ち着いている人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0005",
@@ -1272,10 +1380,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0005.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "仕事が多く目が回るほど忙しい人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0006",
@@ -1295,10 +1405,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0006.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "背筋を伸ばして誇らしそうに立つ人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0007",
@@ -1318,10 +1430,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0007.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "いたずらする猫を前に困っている人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0008",
@@ -1341,10 +1455,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0008.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "買い物の費用が用意した金額を超える。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0009",
@@ -1364,10 +1480,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0009.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "秘密を聞いた人がすぐ別の人に話す。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0010",
@@ -1386,11 +1504,13 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": null,
+      "literal": "illustrations/idiom-0010.svg",
       "situation": null
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "重い荷物を下ろしてほっとする人。",
+    "imageKind": "literal"
   },
   {
     "id": "idiom-0011",
@@ -1410,10 +1530,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0011.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "以前のもめ事を手放し仲直りする二人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0012",
@@ -1433,10 +1555,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0012.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "中央の人が多くの知り合いとつながる。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0013",
@@ -1456,10 +1580,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0013.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "表彰を受けた子を誇らしく思う人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0014",
@@ -1479,10 +1605,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0014.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "窓と時計を見ながら楽しみに待つ人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0015",
@@ -1502,10 +1630,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0015.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "何度も楽器を練習し上達する人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0016",
@@ -1525,10 +1655,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0016.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "注意深く周囲を見張る人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0017",
@@ -1548,10 +1680,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0017.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "遠慮せず率直に意見を伝える人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0018",
@@ -1571,10 +1705,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0018.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "突然の物音に驚き冷や汗をかく人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0019",
@@ -1594,10 +1730,12 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0019.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "連絡を待ちながら心配する人。",
+    "imageKind": "situation"
   },
   {
     "id": "idiom-0020",
@@ -1617,9 +1755,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0020.svg"
     },
     "quizTypes": [],
-    "reviewStatus": "draft"
+    "reviewStatus": "draft",
+    "imageAlt": "急いで困っている人に高い代金を要求する人。",
+    "imageKind": "situation"
   }
 ]

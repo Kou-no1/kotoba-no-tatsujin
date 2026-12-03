@@ -14,6 +14,8 @@ export interface Entry {
   antonyms: string[];
   tags: string[];
   images: { literal: string | null; situation: string | null };
+  imageAlt: string;
+  imageKind: 'literal' | 'situation';
   quizTypes: string[];
   reviewStatus: 'draft' | 'verified';
 }
