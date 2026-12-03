@@ -1,0 +1,1294 @@
+[
+  {
+    "entryId": "proverb-0001",
+    "context": "木登りが得意な猿でも、時には枝から落ちる。",
+    "blank": "落ちる",
+    "wrongFill": [
+      "のぼる",
+      "ねむる",
+      "走る"
+    ],
+    "distractors": [
+      "proverb-0007",
+      "proverb-0008",
+      "proverb-0009",
+      "proverb-0012",
+      "proverb-0025"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0002",
+    "context": "急いで駅に向かうなら、危険な抜け道ではなく安全な大通りを通る方が確実だ。",
+    "blank": "回れ",
+    "wrongFill": [
+      "走れ",
+      "止まれ",
+      "戻れ"
+    ],
+    "distractors": [
+      "proverb-0005",
+      "proverb-0006",
+      "proverb-0015",
+      "proverb-0017",
+      "proverb-0021"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "急がば回れだから、危険な近道を選んで少しでも早く着こう。",
+      "explanation": "急ぐときこそ、安全で確実な方法を選ぶという教えです。"
+    }
+  },
+  {
+    "entryId": "proverb-0003",
+    "context": "困っていた人を助けたら、別の日に自分が困ったときにも助けてもらえた。",
+    "blank": "人",
+    "wrongFill": [
+      "親",
+      "友",
+      "世"
+    ],
+    "distractors": [
+      "proverb-0004",
+      "proverb-0014",
+      "proverb-0016",
+      "proverb-0022",
+      "proverb-0027"
+    ],
+    "image": false,
+    "usage": {
+      "wrong": "情けは人のためならずだから、困っている人は絶対に助けてはいけない。",
+      "explanation": "人への親切は巡り巡って自分のためにもなる、という意味です。"
+    }
+  },
+  {
+    "entryId": "proverb-0004",
+    "context": "一つの小さなミスばかり調べていて、計画全体が遅れていることを見落とした。",
+    "blank": "森",
+    "wrongFill": [
+      "山",
+      "川",
+      "空"
+    ],
+    "distractors": [
+      "proverb-0003",
+      "proverb-0014",
+      "proverb-0016",
+      "proverb-0022",
+      "proverb-0027"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0005",
+    "context": "なかなか上達しなくても、毎日練習を続けることで力がついた。",
+    "blank": "三年",
+    "wrongFill": [
+      "三日",
+      "三月",
+      "三時間"
+    ],
+    "distractors": [
+      "proverb-0002",
+      "proverb-0006",
+      "proverb-0015",
+      "proverb-0017",
+      "proverb-0021"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0006",
+    "context": "一日十円の貯金でも、何年も続ければまとまった金額になる。",
+    "blank": "山",
+    "wrongFill": [
+      "谷",
+      "川",
+      "海"
+    ],
+    "distractors": [
+      "proverb-0002",
+      "proverb-0005",
+      "proverb-0015",
+      "proverb-0017",
+      "proverb-0021"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "ちりも積もれば山となるので、少しずつ貯金しても金額は決して増えない。",
+      "explanation": "小さなものでも積み重ねれば大きくなります。"
+    }
+  },
+  {
+    "entryId": "proverb-0007",
+    "context": "もともと強いチームにさらに優秀な選手が加わり、ますます強くなった。",
+    "blank": "金棒",
+    "wrongFill": [
+      "木刀",
+      "鉄砲",
+      "石"
+    ],
+    "distractors": [
+      "proverb-0001",
+      "proverb-0008",
+      "proverb-0009",
+      "proverb-0012",
+      "proverb-0025"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0008",
+    "context": "いつも笑顔で明るく過ごす家には、幸せが訪れるという教え。",
+    "blank": "福",
+    "wrongFill": [
+      "春",
+      "花",
+      "客"
+    ],
+    "distractors": [
+      "proverb-0001",
+      "proverb-0007",
+      "proverb-0009",
+      "proverb-0012",
+      "proverb-0025"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0009",
+    "context": "同時に二つの獲物を捕まえようとして、どちらも逃してしまった。",
+    "blank": "一兎",
+    "wrongFill": [
+      "一羽",
+      "一匹",
+      "一頭"
+    ],
+    "distractors": [
+      "proverb-0001",
+      "proverb-0007",
+      "proverb-0008",
+      "proverb-0012",
+      "proverb-0025"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "二兎を追う者は一兎をも得ずとは、欲張れば必ず両方とも手に入るという意味だ。",
+      "explanation": "二つを欲張って、どちらも得られないことを戒めます。"
+    }
+  },
+  {
+    "entryId": "proverb-0010",
+    "context": "自分の学校のことだけを知り、ほかの学校のさまざまな工夫を知らなかった。",
+    "blank": "大海",
+    "wrongFill": [
+      "大空",
+      "大山",
+      "大地"
+    ],
+    "distractors": [
+      "proverb-0020",
+      "proverb-0024",
+      "proverb-0028",
+      "proverb-0029",
+      "proverb-0030"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0011",
+    "context": "一度けんかした二人が十分に話し合い、以前より深く理解し合えるようになった。",
+    "blank": "地",
+    "wrongFill": [
+      "道",
+      "山",
+      "石"
+    ],
+    "distractors": [
+      "proverb-0013",
+      "proverb-0018",
+      "proverb-0019",
+      "proverb-0023",
+      "proverb-0026"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "proverb-0012",
+    "context": "データが消えて困る前に、念のため予備のファイルを作っておいた。",
+    "blank": "杖",
+    "wrongFill": [
+      "靴",
+      "傘",
+      "帽子"
+    ],
+    "distractors": [
+      "proverb-0001",
+      "proverb-0007",
+      "proverb-0008",
+      "proverb-0009",
+      "proverb-0025"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0013",
+    "context": "困っている人を見つけ、よいことだと思ったので迷わずすぐに手伝った。",
+    "blank": "善",
+    "wrongFill": [
+      "悪",
+      "道",
+      "時"
+    ],
+    "distractors": [
+      "proverb-0011",
+      "proverb-0018",
+      "proverb-0019",
+      "proverb-0023",
+      "proverb-0026"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "proverb-0014",
+    "context": "書道の名人でも、時には筆を滑らせて文字を書き損じることがある。",
+    "blank": "筆",
+    "wrongFill": [
+      "手",
+      "墨",
+      "紙"
+    ],
+    "distractors": [
+      "proverb-0003",
+      "proverb-0004",
+      "proverb-0016",
+      "proverb-0022",
+      "proverb-0027"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0015",
+    "context": "本当に実力がある選手は、むやみに自分の強さを自慢しない。",
+    "blank": "爪",
+    "wrongFill": [
+      "羽",
+      "目",
+      "くちばし"
+    ],
+    "distractors": [
+      "proverb-0002",
+      "proverb-0005",
+      "proverb-0006",
+      "proverb-0017",
+      "proverb-0021"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "能ある鷹は爪を隠すというから、実力がある人は必ず自慢し続ける。",
+      "explanation": "実力がある人はむやみに自慢しない、という意味です。"
+    }
+  },
+  {
+    "entryId": "proverb-0016",
+    "context": "何度注意をしても、相手に聞こうとする気がなく全く効果がない。",
+    "blank": "念仏",
+    "wrongFill": [
+      "子守歌",
+      "手紙",
+      "返事"
+    ],
+    "distractors": [
+      "proverb-0003",
+      "proverb-0004",
+      "proverb-0014",
+      "proverb-0022",
+      "proverb-0027"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0017",
+    "context": "価値の分からない相手にとても高価な品を渡しても、うまく生かしてもらえない。",
+    "blank": "小判",
+    "wrongFill": [
+      "鈴",
+      "魚",
+      "首輪"
+    ],
+    "distractors": [
+      "proverb-0002",
+      "proverb-0005",
+      "proverb-0006",
+      "proverb-0015",
+      "proverb-0021"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0018",
+    "context": "泳ぎが上手なはずの人が、水の中で思わぬ失敗をした。",
+    "blank": "川流れ",
+    "wrongFill": [
+      "海渡り",
+      "川遊び",
+      "山登り"
+    ],
+    "distractors": [
+      "proverb-0011",
+      "proverb-0013",
+      "proverb-0019",
+      "proverb-0023",
+      "proverb-0026"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0019",
+    "context": "よく考えずに人の秘密を話したことが原因で、もめ事が起きてしまった。",
+    "blank": "災い",
+    "wrongFill": [
+      "幸せ",
+      "喜び",
+      "楽しみ"
+    ],
+    "distractors": [
+      "proverb-0011",
+      "proverb-0013",
+      "proverb-0018",
+      "proverb-0023",
+      "proverb-0026"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "proverb-0020",
+    "context": "友達が乱暴な言葉を使っているのを見て、自分の言葉遣いも見直した。",
+    "blank": "我が",
+    "wrongFill": [
+      "人の",
+      "君の",
+      "世の"
+    ],
+    "distractors": [
+      "proverb-0010",
+      "proverb-0024",
+      "proverb-0028",
+      "proverb-0029",
+      "proverb-0030"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "proverb-0021",
+    "context": "なくしたと思って探していた眼鏡が、実は自分の頭の上にあった。",
+    "blank": "暗し",
+    "wrongFill": [
+      "明るし",
+      "遠し",
+      "近し"
+    ],
+    "distractors": [
+      "proverb-0002",
+      "proverb-0005",
+      "proverb-0006",
+      "proverb-0015",
+      "proverb-0017"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0022",
+    "context": "説明を何度も聞くよりも、実際に現地へ行って一度見る方がよく理解できた。",
+    "blank": "一見",
+    "wrongFill": [
+      "一聞",
+      "一言",
+      "一読"
+    ],
+    "distractors": [
+      "proverb-0003",
+      "proverb-0004",
+      "proverb-0014",
+      "proverb-0016",
+      "proverb-0027"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0023",
+    "context": "まだ受け取っていない賞金を当てにして、買い物の予定を立てている。",
+    "blank": "皮算用",
+    "wrongFill": [
+      "皮財布",
+      "毛算用",
+      "金計算"
+    ],
+    "distractors": [
+      "proverb-0011",
+      "proverb-0013",
+      "proverb-0018",
+      "proverb-0019",
+      "proverb-0026"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0024",
+    "context": "大切な資料を完全に消してしまい、元の状態には戻せなくなった。",
+    "blank": "盆",
+    "wrongFill": [
+      "皿",
+      "池",
+      "川"
+    ],
+    "distractors": [
+      "proverb-0010",
+      "proverb-0020",
+      "proverb-0028",
+      "proverb-0029",
+      "proverb-0030"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "覆水盆に返らずとは、一度起きたことは必ず完全に元に戻せるという意味だ。",
+      "explanation": "一度起きたことは元に戻せない、という意味です。"
+    }
+  },
+  {
+    "entryId": "proverb-0025",
+    "context": "提出が終わってから確認不足を悔やんでも、締め切りには間に合わない。",
+    "blank": "先",
+    "wrongFill": [
+      "後",
+      "前",
+      "横"
+    ],
+    "distractors": [
+      "proverb-0001",
+      "proverb-0007",
+      "proverb-0008",
+      "proverb-0009",
+      "proverb-0012"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "proverb-0026",
+    "context": "自分で無理に修理するよりも、その仕事を専門とする人に任せる方がよい。",
+    "blank": "餅屋",
+    "wrongFill": [
+      "魚屋",
+      "本屋",
+      "花屋"
+    ],
+    "distractors": [
+      "proverb-0011",
+      "proverb-0013",
+      "proverb-0018",
+      "proverb-0019",
+      "proverb-0023"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0027",
+    "context": "わずかな費用をかけただけで、とても大きな利益を得られた。",
+    "blank": "鯛",
+    "wrongFill": [
+      "鯉",
+      "鮭",
+      "鯖"
+    ],
+    "distractors": [
+      "proverb-0003",
+      "proverb-0004",
+      "proverb-0014",
+      "proverb-0016",
+      "proverb-0022"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0028",
+    "context": "なかなか決まらなかった議論が、権限を持つ会長の一言で決まった。",
+    "blank": "鶴",
+    "wrongFill": [
+      "亀",
+      "鷹",
+      "雀"
+    ],
+    "distractors": [
+      "proverb-0010",
+      "proverb-0020",
+      "proverb-0024",
+      "proverb-0029",
+      "proverb-0030"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0029",
+    "context": "実現するはずがないと思っていた冗談のような企画が、本当に実現した。",
+    "blank": "駒",
+    "wrongFill": [
+      "鳥",
+      "花",
+      "玉"
+    ],
+    "distractors": [
+      "proverb-0010",
+      "proverb-0020",
+      "proverb-0024",
+      "proverb-0028",
+      "proverb-0030"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "proverb-0030",
+    "context": "いくら忠告を重ねても、手応えがなく何の変化も起きなかった。",
+    "blank": "釘",
+    "wrongFill": [
+      "糸",
+      "針",
+      "紙"
+    ],
+    "distractors": [
+      "proverb-0010",
+      "proverb-0020",
+      "proverb-0024",
+      "proverb-0028",
+      "proverb-0029"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0001",
+    "context": "買い物に歩いて行ったら、用事も済ませられ、運動にもなった。",
+    "blank": "鳥",
+    "wrongFill": [
+      "魚",
+      "虫",
+      "羽"
+    ],
+    "distractors": [
+      "yoji-0007",
+      "yoji-0009",
+      "yoji-0014",
+      "yoji-0018"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "一石二鳥とは、一つの行動で二つの利益を失うことだ。",
+      "explanation": "一つの行動で二つの利益を得ることです。"
+    }
+  },
+  {
+    "entryId": "yoji-0002",
+    "context": "何度転んだり失敗したりしても、そのたびに立ち上がり挑戦を続ける。",
+    "blank": "起",
+    "wrongFill": [
+      "立",
+      "倒",
+      "走"
+    ],
+    "distractors": [
+      "yoji-0003",
+      "yoji-0008",
+      "yoji-0010",
+      "yoji-0017"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0003",
+    "context": "昔の資料を学び直したことで、新しい発見をした。",
+    "blank": "故",
+    "wrongFill": [
+      "古",
+      "昔",
+      "旧"
+    ],
+    "distractors": [
+      "yoji-0002",
+      "yoji-0008",
+      "yoji-0010",
+      "yoji-0017"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "温故知新とは、昔のことを一切学ばずに新しいことだけを学ぶことだ。",
+      "explanation": "昔のことを学び、そこから新しい知識を得ることです。"
+    }
+  },
+  {
+    "entryId": "yoji-0004",
+    "context": "雨が降って予定が変わっても、その状況に合ったやり方に切り替えた。",
+    "blank": "機",
+    "wrongFill": [
+      "時",
+      "気",
+      "期"
+    ],
+    "distractors": [
+      "yoji-0005",
+      "yoji-0011",
+      "yoji-0015",
+      "yoji-0019"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "どんな状況でも絶対にやり方を変えないことを臨機応変という。",
+      "explanation": "その場の状況に応じて適切に対応することです。"
+    }
+  },
+  {
+    "entryId": "yoji-0005",
+    "context": "目標に向かって、持っている力をすべて出して取り組む。",
+    "blank": "懸",
+    "wrongFill": [
+      "献",
+      "権",
+      "健"
+    ],
+    "distractors": [
+      "yoji-0004",
+      "yoji-0011",
+      "yoji-0015",
+      "yoji-0019"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0006",
+    "context": "言葉に出さなくても、二人の気持ちや考えが通じ合った。",
+    "blank": "伝",
+    "wrongFill": [
+      "転",
+      "電",
+      "展"
+    ],
+    "distractors": [
+      "yoji-0012",
+      "yoji-0013",
+      "yoji-0016",
+      "yoji-0020"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0007",
+    "context": "人によって好きなものや考え方は違い、それぞれの個性がある。",
+    "blank": "色",
+    "wrongFill": [
+      "人",
+      "声",
+      "心"
+    ],
+    "distractors": [
+      "yoji-0001",
+      "yoji-0009",
+      "yoji-0014",
+      "yoji-0018"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0008",
+    "context": "今会っている人とは二度と同じように会えないかもしれないので、出会いを大切にする。",
+    "blank": "会",
+    "wrongFill": [
+      "回",
+      "合",
+      "開"
+    ],
+    "distractors": [
+      "yoji-0002",
+      "yoji-0003",
+      "yoji-0010",
+      "yoji-0017"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0009",
+    "context": "勉強をしないで遊んでばかりいた結果、自分の成績が下がった。",
+    "blank": "得",
+    "wrongFill": [
+      "徳",
+      "特",
+      "読"
+    ],
+    "distractors": [
+      "yoji-0001",
+      "yoji-0007",
+      "yoji-0014",
+      "yoji-0018"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "yoji-0010",
+    "context": "質問をすると、そこにいた人たちが口をそろえて同じ答えを言った。",
+    "blank": "音",
+    "wrongFill": [
+      "声",
+      "言",
+      "語"
+    ],
+    "distractors": [
+      "yoji-0002",
+      "yoji-0003",
+      "yoji-0008",
+      "yoji-0017"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "全員が全く違う意見を言うことを異口同音という。",
+      "explanation": "多くの人が同じことを言うことです。"
+    }
+  },
+  {
+    "entryId": "yoji-0011",
+    "context": "仲間と互いに励まし合い、技を競いながら一緒に成長した。",
+    "blank": "磨",
+    "wrongFill": [
+      "摩",
+      "魔",
+      "麻"
+    ],
+    "distractors": [
+      "yoji-0004",
+      "yoji-0005",
+      "yoji-0015",
+      "yoji-0019"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0012",
+    "context": "実験がうまくいかず、条件を変えて何度も試し、解決方法を見つけた。",
+    "blank": "錯",
+    "wrongFill": [
+      "作",
+      "策",
+      "昨"
+    ],
+    "distractors": [
+      "yoji-0006",
+      "yoji-0013",
+      "yoji-0016",
+      "yoji-0020"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0013",
+    "context": "試合で絶望的な状況だったが、最後の活躍で危機を切り抜けた。",
+    "blank": "生",
+    "wrongFill": [
+      "成",
+      "正",
+      "性"
+    ],
+    "distractors": [
+      "yoji-0006",
+      "yoji-0012",
+      "yoji-0016",
+      "yoji-0020"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "yoji-0014",
+    "context": "どちらを買うかいつまでも迷い、なかなか決められない。",
+    "blank": "断",
+    "wrongFill": [
+      "段",
+      "談",
+      "団"
+    ],
+    "distractors": [
+      "yoji-0001",
+      "yoji-0007",
+      "yoji-0009",
+      "yoji-0018"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0015",
+    "context": "すぐには成果が出なかったが、長年の努力を重ねて後に大きな成果を残した。",
+    "blank": "晩",
+    "wrongFill": [
+      "番",
+      "万",
+      "満"
+    ],
+    "distractors": [
+      "yoji-0004",
+      "yoji-0005",
+      "yoji-0011",
+      "yoji-0019"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0016",
+    "context": "作品はほぼ完成しており、最後の大切な仕上げを加えることで見事に完成した。",
+    "blank": "睛",
+    "wrongFill": [
+      "晴",
+      "清",
+      "情"
+    ],
+    "distractors": [
+      "yoji-0006",
+      "yoji-0012",
+      "yoji-0013",
+      "yoji-0020"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0017",
+    "context": "仲が悪い二人が同じ船に乗り合わせ、嵐を乗り切るために力を合わせた。",
+    "blank": "舟",
+    "wrongFill": [
+      "船",
+      "車",
+      "州"
+    ],
+    "distractors": [
+      "yoji-0002",
+      "yoji-0003",
+      "yoji-0008",
+      "yoji-0010"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "yoji-0018",
+    "context": "一度敗れたチームが勢いを取り戻し、再び優勝を目指して挑戦する。",
+    "blank": "来",
+    "wrongFill": [
+      "回",
+      "帰",
+      "進"
+    ],
+    "distractors": [
+      "yoji-0001",
+      "yoji-0007",
+      "yoji-0009",
+      "yoji-0014"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "yoji-0019",
+    "context": "自分では考えず、周りの人が賛成するからという理由で軽々しく賛成した。",
+    "blank": "雷",
+    "wrongFill": [
+      "来",
+      "礼",
+      "霊"
+    ],
+    "distractors": [
+      "yoji-0004",
+      "yoji-0005",
+      "yoji-0011",
+      "yoji-0015"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "自分の考えを持ち、周りに流されない態度を付和雷同という。",
+      "explanation": "自分の考えを持たず、他人に軽々しく同調することです。"
+    }
+  },
+  {
+    "entryId": "yoji-0020",
+    "context": "突然の予定変更にも驚いたり慌てたりせず、落ち着いている。",
+    "blank": "若",
+    "wrongFill": [
+      "弱",
+      "苦",
+      "着"
+    ],
+    "distractors": [
+      "yoji-0006",
+      "yoji-0012",
+      "yoji-0013",
+      "yoji-0016"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "少しの出来事にも慌てふためくことを泰然自若という。",
+      "explanation": "何が起きても落ち着いている様子です。"
+    }
+  },
+  {
+    "entryId": "idiom-0001",
+    "context": "仕事が多すぎて、誰でもよいから手伝ってほしい。",
+    "blank": "手",
+    "wrongFill": [
+      "足",
+      "耳",
+      "顔"
+    ],
+    "distractors": [
+      "idiom-0002",
+      "idiom-0008",
+      "idiom-0009",
+      "idiom-0014"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0002",
+    "context": "毎朝欠かさず地域を掃除する人の努力に感心し、尊敬の気持ちになった。",
+    "blank": "頭",
+    "wrongFill": [
+      "肩",
+      "顔",
+      "首"
+    ],
+    "distractors": [
+      "idiom-0001",
+      "idiom-0008",
+      "idiom-0009",
+      "idiom-0014"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "相手を見下し、ばかにする気持ちを頭が下がるという。",
+      "explanation": "相手の努力や行動に感心し、尊敬する気持ちになることです。"
+    }
+  },
+  {
+    "entryId": "idiom-0003",
+    "context": "自分の直すべき欠点を指摘され、その話を聞くのがつらくなった。",
+    "blank": "耳",
+    "wrongFill": [
+      "目",
+      "鼻",
+      "口"
+    ],
+    "distractors": [
+      "idiom-0004",
+      "idiom-0005",
+      "idiom-0012",
+      "idiom-0018"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0004",
+    "context": "隠し事をやめ、二人で本心を率直に打ち明け合った。",
+    "blank": "腹",
+    "wrongFill": [
+      "胸",
+      "頭",
+      "背"
+    ],
+    "distractors": [
+      "idiom-0003",
+      "idiom-0005",
+      "idiom-0012",
+      "idiom-0018"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0005",
+    "context": "仕事が次から次へと舞い込み、休む暇もなく非常に忙しい。",
+    "blank": "目",
+    "wrongFill": [
+      "耳",
+      "口",
+      "足"
+    ],
+    "distractors": [
+      "idiom-0003",
+      "idiom-0004",
+      "idiom-0012",
+      "idiom-0018"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0006",
+    "context": "自分が最後まで努力したことを誇りに思い、自信を持って行動する。",
+    "blank": "胸",
+    "wrongFill": [
+      "腹",
+      "背",
+      "肩"
+    ],
+    "distractors": [
+      "idiom-0007",
+      "idiom-0010",
+      "idiom-0015",
+      "idiom-0017"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0007",
+    "context": "いたずらを繰り返す子犬の扱いに困り、どうすればよいか悩んでいる。",
+    "blank": "手",
+    "wrongFill": [
+      "足",
+      "腕",
+      "指"
+    ],
+    "distractors": [
+      "idiom-0006",
+      "idiom-0010",
+      "idiom-0015",
+      "idiom-0017"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "idiom-0008",
+    "context": "予定では千円だった買い物に千五百円かかり、予算を超えてしまった。",
+    "blank": "足",
+    "wrongFill": [
+      "手",
+      "耳",
+      "首"
+    ],
+    "distractors": [
+      "idiom-0001",
+      "idiom-0002",
+      "idiom-0009",
+      "idiom-0014"
+    ],
+    "image": false,
+    "usage": {
+      "wrong": "予算内にぴったり収まったことを足が出るという。",
+      "explanation": "支出が予算を超えることです。"
+    }
+  },
+  {
+    "entryId": "idiom-0009",
+    "context": "人から聞いた秘密をすぐ他の人に話してしまう。",
+    "blank": "口",
+    "wrongFill": [
+      "手",
+      "足",
+      "腰"
+    ],
+    "distractors": [
+      "idiom-0001",
+      "idiom-0002",
+      "idiom-0008",
+      "idiom-0014"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "秘密を決して他人に話さない性質を口が軽いという。",
+      "explanation": "秘密などをすぐに人に話してしまう性質です。"
+    }
+  },
+  {
+    "entryId": "idiom-0010",
+    "context": "大きな責任を伴う仕事が無事に終わって、気持ちが楽になった。",
+    "blank": "肩",
+    "wrongFill": [
+      "胸",
+      "手",
+      "頭"
+    ],
+    "distractors": [
+      "idiom-0006",
+      "idiom-0007",
+      "idiom-0015",
+      "idiom-0017"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0011",
+    "context": "前のもめ事はもう問題にしないことにして、また協力することにした。",
+    "blank": "水",
+    "wrongFill": [
+      "風",
+      "土",
+      "火"
+    ],
+    "distractors": [
+      "idiom-0013",
+      "idiom-0016",
+      "idiom-0019",
+      "idiom-0020"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0012",
+    "context": "地域のあちこちに知り合いがおり、人とのつながりが多い。",
+    "blank": "顔",
+    "wrongFill": [
+      "目",
+      "耳",
+      "口"
+    ],
+    "distractors": [
+      "idiom-0003",
+      "idiom-0004",
+      "idiom-0005",
+      "idiom-0018"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "知り合いが一人もいない人を顔が広いという。",
+      "explanation": "知り合いが多いことを表します。"
+    }
+  },
+  {
+    "entryId": "idiom-0013",
+    "context": "子供が表彰されたことを誇らしく思う。",
+    "blank": "鼻",
+    "wrongFill": [
+      "口",
+      "耳",
+      "目"
+    ],
+    "distractors": [
+      "idiom-0011",
+      "idiom-0016",
+      "idiom-0019",
+      "idiom-0020"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0014",
+    "context": "楽しみにしている知らせが早く届かないかと、待ち望んでいる。",
+    "blank": "首",
+    "wrongFill": [
+      "手",
+      "腕",
+      "足"
+    ],
+    "distractors": [
+      "idiom-0001",
+      "idiom-0002",
+      "idiom-0008",
+      "idiom-0009"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0015",
+    "context": "毎日楽器を練習して、演奏の技術を高める。",
+    "blank": "腕",
+    "wrongFill": [
+      "肩",
+      "顔",
+      "首"
+    ],
+    "distractors": [
+      "idiom-0006",
+      "idiom-0007",
+      "idiom-0010",
+      "idiom-0017"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "練習をせず技術を落とすことを腕を磨くという。",
+      "explanation": "練習や経験を通して技術を高めることです。"
+    }
+  },
+  {
+    "entryId": "idiom-0016",
+    "context": "不正や危険がないよう、周囲の様子を注意深く見張る。",
+    "blank": "目",
+    "wrongFill": [
+      "耳",
+      "口",
+      "鼻"
+    ],
+    "distractors": [
+      "idiom-0011",
+      "idiom-0013",
+      "idiom-0019",
+      "idiom-0020"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0017",
+    "context": "相手に遠慮して取り繕うことなく、思ったことを率直に言う。",
+    "blank": "歯",
+    "wrongFill": [
+      "舌",
+      "口",
+      "唇"
+    ],
+    "distractors": [
+      "idiom-0006",
+      "idiom-0007",
+      "idiom-0010",
+      "idiom-0015"
+    ],
+    "image": false
+  },
+  {
+    "entryId": "idiom-0018",
+    "context": "突然の事故に巻き込まれそうになり、とても怖い思いをした。",
+    "blank": "肝",
+    "wrongFill": [
+      "心",
+      "胃",
+      "頭"
+    ],
+    "distractors": [
+      "idiom-0003",
+      "idiom-0004",
+      "idiom-0005",
+      "idiom-0012"
+    ],
+    "image": true,
+    "usage": {
+      "wrong": "恐怖を全く感じず安心することを肝を冷やすという。",
+      "explanation": "非常に怖い思いをすることです。"
+    }
+  },
+  {
+    "entryId": "idiom-0019",
+    "context": "大事な連絡がまだ来ず、心配で落ち着かない。",
+    "blank": "気",
+    "wrongFill": [
+      "手",
+      "胸",
+      "首"
+    ],
+    "distractors": [
+      "idiom-0011",
+      "idiom-0013",
+      "idiom-0016",
+      "idiom-0020"
+    ],
+    "image": true
+  },
+  {
+    "entryId": "idiom-0020",
+    "context": "相手が急いで困っていることにつけ込んで、不当に高い値段を要求する。",
+    "blank": "足元",
+    "wrongFill": [
+      "手元",
+      "口元",
+      "耳元"
+    ],
+    "distractors": [
+      "idiom-0011",
+      "idiom-0013",
+      "idiom-0016",
+      "idiom-0019"
+    ],
+    "image": false
+  }
+]

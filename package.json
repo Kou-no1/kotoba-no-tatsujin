@@ -1,13 +1,13 @@
 {
   "name": "kotoba-no-tatsujin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node tools/validate-data.mjs"
+    "test": "node tools/validate-data.mjs && node tools/test-quiz.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

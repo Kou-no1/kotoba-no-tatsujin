@@ -70,6 +70,7 @@ export function Dictionary({category,setCategory,entryId}:{category:CategoryFilt
       {selected.synonyms.length>0&&<><h3>似た意味・関連する言葉</h3>{relatedWords(selected.synonyms)}</>}
       {selected.antonyms.length>0&&<><h3>反対の意味の言葉</h3>{relatedWords(selected.antonyms)}</>}
       <h3>テーマ</h3><div className="related-words">{selected.tags.map(t=><a key={t} href="#/dictionary" onClick={()=>{clear();setTag(t)}}>{t} →</a>)}</div>
+      <a className="primary dictionary-quiz-link" href={'#/quiz/'+selected.id}>この言葉を練習する →</a>
       {selected.category==='yoji'&&<a className="secondary kanken-link" href={kankenUrl}>漢字の読み書きは漢検まなび帖へ →</a>}
     </article>:<div className="notice">その言葉は見つかりませんでした。<a href="#/dictionary">図鑑に戻る</a></div>):<>
       <label className="search">ことばを探す<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="言葉・読み方・意味・テーマ"/></label>

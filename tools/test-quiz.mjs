@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+const read=path=>readFileSync(new URL(path,import.meta.url),'utf8');
+const entries=JSON.parse(read('../src/data/entries.json'));
+const cards=JSON.parse(read('../src/data/practice.json'));
+const compiled=ts.transpileModule(read('../src/engines/quizEngine.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const engine=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
+const {quizTypes,availableCount,buildSession,isCorrect,retryQuestions,buildQuestion}=engine;
+const bank={entries,cards};
+const index=new Map(entries.map(e=>[e.id,e]));
+assert.equal(cards.length,70);
+assert.equal(new Set(cards.map(c=>c.entryId)).size,70);
+assert.equal(cards.filter(c=>c.image).length,57);
+assert.equal(cards.filter(c=>c.usage).length,18);
+for(const c of cards){
+ const e=index.get(c.entryId);assert(e);
+ assert(c.context&&!c.context.includes(e.word));
+ assert(c.blank&&e.word.includes(c.blank));
+ assert.equal(c.wrongFill.length,3);assert.equal(new Set([c.blank,...c.wrongFill]).size,4);
+ assert(c.distractors.length>=3);
+ for(const id of c.distractors){const other=index.get(id);assert(other&&id!==c.entryId&&other.category===e.category);assert(!e.synonyms.includes(other.word)&&!other.synonyms.includes(e.word));}
+ assert.equal(e.reviewStatus,'draft');
+ if(c.usage){assert(c.usage.wrong.includes(e.word));assert(c.usage.explanation);}
+}
+let seed=42;
+const rng=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+let sessions=0,questions=0;
+const counts={};
+for(const category of ['all','proverb','yoji','idiom'])for(const level of ['all',1,2,3,4])for(const mode of ['mixed',...quizTypes]){
+ const config={category,level,mode,count:100};
+ const available=availableCount(bank,config);
+ const batch=buildSession(bank,config,undefined,rng);
+ assert.equal(batch.length,available,JSON.stringify(config));
+ assert.equal(new Set(batch.map(q=>q.entryId)).size,batch.length);
+ if(category==='all'&&level==='all')counts[mode]=batch.length;
+ for(const q of batch){
+  const e=index.get(q.entryId);
+  assert(category==='all'||e.category===category);assert(level==='all'||e.level===level);
+  assert(mode==='mixed'||mode===q.type);assert(q.prompt&&q.explanation&&q.answerText);
+  assert(isCorrect(q,q.answer));assert(!isCorrect(q,'___wrong___'));
+  if(q.mode==='choice'){
+   assert.equal(q.options.length,q.type==='usage'?2:4);
+   assert.equal(new Set(q.options.map(o=>o.id)).size,q.options.length);
+   assert.equal(q.options.filter(o=>isCorrect(q,o.id)).length,1);
+   const labels=q.options.map(o=>o.picture?o.picture.path:o.label);
+   assert.equal(new Set(labels).size,labels.length);
+   assert(q.options.every(o=>o.label||o.picture));
+  }else if(q.mode==='order'){
+   assert.equal(q.tiles.length,4);assert.equal(new Set(q.tiles.map(t=>t.id)).size,4);
+   assert.notEqual(q.tiles.map(t=>t.char).join(''),q.answer);
+   assert.deepEqual(q.tiles.map(t=>t.char).sort(),Array.from(q.answer).sort());
+  }else{assert.equal(q.answer.length,1);assert(isCorrect(q,' '+q.answer+' '))}
+  questions++;
+ }
+ assert.equal(retryQuestions(batch,rng).length,batch.length);
+ sessions++;
+}
+assert.equal(counts.mixed,70);assert.equal(counts['image-word'],57);assert.equal(counts['word-image'],57);
+assert.equal(counts.order,20);assert.equal(counts.writing,20);assert.equal(counts.usage,18);
+assert.equal(counts.context,70);assert.equal(counts.fill,70);assert.equal(counts['meaning-word'],70);assert.equal(counts['word-meaning'],70);assert.equal(counts.reading,70);assert.equal(counts.relation,7);
+const one=buildSession(bank,{category:'all',level:'all',mode:'mixed',count:20},['idiom-0001'],rng);
+assert.equal(one.length,1);assert.equal(one[0].entryId,'idiom-0001');
+assert.equal(buildSession(bank,{category:'idiom',level:'all',mode:'order',count:10},undefined,rng).length,0);
+assert.equal(buildSession(bank,{category:'all',level:'all',mode:'mixed',count:0}).length,0);
+for(const c of cards){const e=index.get(c.entryId);for(const type of quizTypes){const q=buildQuestion(bank,e,c,type,()=>.99999);if(q?.mode==='order')assert.notEqual(q.tiles.map(t=>t.char).join(''),q.answer)}}
+console.log('Quiz engine: '+sessions+' filter combinations, '+questions+' generated questions; '+JSON.stringify(counts));
