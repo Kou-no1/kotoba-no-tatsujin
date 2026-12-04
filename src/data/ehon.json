@@ -15,71 +15,71 @@
         "id": "feelings-002",
         "word": "かなしい",
         "prompt": "かなしいとき、どうしてほしい？",
-        "image": "ehon/feelings-002.svg",
-        "alt": "かなしいを表した絵"
+        "image": "ehon/feelings-002.webp",
+        "alt": "大切なおもちゃが壊れて、涙を流しながらうつむく子。"
       },
       {
         "id": "feelings-003",
         "word": "くやしい",
         "prompt": "うまくいかないとき、どんな気持ち？",
-        "image": "ehon/feelings-003.svg",
-        "alt": "くやしいを表した絵"
+        "image": "ehon/feelings-003.webp",
+        "alt": "一生懸命積んだ積み木が崩れ、悔しがる子。"
       },
       {
         "id": "feelings-004",
         "word": "びっくり",
         "prompt": "急に音がしたら、どんな顔になる？",
-        "image": "ehon/feelings-004.svg",
-        "alt": "びっくりを表した絵"
+        "image": "ehon/feelings-004.webp",
+        "alt": "突然風船が割れそうになり、目を大きく開いて驚く子。"
       },
       {
         "id": "feelings-005",
         "word": "こわい",
         "prompt": "こわいとき、だれに話す？",
-        "image": "ehon/feelings-005.svg",
-        "alt": "こわいを表した絵"
+        "image": "ehon/feelings-005.webp",
+        "alt": "雷を怖がり、安心できるよう大人に抱きつく子。"
       },
       {
         "id": "feelings-006",
         "word": "はずかしい",
         "prompt": "みんなの前に出るとき、どう感じる？",
-        "image": "ehon/feelings-006.svg",
-        "alt": "はずかしいを表した絵"
+        "image": "ehon/feelings-006.webp",
+        "alt": "友達の前で頬を赤くし、恥ずかしそうにうつむく子。"
       },
       {
         "id": "feelings-007",
         "word": "たのしい",
         "prompt": "何をしていると楽しい？",
-        "image": "ehon/feelings-007.svg",
-        "alt": "たのしいを表した絵"
+        "image": "ehon/feelings-007.webp",
+        "alt": "友達とシャボン玉で遊び、楽しそうに笑う子たち。"
       },
       {
         "id": "feelings-008",
         "word": "さびしい",
         "prompt": "大好きな人と離れたとき、どう感じる？",
-        "image": "ehon/feelings-008.svg",
-        "alt": "さびしいを表した絵"
+        "image": "ehon/feelings-008.webp",
+        "alt": "窓から出かける家族を見送り、寂しそうにする子。"
       },
       {
         "id": "feelings-009",
         "word": "いらいら",
         "prompt": "思い通りにならないとき、どうする？",
-        "image": "ehon/feelings-009.svg",
-        "alt": "いらいらを表した絵"
+        "image": "ehon/feelings-009.webp",
+        "alt": "靴ひもがうまく結べず、いらいらする子。"
       },
       {
         "id": "feelings-010",
         "word": "ほっとする",
         "prompt": "心配なことが終わると、どんな気持ち？",
-        "image": "ehon/feelings-010.svg",
-        "alt": "ほっとするを表した絵"
+        "image": "ehon/feelings-010.webp",
+        "alt": "ぬいぐるみを抱きしめ、ほっとした笑顔を見せる子。"
       },
       {
         "id": "feelings-011",
         "word": "わくわく",
         "prompt": "楽しみなことは何？",
-        "image": "ehon/feelings-011.svg",
-        "alt": "わくわくを表した絵"
+        "image": "ehon/feelings-011.webp",
+        "alt": "遠足の支度をしながら、楽しみな気持ちを膨らませる子。"
       },
       {
         "id": "feelings-012",
