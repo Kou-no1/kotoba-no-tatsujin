@@ -1,12 +1,12 @@
 /* アプリ内の静的資産だけをキャッシュする。別アプリの保存領域には触れない。 */
 const scope = new URL(self.registration.scope);
 const prefix = 'kotoba-tatsujin-' + scope.pathname + '-';
-const cacheName = prefix + 'v13';
+const cacheName = prefix + 'v14';
 const within = url => url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
     const cache = await caches.open(cacheName);
-    await cache.addAll(['./','./index.html','./manifest.webmanifest','./favicon.svg','./art-catalog.json','./illustrations/catalog.json','./ehon/catalog.json'].map(path=>new URL(path,scope).href));
+    await cache.addAll(['./','./index.html','./manifest.webmanifest','./favicon.svg','./favicon-32.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./favicon.ico','./art-catalog.json','./illustrations/catalog.json','./ehon/catalog.json'].map(path=>new URL(path,scope).href));
     const catalog = await (await cache.match(new URL('./illustrations/catalog.json',scope).href)).json();
     const ehon = await (await cache.match(new URL('./ehon/catalog.json',scope).href)).json();
     const art = await (await cache.match(new URL('./art-catalog.json',scope).href)).json();

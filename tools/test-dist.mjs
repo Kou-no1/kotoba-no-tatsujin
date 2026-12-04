@@ -13,3 +13,33 @@ for(const file of ['illustrations/catalog.json','ehon/catalog.json','art-catalog
  for(const path of paths)assert(existsSync(resolve(dist,path)),'missing '+path);
 }
 console.log('Pages artifact: compiled relative JS/CSS, manifest, SW and every catalog image present.');
+
+const iconHashes={
+  "favicon-32.png": "61d583e21f7f4936af8ebf07c9fe3e9f418b5136b03f2ad95d19fe3b77fa4824",
+  "apple-touch-icon.png": "645f5dbb9330562efbde7fdb265c55bd65aeb77d8c1866ab7f8cbf69783d1cb3",
+  "icon-192.png": "614236c05fed5092d04225396b2625b551969728feb2e81f42bac9a29f808884",
+  "icon-512.png": "d8bb8e21f3555297e39931f45d93f5e518760193c2a05b592259f4e498b0f724",
+  "icon-maskable-512.png": "cccf88ed35e477947c95dce220fb1b05fb9a9f9ab079a99a11c36a062c829091",
+  "favicon.ico": "f7ff8351f936fddb1ef2c8ad9250498f83f71e5fbb0a239ace429bc6a549ff5b"
+};
+const {createHash}=await import('node:crypto');
+const pngSizes={'favicon-32.png':32,'apple-touch-icon.png':180,'icon-192.png':192,'icon-512.png':512,'icon-maskable-512.png':512};
+for(const [path,hash] of Object.entries(iconHashes)){
+ const bytes=readFileSync(resolve(dist,path));
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),hash,'icon checksum '+path);
+ if(path.endsWith('.png')){
+   assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a','PNG signature '+path);
+   assert.equal(bytes.readUInt32BE(16),pngSizes[path]);
+   assert.equal(bytes.readUInt32BE(20),pngSizes[path]);
+ }else{
+   assert.equal(bytes.readUInt16LE(0),0);assert.equal(bytes.readUInt16LE(2),1);
+   const sizes=Array.from({length:bytes.readUInt16LE(4)},(_,i)=>bytes[6+i*16]);
+   assert.deepEqual(sizes.sort((a,b)=>a-b),[16,32,48],'ICO icon sizes');
+ }
+}
+const appManifest=JSON.parse(readFileSync(resolve(dist,'manifest.webmanifest'),'utf8'));
+assert(appManifest.icons.some(i=>i.src==='./icon-192.png'&&i.sizes==='192x192'&&i.purpose==='any'));
+assert(appManifest.icons.some(i=>i.src==='./icon-512.png'&&i.sizes==='512x512'&&i.purpose==='any'));
+assert(appManifest.icons.some(i=>i.src==='./icon-maskable-512.png'&&i.sizes==='512x512'&&i.purpose==='maskable'));
+for(const p of ['favicon.ico','favicon-32.png','apple-touch-icon.png'])assert(html.includes('./'+p),'HTML missing '+p);
+console.log('Favicon and PWA icon hashes, dimensions, manifest and HTML references passed.');
