@@ -3531,10 +3531,10 @@
       "成功"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0042.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "投げた三本のダーツがすべて的の中心に当たり、喜ぶ児童。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -3556,10 +3556,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0043.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "宿題を終えないまま、机の飾り付けに時間を使ってしまう児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3580,10 +3580,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0044.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "落ち着いた表情で、友達の話に耳を傾ける児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3603,10 +3603,10 @@
       "生活"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0045.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "晴れの日は畑を耕し、雨の日は家族で読書を楽しむ暮らし。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -3628,10 +3628,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0046.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "荷物や手紙を届けるため、町のあちこちを忙しく走り回る児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3652,10 +3652,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0047.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "速く移動できる自転車と、多くの荷物を運べる手押し車の特徴を比べる児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3676,10 +3676,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0048.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "外での活動と室内での活動について異なる指示を受け、困惑する児童たち。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3699,10 +3699,10 @@
       "時間"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0049.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "朝から夕方までの短い時間では、鉢植えの苗がほとんど成長していない様子。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -3723,10 +3723,10 @@
       "芸術"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0050.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "桜、ひまわり、あじさい、チューリップなど、色とりどりの花が咲き誇る庭。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -3748,10 +3748,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0051.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "うまくいかなかった絵を片づけ、新しい紙に気持ちを切り替えて描き始める児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
