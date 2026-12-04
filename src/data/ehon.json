@@ -1233,14 +1233,14 @@
         "id": "proverbs-010",
         "word": "ねこにこばん",
         "prompt": "価値が分からないと貴重なものも役立たない。",
-        "image": "illustrations/proverb-0017.svg",
+        "image": "illustrations/proverb-0017.webp",
         "alt": "ねこにこばんを表した絵"
       },
       {
         "id": "proverbs-011",
         "word": "とうだいもとくらし",
         "prompt": "近くにあるものほど気づかないことがある。",
-        "image": "illustrations/proverb-0021.svg",
+        "image": "illustrations/proverb-0021.webp",
         "alt": "とうだいもとくらしを表した絵"
       },
       {

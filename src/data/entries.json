@@ -604,12 +604,12 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0016.svg",
+      "literal": "illustrations/proverb-0016.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "話をする人と別の方向を向いた馬。",
+    "imageAlt": "念仏を唱える僧のそばで、気にせず草を食べる馬。",
     "imageKind": "literal"
   },
   {
@@ -629,12 +629,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0017.svg",
+      "literal": "illustrations/proverb-0017.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "小判より遊びに夢中な猫。",
+    "imageAlt": "金色の小判を目の前にしても興味を示さない三毛猫。",
     "imageKind": "literal"
   },
   {
@@ -657,12 +657,12 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0018.svg",
+      "literal": "illustrations/proverb-0018.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "川で流される河童。",
+    "imageAlt": "泳ぎが得意なはずの河童が急な川の流れに押し流されている。",
     "imageKind": "literal"
   },
   {
@@ -732,12 +732,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0021.svg",
+      "literal": "illustrations/proverb-0021.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "灯明の明るい周囲と真下の暗い場所。",
+    "imageAlt": "灯台の光が遠くを照らす一方、足元の暗がりにある帽子を見落とす少年。",
     "imageKind": "literal"
   },
   {
@@ -807,12 +807,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0024.svg",
+      "literal": "illustrations/proverb-0024.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "傾いた器から水がこぼれて広がる。",
+    "imageAlt": "器からこぼれた水を手で戻そうとしても戻せず困っている少年。",
     "imageKind": "literal"
   },
   {
@@ -2398,10 +2398,10 @@
       "努力"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0056.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "何度も転びながら立ち上がり、丘の上の目標を目指す少年。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
