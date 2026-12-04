@@ -220,11 +220,11 @@
     ],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0001.svg"
+      "situation": "illustrations/idiom-0001.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "仕事が山積みで猫にも手伝ってほしい人。",
+    "imageAlt": "多くの料理を同時に作って大忙しの料理人と、そのそばにいる猫。",
     "imageKind": "situation"
   },
   {
@@ -4012,10 +4012,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0062.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "運動会で互いに礼をし、正々堂々と競技に臨む二人の選手。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -4036,10 +4036,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0063.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "花壇が荒らされ、先生がその行為を厳しく注意している場面。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -4060,10 +4060,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0064.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "穏やかな湖のほとりで、澄み切った心で静かに座る児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -4084,10 +4084,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0065.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "屋根の色や飾りが少し違うだけで、ほぼ同じ形の二つの家の模型を比べる児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -4108,10 +4108,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0066.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "児童たちが心を一つにし、力を合わせて綱を引く。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -4132,10 +4132,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0067.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "増水した川に囲まれた岩の上で、逃げ場を失った旅人。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -4156,10 +4156,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0068.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "列に割り込んで、周りから注意されても平然としている人。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -4180,10 +4180,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0069.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "昔のお茶運びのからくり人形の仕組みを参考に、独自の現代風ロボットを作る児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -4204,10 +4204,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0070.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "旅行に出かける前に、地図、水筒、雨具、着替え、救急用品などを丁寧に準備する児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },

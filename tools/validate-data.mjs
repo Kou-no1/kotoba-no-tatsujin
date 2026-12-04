@@ -120,3 +120,21 @@ for(const [p,digest] of Object.entries(art015)){
  assert(paths.has(p),'missing imported image '+p);
  assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
 }
+
+// 0.8.16 reviewed image hashes.
+const art016={
+  "illustrations/yoji-0062.webp": "ee4f113b67d2dd56e5b41bbe01324d2d694272f140c8820dcbf0f435bb4b6e87",
+  "illustrations/yoji-0063.webp": "c803d596195e0f988fd5aa251710faeec8d1df018508675cad4f7279db39c403",
+  "illustrations/yoji-0064.webp": "eaf7523c7898f12edbfdeaec4e4fbd0e996e1790076950b4ab7583594d85fb70",
+  "illustrations/yoji-0065.webp": "54e4f5e91578cce437e02dccb54c68d7efa3a518ae09bdbe99b27be9ea38c233",
+  "illustrations/yoji-0066.webp": "e145784951e9155fba7895f9602add2422aa8558852a30ff064816211c76f805",
+  "illustrations/yoji-0067.webp": "c9239262a9b924e1e8c4f70438a683c899de38e9e0d3e59f876dafa8b5aec179",
+  "illustrations/yoji-0068.webp": "ac8e1d6b570520da26c52742eda7792d63eb34fdab334d1722b1618480604c37",
+  "illustrations/yoji-0069.webp": "e13cafb13eaa65ba8c507bbfd5366d906f3dc507a808379fdbe31e6f5c12d320",
+  "illustrations/yoji-0070.webp": "baf919879fb0e593bb743b080633444f781defbd0ddb880c06ad57c69485b7f2",
+  "illustrations/idiom-0001.webp": "cade9af15c504a0fdd97bbf7b9f2b57fccb972c2b195d06c9dadbacf58d054f8"
+};
+for(const [p,digest] of Object.entries(art016)){
+ assert(paths.has(p),'missing imported image '+p);
+ assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
+}
