@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {validateArt} from './art-validation.mjs';
 const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const entries=json('../src/data/entries.json'),manifest=json('../public/illustrations/catalog.json');
-assert.equal(entries.length,221);assert.equal(manifest.length,70);
+assert.equal(entries.length,221);assert(manifest.length>=70&&manifest.length<=entries.length);
 const ids=new Set(),words=new Set(),paths=new Set(),drawings=new Set();
 const counts={proverb:0,yoji:0,idiom:0};
 for(const e of entries){
@@ -29,6 +29,6 @@ for(const e of entries){
  if(e.reviewStatus==='draft')assert(e.quizTypes.length===0);
 }
 assert.deepEqual(counts,{proverb:81,yoji:70,idiom:70});
-assert.deepEqual(new Set(manifest),paths);
+assert.deepEqual(new Set(manifest),paths);assert.equal(manifest.length,paths.size);
 for(const e of entries)for(const w of [...e.synonyms,...e.antonyms])assert(words.has(w)&&w!==e.word,'related word '+w);
-console.log('221 entries and 70 unique dictionary illustrations: structural validation passed; semantic review pending.');
+console.log(entries.length+' entries and '+paths.size+' unique dictionary illustrations: structural validation passed; semantic review pending.');

@@ -1219,15 +1219,15 @@
         "id": "proverbs-008",
         "word": "ころばぬさきのつえ",
         "prompt": "失敗する前に準備しておこう。",
-        "image": "illustrations/proverb-0012.svg",
-        "alt": "ころばぬさきのつえを表した絵"
+        "image": "illustrations/proverb-0012.webp",
+        "alt": "滑りやすい石のある道を進む前に、杖を受け取る少年。"
       },
       {
         "id": "proverbs-009",
         "word": "ぜんはいそげ",
         "prompt": "よいことはすぐに始めよう。",
-        "image": "illustrations/proverb-0013.svg",
-        "alt": "ぜんはいそげを表した絵"
+        "image": "illustrations/proverb-0013.webp",
+        "alt": "落とした財布を持ち主のお年寄りにすぐ届ける少年。"
       },
       {
         "id": "proverbs-010",

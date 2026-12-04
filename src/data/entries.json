@@ -498,12 +498,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0012.svg",
+      "literal": "illustrations/proverb-0012.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "石に気づいて先に杖を用意する人。",
+    "imageAlt": "滑りやすい石のある道を進む前に、杖を受け取る少年。",
     "imageKind": "literal"
   },
   {
@@ -524,11 +524,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/proverb-0013.svg"
+      "situation": "illustrations/proverb-0013.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "落とし物を見つけ、持ち主に届けようとする人。",
+    "imageAlt": "落とした財布を持ち主のお年寄りにすぐ届ける少年。",
     "imageKind": "situation"
   },
   {
@@ -1792,10 +1792,10 @@
       "行動"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0031.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "散歩中に道に落ちた枝を見つけ、驚く犬。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -1816,10 +1816,10 @@
       "生活"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0032.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "早起きした少年が朝食の支度をし、家族と朝日を浴びて食事する。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -1840,10 +1840,10 @@
       "価値"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0033.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "桜の下で花よりも団子やお弁当を楽しむ子どもたち。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -1864,10 +1864,10 @@
       "人間関係"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0034.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "いたずらを繰り返す子を、初めは笑って許していた僧が最後には注意する。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -1888,10 +1888,10 @@
       "社会"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0035.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "並んだ木の杭のうち、突き出た杭を木づちで打つ手。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -1912,10 +1912,10 @@
       "準備"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0036.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "丈夫そうな石橋を渡る前に、杖でたたいて確かめる少年。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -1936,10 +1936,10 @@
       "仲間"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0037.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "舞台で活躍する仲間のため、見えないところで舞台を支える少年。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -1960,10 +1960,10 @@
       "効果"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0038.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "熱い大きな石に少しだけ水を注いでも、蒸発してしまう様子。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -1984,10 +1984,10 @@
       "仲間"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0039.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "さまざまな色の木々に混じって、葉のない枯れ木も森の景色の一部になっている。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2032,10 +2032,10 @@
       "困難"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0041.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "転んで泣いている少年のそばに、さらに蜂が飛んでくる。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
