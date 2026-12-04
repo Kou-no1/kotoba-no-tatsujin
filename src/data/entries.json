@@ -1569,11 +1569,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0012.svg"
+      "situation": "illustrations/idiom-0012.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "中央の人が多くの知り合いとつながる。",
+    "imageAlt": "商店街で多くの知り合いに声をかけられ、笑顔であいさつする祖母。",
     "imageKind": "situation"
   },
   {
@@ -1594,11 +1594,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0013.svg"
+      "situation": "illustrations/idiom-0013.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "表彰を受けた子を誇らしく思う人。",
+    "imageAlt": "娘が賞を受け取る姿を、誇らしそうな表情で見守る父親。",
     "imageKind": "situation"
   },
   {
@@ -1619,11 +1619,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0014.svg"
+      "situation": "illustrations/idiom-0014.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "窓と時計を見ながら楽しみに待つ人。",
+    "imageAlt": "駅のホームで、待ち望んでいた人が乗る列車の到着を楽しみにする祖父。",
     "imageKind": "situation"
   },
   {
@@ -1644,11 +1644,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0015.svg"
+      "situation": "illustrations/idiom-0015.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "何度も楽器を練習し上達する人。",
+    "imageAlt": "繰り返しバイオリンを練習し、上達して笑顔になる児童。",
     "imageKind": "situation"
   },
   {
@@ -1669,11 +1669,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0016.svg"
+      "situation": "illustrations/idiom-0016.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "注意深く周囲を見張る人。",
+    "imageAlt": "プールで泳ぐ子供たちの安全を注意深く見守る監視員。",
     "imageKind": "situation"
   },
   {
@@ -1694,11 +1694,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0017.svg"
+      "situation": "illustrations/idiom-0017.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "遠慮せず率直に意見を伝える人。",
+    "imageAlt": "話し合いで遠慮せず、率直に自分の考えを話す児童。",
     "imageKind": "situation"
   },
   {
@@ -1719,11 +1719,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0018.svg"
+      "situation": "illustrations/idiom-0018.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "突然の物音に驚き冷や汗をかく人。",
+    "imageAlt": "急に自転車が近づいてきて、ひやりとする歩行者。",
     "imageKind": "situation"
   },
   {
@@ -1744,11 +1744,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0019.svg"
+      "situation": "illustrations/idiom-0019.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "連絡を待ちながら心配する人。",
+    "imageAlt": "家族の帰りを心配しながら時計と窓の外を気にする人。",
     "imageKind": "situation"
   },
   {
@@ -1769,11 +1769,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0020.svg"
+      "situation": "illustrations/idiom-0020.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "急いで困っている人に高い代金を要求する人。",
+    "imageAlt": "雨にぬれて困っている客に、傘を売る商人が多くの代金を要求する。",
     "imageKind": "situation"
   },
   {
@@ -4228,10 +4228,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0021.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "重い段ボール箱を運ぶ友達を手伝う児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },

@@ -156,3 +156,21 @@ for(const [p,digest] of Object.entries(art017)){
  assert(paths.has(p),'missing imported image '+p);
  assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
 }
+
+// 0.8.18 reviewed idiom image checksums.
+const art018={
+  "illustrations/idiom-0012.webp": "8781887c294828f42228107db85331ffcd2fbf2e37b7a19fcbe1a88bbbbc54ee",
+  "illustrations/idiom-0013.webp": "5a67b7f818c3dc871cfc729a073de370e177301c2cb9a5af1a88b6f6f579175d",
+  "illustrations/idiom-0014.webp": "056bcb3a5838b8270d45ab2b5e67b6f1d87b730968b95d213e3e18ce8984a09f",
+  "illustrations/idiom-0015.webp": "1ba72e4fe47790ba64c4445c7f2ac3e236dfbaaffd4d7a11efbc562e1053bb9f",
+  "illustrations/idiom-0016.webp": "0491490471ca0e7165090a79128dbb1d6b357d8d9cff8e23cdfb7712387699d4",
+  "illustrations/idiom-0017.webp": "b0b0291b6bd2b183983037ab9f0b802f7126a01c2fc895e908579c7687d3de21",
+  "illustrations/idiom-0018.webp": "6b900b1347bf132b08054c7f40a54a5e27864171c7e28bca01cc10bd4a71a4a8",
+  "illustrations/idiom-0019.webp": "6848a3132071e8f68faba98ad8f2f83433f6b4476f8af18d54f04dcc398cae05",
+  "illustrations/idiom-0020.webp": "715f9fea6a234d3e11a1714305f44308e34473b1c45fda601f0b3ddf32c4274f",
+  "illustrations/idiom-0021.webp": "a6278ec06f7608a9289f9409755c255e66929cb2edb34b7d8a5044e566b4a109"
+};
+for(const [p,digest] of Object.entries(art018)){
+ assert(paths.has(p),'missing imported image '+p);
+ assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
+}
