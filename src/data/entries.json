@@ -576,12 +576,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0015.svg",
+      "literal": "illustrations/proverb-0015.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "枝にとまって爪を目立たせない鷹。",
+    "imageAlt": "枝に静かにとまり、鋭い爪を羽毛で覆う鷹。",
     "imageKind": "literal"
   },
   {
@@ -683,11 +683,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/proverb-0019.svg"
+      "situation": "illustrations/proverb-0019.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "軽率な発言で困った相手。",
+    "imageAlt": "不用意なひそひそ話が伝わり、傷ついてうつむく友達。",
     "imageKind": "situation"
   },
   {
@@ -708,11 +708,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/proverb-0020.svg"
+      "situation": "illustrations/proverb-0020.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "相手の行動を見て、鏡で自分の姿を振り返る人。",
+    "imageAlt": "ごみを道に捨てる人を見て、自分はごみ箱に入れようと行動を改める少年。",
     "imageKind": "situation"
   },
   {
@@ -758,11 +758,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/proverb-0022.svg"
+      "situation": "illustrations/proverb-0022.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "耳で聞く場面から自分の目で観察する場面へ。",
+    "imageAlt": "滝の話を聞いた少年が、実際に滝を訪れてその迫力に驚く。",
     "imageKind": "situation"
   },
   {
@@ -782,12 +782,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0023.svg",
+      "literal": "illustrations/proverb-0023.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "狸が逃げるそばで利益を計算する人。",
+    "imageAlt": "狸がまだ逃げているのに、そろばんを前にして手に入るお金を想像する人。",
     "imageKind": "literal"
   },
   {
@@ -833,11 +833,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/proverb-0025.svg"
+      "situation": "illustrations/proverb-0025.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "提出してから間違いに気づいて困る人。",
+    "imageAlt": "答案を提出したあとで間違いに気づき、頭を抱える少年。",
     "imageKind": "situation"
   },
   {
@@ -857,12 +857,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0026.svg",
+      "literal": "illustrations/proverb-0026.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "餅屋が杵と臼で餅をつく。",
+    "imageAlt": "熟練の餅職人が杵と臼で見事に餅をつき、少年が感心している。",
     "imageKind": "literal"
   },
   {
@@ -882,12 +882,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0027.svg",
+      "literal": "illustrations/proverb-0027.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "小さな海老を餌に大きな鯛を釣る。",
+    "imageAlt": "小さな海老を餌にして、大きな鯛を釣り上げた人。",
     "imageKind": "literal"
   },
   {
@@ -907,12 +907,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0028.svg",
+      "literal": "illustrations/proverb-0028.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "鶴の鳴き声に周りの鳥が注目する。",
+    "imageAlt": "一羽の鶴が声を上げ、周りにいる小鳥たちが注目する。",
     "imageKind": "literal"
   },
   {
@@ -932,12 +932,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0029.svg",
+      "literal": "illustrations/proverb-0029.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "ひょうたんから馬が現れる。",
+    "imageAlt": "ひょうたんから白い小馬が飛び出し、少年が驚いている。",
     "imageKind": "literal"
   },
   {
