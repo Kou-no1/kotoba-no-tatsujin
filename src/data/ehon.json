@@ -85,71 +85,71 @@
         "id": "feelings-012",
         "word": "どきどき",
         "prompt": "何かを待つとき、胸はどうなる？",
-        "image": "ehon/feelings-012.svg",
-        "alt": "どきどきを表した絵"
+        "image": "ehon/feelings-012.webp",
+        "alt": "発表の順番を待ち、胸に手を当てて緊張している子。"
       },
       {
         "id": "feelings-013",
         "word": "がっかり",
         "prompt": "楽しみにしていたことができなかったら？",
-        "image": "ehon/feelings-013.svg",
-        "alt": "がっかりを表した絵"
+        "image": "ehon/feelings-013.webp",
+        "alt": "雨で楽しみにしていた外遊びができず、窓の外を見て落胆する子。"
       },
       {
         "id": "feelings-014",
         "word": "ほこらしい",
         "prompt": "がんばってできたことを教えて。",
-        "image": "ehon/feelings-014.svg",
-        "alt": "ほこらしいを表した絵"
+        "image": "ehon/feelings-014.webp",
+        "alt": "自分で作った木の飛行機を、誇らしそうに見せる子。"
       },
       {
         "id": "feelings-015",
         "word": "やさしい",
         "prompt": "困っている人に何ができる？",
-        "image": "ehon/feelings-015.svg",
-        "alt": "やさしいを表した絵"
+        "image": "ehon/feelings-015.webp",
+        "alt": "転んだ友達に声をかけ、そっと手を差し伸べる子。"
       },
       {
         "id": "feelings-016",
         "word": "ありがとう",
         "prompt": "どんなときにありがとうを言う？",
-        "image": "ehon/feelings-016.svg",
-        "alt": "ありがとうを表した絵"
+        "image": "ehon/feelings-016.webp",
+        "alt": "友達から贈り物を受け取り、手を合わせて感謝を伝える子。"
       },
       {
         "id": "feelings-017",
         "word": "ごめんね",
         "prompt": "失敗したとき、どんな言葉をかける？",
-        "image": "ehon/feelings-017.svg",
-        "alt": "ごめんねを表した絵"
+        "image": "ehon/feelings-017.webp",
+        "alt": "友達のおもちゃを壊してしまい、頭を下げて謝る子。"
       },
       {
         "id": "feelings-018",
         "word": "しんぱい",
         "prompt": "気になることを話してみよう。",
-        "image": "ehon/feelings-018.svg",
-        "alt": "しんぱいを表した絵"
+        "image": "ehon/feelings-018.webp",
+        "alt": "夕暮れの窓辺で、家族の帰りを心配そうに待つ子。"
       },
       {
         "id": "feelings-019",
         "word": "あんしん",
         "prompt": "安心する場所はどこ？",
-        "image": "ehon/feelings-019.svg",
-        "alt": "あんしんを表した絵"
+        "image": "ehon/feelings-019.webp",
+        "alt": "母親に抱きしめられ、穏やかな表情になる子。"
       },
       {
         "id": "feelings-020",
         "word": "ねむい",
         "prompt": "ねむくなったとき、どうする？",
-        "image": "ehon/feelings-020.svg",
-        "alt": "ねむいを表した絵"
+        "image": "ehon/feelings-020.webp",
+        "alt": "ぬいぐるみを抱き、眠そうに目をこすりながらあくびする子。"
       },
       {
         "id": "feelings-021",
         "word": "つかれた",
         "prompt": "たくさん遊んだあと、何をしたい？",
-        "image": "ehon/feelings-021.svg",
-        "alt": "つかれたを表した絵"
+        "image": "ehon/feelings-021.webp",
+        "alt": "たくさん運動したあと、ベンチに座って休む子。"
       },
       {
         "id": "feelings-022",

@@ -38,3 +38,23 @@ for(const [p,digest] of Object.entries(feelings024)){
  assert(card&&card.image===p,'missing reviewed card '+id);
  assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+p,import.meta.url),p)).digest('hex'),digest,'card art checksum '+id);
 }
+
+// 0.8.25 reviewed feelings illustrations and exact WebP bytes.
+const feelings025={
+  "ehon/feelings-012.webp": "ac09c8abab5dfd31adea1e444663cb53b82fb619e54fd94ab11a9e031d104846",
+  "ehon/feelings-013.webp": "05b29665eda638a1e391897ab71fd77034ae7be00d1e2f5217a39f8c982da4cd",
+  "ehon/feelings-014.webp": "e46879b047e63ff2aa5921670f2a20f3c87ad762ce9606386d79377fa80931a5",
+  "ehon/feelings-015.webp": "4807486e6450f2ea8530b01344f4e98586fc6b2b4a1cb93d37dabeeec66fbd39",
+  "ehon/feelings-016.webp": "745aec06a82ea0ec22c7143ccce1a2f0ff03489ec71bffd1de2aab5158e577b2",
+  "ehon/feelings-017.webp": "2838c92ef224808c819caab50df7eb82310219463b4377fd32f1f80979ec3e60",
+  "ehon/feelings-018.webp": "b8eaac9e2a9c52501c8b967d68119799e9bbf181fcb2119f9da4da2bc9e4fca6",
+  "ehon/feelings-019.webp": "25a015e582afcd9c4bdd81532d352c877e8860ef8d28666758cf1e60f8b8e58d",
+  "ehon/feelings-020.webp": "f5c34b808105feb4471a33177d9bd12462763c9515b6b6d9d6d460f421c9fd03",
+  "ehon/feelings-021.webp": "31a07e7d6b41c9d7ef820a9c662acba8ce661a7859a2c202acb278da767b766d"
+};
+for(const [p,digest] of Object.entries(feelings025)){
+ const id=p.split('/').at(-1).replace('.webp','');
+ const card=cards.find(c=>c.id===id);
+ assert(card&&card.image===p,'missing reviewed card '+id);
+ assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+p,import.meta.url),p)).digest('hex'),digest,'card art checksum '+id);
+}
