@@ -3218,10 +3218,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0029.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "巨大な彗星と色鮮やかなオーロラが同時に広がる架空の珍しい夜空を、子供たちと老人が驚いて見上げる。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3316,10 +3316,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0033.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "同じ工作教室で、折り紙、絵画、木工、編み物、模型など、さまざまな異なる作品を作る児童たち。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3339,10 +3339,10 @@
       "自然"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0034.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "星や銀河、雲、山、海、動植物など、宇宙と自然のさまざまなものや現象が一つの風景に広がる。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -3364,10 +3364,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0035.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "同じロケットの工作案を描いた二人の児童が、互いの考えが合って笑顔になる。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3388,10 +3388,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0036.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "家族がにこやかにお茶やお菓子を囲み、打ち解けた時間を過ごす。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3412,10 +3412,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0037.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "卒業証書を手にした児童が、明るい景色の先へ続く道を希望に満ちた表情で見つめる。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3435,10 +3435,10 @@
       "学習"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0038.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "暗い部屋で、児童が手探りで探し物をしている。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -3460,10 +3460,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0039.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "落ちた果物を拾う手伝いをした児童が、後で自分の落とした本を拾ってもらう。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3484,10 +3484,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0040.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "係の児童が友達を特別扱いせず、同じように袋を配っている。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3508,10 +3508,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0041.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "明るい公園で笑顔いっぱいになわとびをする児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
