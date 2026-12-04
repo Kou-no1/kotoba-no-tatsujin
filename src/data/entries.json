@@ -245,11 +245,11 @@
     ],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0002.svg"
+      "situation": "illustrations/idiom-0002.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "努力する人に頭を下げて敬意を示す人。",
+    "imageAlt": "公園を毎朝掃除する人に感心し、敬意を表しておじぎする児童。",
     "imageKind": "situation"
   },
   {
@@ -270,11 +270,11 @@
     ],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0003.svg"
+      "situation": "illustrations/idiom-0003.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "注意を聞いてつらそうな人。",
+    "imageAlt": "宿題について自分の欠点を指摘され、つらそうに反省する児童。",
     "imageKind": "situation"
   },
   {
@@ -295,11 +295,11 @@
     ],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0004.svg"
+      "situation": "illustrations/idiom-0004.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "二人が向かい合って本心を話す。",
+    "imageAlt": "二人の友達が互いに本心を打ち明け、率直に話し合う。",
     "imageKind": "situation"
   },
   {
@@ -1390,11 +1390,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0005.svg"
+      "situation": "illustrations/idiom-0005.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "仕事が多く目が回るほど忙しい人。",
+    "imageAlt": "学校行事の準備で次々と頼まれごとをし、たくさんの荷物を抱えて大忙しの児童。",
     "imageKind": "situation"
   },
   {
@@ -1415,11 +1415,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0006.svg"
+      "situation": "illustrations/idiom-0006.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "背筋を伸ばして誇らしそうに立つ人。",
+    "imageAlt": "努力して完成させた橋の模型のそばで、自信に満ちた表情で胸を張る児童。",
     "imageKind": "situation"
   },
   {
@@ -1440,11 +1440,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0007.svg"
+      "situation": "illustrations/idiom-0007.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "いたずらする猫を前に困っている人。",
+    "imageAlt": "子犬が靴下をくわえて部屋を散らかし、その世話に困り果てる児童。",
     "imageKind": "situation"
   },
   {
@@ -1465,11 +1465,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0008.svg"
+      "situation": "illustrations/idiom-0008.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "買い物の費用が用意した金額を超える。",
+    "imageAlt": "買い物の代金を払おうとして、用意したお金では足りず財布を見て困る児童。",
     "imageKind": "situation"
   },
   {
@@ -1492,11 +1492,11 @@
     ],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0009.svg"
+      "situation": "illustrations/idiom-0009.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "秘密を聞いた人がすぐ別の人に話す。",
+    "imageAlt": "秘密をひそひそ話で伝えたあと、別の友達にもその話を伝えてしまう様子。",
     "imageKind": "situation"
   },
   {
@@ -1518,12 +1518,12 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/idiom-0010.svg",
+      "literal": "illustrations/idiom-0010.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "重い荷物を下ろしてほっとする人。",
+    "imageAlt": "重いリュックサックを肩から下ろし、ほっと一息つく旅人。",
     "imageKind": "literal"
   },
   {
@@ -1544,11 +1544,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/idiom-0011.svg"
+      "situation": "illustrations/idiom-0011.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "以前のもめ事を手放し仲直りする二人。",
+    "imageAlt": "二人の友達が水辺で笑顔で握手し、仲直りする様子。",
     "imageKind": "situation"
   },
   {

@@ -138,3 +138,21 @@ for(const [p,digest] of Object.entries(art016)){
  assert(paths.has(p),'missing imported image '+p);
  assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
 }
+
+// 0.8.17 reviewed image hashes; verify the deployed bytes without changing quiz eligibility.
+const art017={
+  "illustrations/idiom-0002.webp": "db7d7e37765f3f12de0fa8487231372b597652cc4b0fc17ed3dcd4225c912979",
+  "illustrations/idiom-0003.webp": "bb7e41fc94aadd1adcf423f2e95e36fbb112d27cec1894035a7b7894d01a7cf4",
+  "illustrations/idiom-0004.webp": "82372e8790e221bb4f7c9b868736fb0e4aef584cdfa351db0ed3a18217f81465",
+  "illustrations/idiom-0005.webp": "dce6258a4ef85445f23e389214fc7f00cd8beb5218073ebe6f7c313de7d2155e",
+  "illustrations/idiom-0006.webp": "715a57bfc4e2954c00a8317798252c68db88676143fda7332588e028fe00ed7f",
+  "illustrations/idiom-0007.webp": "73bd001084a3895029b1fdd290650fc6d5f3c4bd07ca2939819a6b8e8bafd2f9",
+  "illustrations/idiom-0008.webp": "126fed109021c194a91d0fe419ab615ad00ae7b2b639ccce7c20eecf9a85e8e3",
+  "illustrations/idiom-0009.webp": "5a0bba7c4145309395d27e2e69e7dd577b3674633e0cbb7b36fa73a4052fff3a",
+  "illustrations/idiom-0010.webp": "c56a8b981189723788740b83d2c7ef2e01b19ea73b47d7b9169a7e42ecb48d28",
+  "illustrations/idiom-0011.webp": "6f2761aae841ec94d28537a003157e7c4412da2f58721879e6ed914d6b5f3e93"
+};
+for(const [p,digest] of Object.entries(art017)){
+ assert(paths.has(p),'missing imported image '+p);
+ assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
+}
