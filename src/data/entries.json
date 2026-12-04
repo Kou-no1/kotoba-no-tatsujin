@@ -960,12 +960,12 @@
     ],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/proverb-0030.svg",
+      "literal": "illustrations/proverb-0030.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "柔らかい糠に釘が沈んでいく。",
+    "imageAlt": "米ぬかの入った木の器に釘を打とうとする、困惑した少年。",
     "imageKind": "literal"
   },
   {
@@ -2008,10 +2008,10 @@
       "判断"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0040.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "ふぐの刺身を目の前にして、食べたい気持ちと心配の間で迷っている男性。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2057,10 +2057,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0042.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "授業中に手を挙げて先生に質問し、分かるようになった少年。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2080,10 +2080,10 @@
       "反省"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0043.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "熱いお茶に驚いた少年が、時間がたつとその経験を忘れて再びお茶を飲もうとする。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2105,10 +2105,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0044.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "新しい靴を買ったがすぐに壊れ、別の靴を買い直す少年。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2128,10 +2128,10 @@
       "責任"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0045.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "手入れを怠って錆びた園芸用のはさみを見て困る少年。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2153,10 +2153,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0046.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "絵を描くのが好きな少女が、繰り返し描いて上達する。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2177,10 +2177,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0047.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "壊れた橋の模型を見直し、工夫して完成させる少年。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2201,10 +2201,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0048.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "周囲の人は心配そうに話しているが、事情を知らず穏やかにお茶を飲む人。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2224,10 +2224,10 @@
       "生活"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0049.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "澄んだ水辺から飛び立つ白い鳥。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2249,10 +2249,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0050.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "発表前は心配していた児童が、実際に発表すると笑顔で話せるようになった。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2273,10 +2273,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0051.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "教本を開いて、何度も実際にギターを弾くうちに上達した児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2297,10 +2297,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0052.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "三人の児童が積み木の課題を囲み、考えを出し合う。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2323,10 +2323,10 @@
       "効果"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0053.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "暖簾を手で押しても、布が揺れるばかりで手応えがない。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2348,10 +2348,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0054.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "壊れた植木鉢のそばで困る児童と、その出来事を次々に伝え合う人々。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2372,10 +2372,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0055.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "親しい友達に借りた本を丁寧に返し、お互いにおじぎする児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2422,10 +2422,10 @@
       "挑戦"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0057.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "昔話風の人物が、虎の子のいる洞穴の前で決意する。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2446,10 +2446,10 @@
       "比較"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0058.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "夜空の丸い月と、水辺にいるすっぽん。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2470,10 +2470,10 @@
       "仕事"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0059.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "大きな鯛の尾のそばを、小さな鰯の群れが先頭の鰯に続いて泳いでいる。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2494,10 +2494,10 @@
       "親切"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0060.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "旅人同士が道中で飲み物を分け合い、笑顔で助け合う。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2519,10 +2519,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0061.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "大きな時計と金貨のそばで、時間を大切に勉強する少年。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2543,10 +2543,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0062.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "祖母が少年に竹かごの編み方を教え、そばに亀がいる。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2566,10 +2566,10 @@
       "注意"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0063.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "堤防の小さな蟻の穴から水が漏れ、やがて堤防が崩れる様子。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2590,10 +2590,10 @@
       "見た目"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0064.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "馬を引く仕事をする人が、立派な着物を着て見違える姿になる。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2615,10 +2615,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0065.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "同じ大きな布袋に、りんご一個だけを入れる場合と、たくさんの野菜を入れる場合を示す少女。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2638,10 +2638,10 @@
       "努力"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0066.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "長い道のりを歩いてきた旅人が、山頂の目的地を前に険しい石段を慎重に登る。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2662,10 +2662,10 @@
       "会話"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0067.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "立てた板を水が滑らかに流れ落ちる様子と、よどみなく発表する児童。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2687,10 +2687,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0068.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "焦って積み木を組み立てようとして、塔を崩してしまった少年。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2710,10 +2710,10 @@
       "困難"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0069.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "二階の窓から目薬を落とそうとする人と、地上で目を開けて困っている人。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2734,10 +2734,10 @@
       "比較"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0070.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "柵越しに隣の家の青々とした芝生をうらやましく眺める少年。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2758,10 +2758,10 @@
       "心"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0071.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "できることを終え、朝日を迎える部屋で穏やかに眠る少年。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2782,10 +2782,10 @@
       "援助"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0072.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "川を渡りたい旅人の前に舟をこぐ人が現れ、旅人が喜ぶ。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2807,10 +2807,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0073.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "先に友達の協力を得た児童が、まとまった花壇の計画を先生に説明する。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2830,10 +2830,10 @@
       "誇り"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0074.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "質素な着物を着た武士が、空の茶碗のそばで堂々と楊枝を使う。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
