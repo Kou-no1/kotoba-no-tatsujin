@@ -32,3 +32,20 @@ assert.deepEqual(counts,{proverb:81,yoji:70,idiom:70});
 assert.deepEqual(new Set(manifest),paths);assert.equal(manifest.length,paths.size);
 for(const e of entries)for(const w of [...e.synonyms,...e.antonyms])assert(words.has(w)&&w!==e.word,'related word '+w);
 console.log(entries.length+' entries and '+paths.size+' unique dictionary illustrations: structural validation passed; semantic review pending.');
+
+// 0.8.11: verify the imported bytes for the nine reviewed WebP images.
+const art011={
+  "illustrations/yoji-0014.webp": "867633a01bdfa3dbbdc714cd92db30397d3e048f98fc10ace392f8fb7e43e934",
+  "illustrations/yoji-0015.webp": "96f96f165a28e783248e2cc7f90520c65456290de9b759a1cdd483d5545e21ef",
+  "illustrations/yoji-0016.webp": "9fa0148f541484036c1209c81d9487ef0c82c39b24e2b777d864f6a3e376de0d",
+  "illustrations/yoji-0017.webp": "be13d5b44e9d72ec65490e653a347d87fe46c7caf5fd57d28961f7ca8e7c77d2",
+  "illustrations/yoji-0018.webp": "fe43e1edef84a4aba1c5f046b1bff71b7b328a4aa5a0b9327ff94e0cb6ac43fb",
+  "illustrations/yoji-0020.webp": "9cdbf88ad1a9bb936cc5345637628b6bcbe03521537ea48f0779859ac9a18e55",
+  "illustrations/yoji-0021.webp": "4c81bd9dc6327e304295583d624b64a4b6647660cc8a0e8699bac41cbe7c6ce6",
+  "illustrations/yoji-0022.webp": "ffe0770fd3102bbe4fed0c06540aceed0148cb46c853636deacf18a614ebcc80",
+  "illustrations/yoji-0023.webp": "57d15c6a05392eb75f20045b6029db2614dd97a16eade1a6a271b0e25c3f66a4"
+};
+for(const [p,digest] of Object.entries(art011)){
+ assert(paths.has(p),'missing imported image '+p);
+ assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
+}

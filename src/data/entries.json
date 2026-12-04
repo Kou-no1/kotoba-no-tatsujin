@@ -1212,11 +1212,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/yoji-0014.svg"
+      "situation": "illustrations/yoji-0014.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "二つの道の前で迷う人。",
+    "imageAlt": "ロボットと恐竜のおもちゃのどちらを選ぶか、なかなか決められずに迷う児童。",
     "imageKind": "situation"
   },
   {
@@ -1237,11 +1237,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/yoji-0015.svg"
+      "situation": "illustrations/yoji-0015.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "小さな芽が長い時間を経て大きな木になる。",
+    "imageAlt": "小さな種が芽を出し、長い年月をかけて立派な大木へ成長していく様子。",
     "imageKind": "situation"
   },
   {
@@ -1261,12 +1261,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/yoji-0016.svg",
+      "literal": "illustrations/yoji-0016.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "龍の絵に最後の目を描き入れる。",
+    "imageAlt": "画家が龍の絵の最後の仕上げとして、瞳を描き入れる場面。",
     "imageKind": "literal"
   },
   {
@@ -1286,12 +1286,12 @@
     "synonyms": [],
     "antonyms": [],
     "images": {
-      "literal": "illustrations/yoji-0017.svg",
+      "literal": "illustrations/yoji-0017.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "荒れた水の上で同じ船に乗る二人。",
+    "imageAlt": "対立していた二人が嵐の中で同じ舟に乗り、力を合わせて舟をこぐ。",
     "imageKind": "literal"
   },
   {
@@ -1315,11 +1315,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/yoji-0018.svg"
+      "situation": "illustrations/yoji-0018.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "一度倒れた人が再び目標へ向かって進む。",
+    "imageAlt": "敗戦して落ち込んだ児童が練習を重ね、再挑戦してゴールする。",
     "imageKind": "situation"
   },
   {
@@ -1365,11 +1365,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/yoji-0020.svg"
+      "situation": "illustrations/yoji-0020.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "周りが慌ただしい中、落ち着いている人。",
+    "imageAlt": "強風で紙が舞い、周囲の児童が慌てる中で、落ち着いて座っている児童。",
     "imageKind": "situation"
   },
   {
@@ -3026,10 +3026,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0021.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "荷物を持つお年寄りを手伝う児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3050,10 +3050,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0022.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "赤組と青組の選手に対し、分け隔てなく対応する審判。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3074,10 +3074,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0023.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "互いにつながらない話題を次々に話し、聞いている友達が困惑する児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
