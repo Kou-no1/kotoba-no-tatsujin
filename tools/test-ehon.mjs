@@ -11,3 +11,10 @@ const ids=new Set(entries.map(e=>e.id));
 assert.equal(comics.length,6);for(const c of comics){assert(ids.has(c.entryId));assert.equal(c.panels.length,4);assert.equal(new Set(c.options).size,4);assert(c.options.includes(c.entryId));assert(c.options.every(id=>ids.has(id)));}
 assert.equal(stories.length,10);for(const s of stories)assert(s.word&&s.reading&&s.story&&s.meaning&&s.example&&s.source);
 console.log('Ehon: 8 themes, 196 cards, 6 comics and 10 stories; asset and data integrity passed.');
+
+// 0.8.23: reviewed first preschool illustration.
+const {createHash}=await import('node:crypto');
+const first=cards.find(c=>c.id==='feelings-001');
+assert.equal(first.word,'うれしい');
+assert.equal(first.image,'ehon/feelings-001.webp');
+assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+first.image,import.meta.url),first.image)).digest('hex'),"8b9d07817c84720b3e4e2f29d573379268cd77caf6dcdba62e6a5395f982512e",'first preschool illustration checksum');

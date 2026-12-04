@@ -5216,10 +5216,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0062.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "自分の作業が終わり、友達の工作を手伝おうとする児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -5240,10 +5240,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0063.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "不思議な木製の仕組みを見て、疑問に思い首をかしげる児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -5264,10 +5264,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0064.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "地域の催しで集まった人々に笑顔で自己紹介する児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -5288,10 +5288,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0065.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "遠足の予定を見ながら、その順番を覚える児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -5312,10 +5312,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0066.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "友達との話し合いで、自分の考えを言葉にして伝える児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -5336,10 +5336,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0067.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "高い展望台で安全柵につかまり、怖くて動けなくなった児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -5360,10 +5360,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0068.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "友達が落とした本を拾っているのに、腕を組んで見ているだけの児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -5384,10 +5384,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0069.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "友達の見事なバイオリン演奏に驚き、目を大きく見開く児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -5408,10 +5408,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/idiom-0070.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "ピアノ演奏を聴いて心を動かされ、涙ぐむ観客。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   }

@@ -246,3 +246,22 @@ for(const [p,digest] of Object.entries(art022)){
  assert(paths.has(p),'missing imported image '+p);
  assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
 }
+
+// 0.8.23: reviewed dictionary image bytes and full dictionary illustration coverage.
+const art023={
+  "illustrations/idiom-0062.webp": "406db2a2b7d75af5b1885b2cda4cd324b10b480517d7dcd3fbcf8352908b73fc",
+  "illustrations/idiom-0063.webp": "28ddd671abdb5da3a39fbf5b15f8f4391084a8e5bbc2cce01e446f426181320d",
+  "illustrations/idiom-0064.webp": "5b4c64ab207ac581b8d0c321c5bfb4efb2eae1b4a3871294865b98dea1bfa850",
+  "illustrations/idiom-0065.webp": "ae692a692e5df3101316a3e38aeeb2ba466d280805031305a14e5bb9c3c47a9a",
+  "illustrations/idiom-0066.webp": "344cabb24ef3df2a0d07a2b7133e80d2a4327bd52e62763c8e2d3d4187d7b1e3",
+  "illustrations/idiom-0067.webp": "6a22a7e16160b5dc8433302a0a88ece11bbb8508c1c6bf00f43ae84f9ba0ab4e",
+  "illustrations/idiom-0068.webp": "b9cfb5a1beb7818c098476820130c1d5b8df04252a2a79e674c1fffce954420d",
+  "illustrations/idiom-0069.webp": "4fc679cabe95ac4a95f260644c1386bee244ab9302df60d54889433717d48f40",
+  "illustrations/idiom-0070.webp": "c7fcaf361037e3b50e0d710bc6619b6f78dd4323cbc5449b94c9b538928b9d77"
+};
+for(const [p,digest] of Object.entries(art023)){
+ assert(paths.has(p),'missing imported image '+p);
+ assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
+}
+assert.equal(paths.size,221,'dictionary image coverage');
+assert([...paths].every(p=>p.endsWith('.webp')),'dictionary images must reference WebP');

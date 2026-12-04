@@ -8,8 +8,8 @@
         "id": "feelings-001",
         "word": "うれしい",
         "prompt": "うれしいときは、どんな顔になる？",
-        "image": "ehon/feelings-001.svg",
-        "alt": "うれしいを表した絵"
+        "image": "ehon/feelings-001.webp",
+        "alt": "プレゼントを受け取り、満面の笑みを浮かべる幼い子。"
       },
       {
         "id": "feelings-002",
