@@ -155,22 +155,22 @@
         "id": "feelings-022",
         "word": "まんぞく",
         "prompt": "がんばったあとに満足したことは？",
-        "image": "ehon/feelings-022.svg",
-        "alt": "まんぞくを表した絵"
+        "image": "ehon/feelings-022.webp",
+        "alt": "完成した風景のパズルを見つめ、満足そうにほほえむ子。"
       },
       {
         "id": "feelings-023",
         "word": "あいたい",
         "prompt": "だれに会いたい？",
-        "image": "ehon/feelings-023.svg",
-        "alt": "あいたいを表した絵"
+        "image": "ehon/feelings-023.webp",
+        "alt": "祖父母の写真を見ながら、会いたい気持ちを抱く子。"
       },
       {
         "id": "feelings-024",
         "word": "おどろき",
         "prompt": "思いがけないことがあったね。",
-        "image": "ehon/feelings-024.svg",
-        "alt": "おどろきを表した絵"
+        "image": "ehon/feelings-024.webp",
+        "alt": "卵から生まれたひよこを見て、驚いて目を見開く子。"
       }
     ]
   },
@@ -183,50 +183,50 @@
         "id": "opposites-001",
         "word": "おおきい",
         "prompt": "どちらが大きい？",
-        "image": "ehon/opposites-001.svg",
-        "alt": "おおきいを表した絵"
+        "image": "ehon/opposites-001.webp",
+        "alt": "自分の体より大きなクマのぬいぐるみを抱きしめる子。"
       },
       {
         "id": "opposites-002",
         "word": "ちいさい",
         "prompt": "どちらが小さい？",
-        "image": "ehon/opposites-002.svg",
-        "alt": "ちいさいを表した絵"
+        "image": "ehon/opposites-002.webp",
+        "alt": "両手に収まる小さなクマのぬいぐるみを持つ子。"
       },
       {
         "id": "opposites-003",
         "word": "ながい",
         "prompt": "長いものを探そう。",
-        "image": "ehon/opposites-003.svg",
-        "alt": "ながいを表した絵"
+        "image": "ehon/opposites-003.webp",
+        "alt": "机の上に横に長く伸びた赤いリボンと、比較のためのボタン。"
       },
       {
         "id": "opposites-004",
         "word": "みじかい",
         "prompt": "短いものを探そう。",
-        "image": "ehon/opposites-004.svg",
-        "alt": "みじかいを表した絵"
+        "image": "ehon/opposites-004.webp",
+        "alt": "机の上に置いた短い赤いリボンと、比較のためのボタン。"
       },
       {
         "id": "opposites-005",
         "word": "たかい",
         "prompt": "高く積んでみよう。",
-        "image": "ehon/opposites-005.svg",
-        "alt": "たかいを表した絵"
+        "image": "ehon/opposites-005.webp",
+        "alt": "床から高く積み上げた積み木の塔を見上げる子。"
       },
       {
         "id": "opposites-006",
         "word": "ひくい",
         "prompt": "低く積んでみよう。",
-        "image": "ehon/opposites-006.svg",
-        "alt": "ひくいを表した絵"
+        "image": "ehon/opposites-006.webp",
+        "alt": "床に低く積み上げた積み木の塔を眺める子。"
       },
       {
         "id": "opposites-007",
         "word": "おもい",
         "prompt": "重いものはどれ？",
-        "image": "ehon/opposites-007.svg",
-        "alt": "おもいを表した絵"
+        "image": "ehon/opposites-007.webp",
+        "alt": "重い段ボール箱を力いっぱい持ち上げようとする子。"
       },
       {
         "id": "opposites-008",
