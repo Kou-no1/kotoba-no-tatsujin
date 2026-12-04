@@ -49,3 +49,20 @@ for(const [p,digest] of Object.entries(art011)){
  assert(paths.has(p),'missing imported image '+p);
  assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
 }
+
+// 0.8.12: verify imported WebP files against their reviewed patch hashes.
+const art012={
+  "illustrations/yoji-0019.webp": "003a47f92c80d5c610ccdd496eac7713ae34b752d7c7bf957b13884befb06ff7",
+  "illustrations/yoji-0024.webp": "2d36dbdfe3dc115a29f6b9f62e7b93981ddc53c58681d85d6ca9a9e9040410c0",
+  "illustrations/yoji-0025.webp": "1004862ef06f250362c3920cd1f013790a2d05393042285a4014569561b2b407",
+  "illustrations/yoji-0026.webp": "4202ab5ed63a7801f0a48670873bb7c29acf6ff50d6523a889c2084cbe603f0e",
+  "illustrations/yoji-0027.webp": "f7f457761bc3e4c77ec4303998029442ed4fd220171c7b65d4847449217dbd3c",
+  "illustrations/yoji-0028.webp": "ee1d955694dd992230a2480877c72acd30b0d26bf893be2becd1331c83d13259",
+  "illustrations/yoji-0030.webp": "dac2c4b8efac30d075ceeefff9d45d334e5c62e3322be7755e9efe1ad4208088",
+  "illustrations/yoji-0031.webp": "c06801be40272850637e6f034acc8cf55feef6489a110b83ddecb41cceb4cf7b",
+  "illustrations/yoji-0032.webp": "0c2b3b21b1bfd35f0f8181c033131c9efdc9b6b68cbc3f7efc47ffcc425df8b0"
+};
+for(const [p,digest] of Object.entries(art012)){
+ assert(paths.has(p),'missing imported image '+p);
+ assert.equal(createHash('sha256').update(readFileSync(new URL('../public/'+p,import.meta.url))).digest('hex'),digest,'art checksum '+p);
+}

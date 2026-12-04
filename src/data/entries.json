@@ -1340,11 +1340,11 @@
     "antonyms": [],
     "images": {
       "literal": null,
-      "situation": "illustrations/yoji-0019.svg"
+      "situation": "illustrations/yoji-0019.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "他の人と同じ向きへ流される人。",
+    "imageAlt": "周りの児童が一斉に手を挙げる中、隣の様子を見ながら不安そうに自分も手を挙げる児童。",
     "imageKind": "situation"
   },
   {
@@ -3098,10 +3098,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0024.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "海や山を旅して経験を積んだ商人が、市場で相手と交渉している。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3122,10 +3122,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0025.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "結果を知らせる紙を見て喜ぶ児童と、別の結果を見て心配する同じ児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3146,10 +3146,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0026.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "花壇をきれいにすると宣言した児童が、約束どおり草取りをしている。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3170,10 +3170,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0027.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "周囲の遊びにも気づかないほど、水彩画を描くことに熱中している児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3194,10 +3194,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0028.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "学校に現れた人の背丈より大きなカボチャに、子供たちも年配の先生も驚いている。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3242,10 +3242,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0030.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "逃げたハムスターを探して、児童たちが慌ててあちこちに走り回る。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3266,10 +3266,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0031.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "最初の決意を胸に勉強を続け、目標としていた修了証を手にするまでの様子。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3290,10 +3290,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0032.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "険しい岩場で歯を食いしばり、汗をかきながら懸命に登る旅人。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
