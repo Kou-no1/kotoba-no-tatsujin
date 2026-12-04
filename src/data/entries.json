@@ -3772,10 +3772,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0052.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "二人の児童が足を結び、息を合わせて二人三脚で走る。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3795,10 +3795,10 @@
       "判断"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/yoji-0053.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "農夫が水路を自分の田だけに向け、隣の田に水が届かなくなる。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -3820,10 +3820,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0054.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "木の影が鬼のように見え、不安になって驚く児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3844,10 +3844,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0055.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "一つの器の絵付けに心を集中し、丁寧に取り組む児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3868,10 +3868,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0056.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "難しいジグソーパズルの完成に苦労している児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3892,10 +3892,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0057.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "簡単な模型から高度なロボットへ、技術が少しずつ進歩する様子。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3916,10 +3916,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0058.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "使える文房具と壊れて不要になったものを選り分ける児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3940,10 +3940,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0059.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "穏やかな笑顔で、落とし物の財布をお年寄りに返す人。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3964,10 +3964,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0060.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "白い鹿を見たという友達の話を聞き、信じてよいか迷う児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -3988,10 +3988,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/yoji-0061.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "観客の前で勇気を奮い起こし、胸を張って舞台に立つ児童。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
