@@ -118,13 +118,13 @@
       "工夫"
     ],
     "images": {
-      "literal": "illustrations/yoji-0001.svg",
-      "situation": null
+      "literal": null,
+      "situation": "illustrations/yoji-0001.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "一つの石の先に二羽の鳥がいる。",
-    "imageKind": "literal"
+    "imageAlt": "歩いて買い物をして、運動もできた児童。",
+    "imageKind": "situation"
   },
   {
     "id": "yoji-0002",
@@ -145,12 +145,12 @@
       "努力"
     ],
     "images": {
-      "literal": "illustrations/yoji-0002.svg",
+      "literal": "illustrations/yoji-0002.webp",
       "situation": null
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "転がっただるまが起き上がる。",
+    "imageAlt": "横倒しになった赤いだるまが、再び起き上がる様子。",
     "imageKind": "literal"
   },
   {
@@ -171,11 +171,11 @@
     ],
     "images": {
       "literal": null,
-      "situation": "illustrations/yoji-0003.svg"
+      "situation": "illustrations/yoji-0003.webp"
     },
     "quizTypes": [],
     "reviewStatus": "draft",
-    "imageAlt": "昔の本を開いて新しい発見をした人。",
+    "imageAlt": "昔の書物から水車の仕組みを学び、新しい発見をする児童。",
     "imageKind": "situation"
   },
   {
@@ -2855,10 +2855,10 @@
     ],
     "images": {
       "literal": null,
-      "situation": null
+      "situation": "illustrations/proverb-0075.webp"
     },
-    "imageAlt": "",
-    "imageKind": "literal",
+    "imageAlt": "木工の技術で作った椅子を客に渡し、代金を受け取る職人。",
+    "imageKind": "situation",
     "quizTypes": [],
     "reviewStatus": "draft"
   },
@@ -2878,10 +2878,10 @@
       "学習"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0076.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "鍛冶職人が赤く熱した鉄を金づちで打つ。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2902,10 +2902,10 @@
       "人間関係"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0077.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "蜜を差し出して笑顔で話す人物が、心の中には剣を思い浮かべている。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2929,10 +2929,10 @@
       "積み重ね"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0078.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "屋根から落ちる雨のしずくが、石にできたくぼみに落ちている。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2953,10 +2953,10 @@
       "故事成語"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0079.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "二頭の馬が戻ってきたのを、老人が静かに見守る。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -2977,10 +2977,10 @@
       "注意"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0080.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "棒で藪をつついた人物が、現れた蛇に驚く。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
@@ -3001,10 +3001,10 @@
       "逆転"
     ],
     "images": {
-      "literal": null,
+      "literal": "illustrations/proverb-0081.webp",
       "situation": null
     },
-    "imageAlt": "",
+    "imageAlt": "追い詰められた鼠が、体の大きな猫に立ち向かう。",
     "imageKind": "literal",
     "quizTypes": [],
     "reviewStatus": "draft"
