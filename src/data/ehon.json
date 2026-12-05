@@ -1023,22 +1023,22 @@
         "id": "things-022",
         "word": "くつ",
         "prompt": "どこへ行こう？",
-        "image": "ehon/things-022.svg",
-        "alt": "くつを表した絵"
+        "image": "ehon/things-022.webp",
+        "alt": "玄関にそろえて置かれた青い子ども用の靴。"
       },
       {
         "id": "things-023",
         "word": "とけい",
         "prompt": "何時かな？",
-        "image": "ehon/things-023.svg",
-        "alt": "とけいを表した絵"
+        "image": "ehon/things-023.webp",
+        "alt": "壁に掛けられた丸い時計と時刻を示す二本の針。"
       },
       {
         "id": "things-024",
         "word": "ぼうし",
         "prompt": "どんなときにかぶる？",
-        "image": "ehon/things-024.svg",
-        "alt": "ぼうしを表した絵"
+        "image": "ehon/things-024.webp",
+        "alt": "木の台に置かれた黄色いつば付きの帽子。"
       }
     ]
   },
@@ -1051,50 +1051,50 @@
         "id": "seasons-001",
         "word": "さくら",
         "prompt": "春に咲く花を探そう。",
-        "image": "ehon/seasons-001.svg",
-        "alt": "さくらを表した絵"
+        "image": "ehon/seasons-001.webp",
+        "alt": "青空を背景に満開に咲く桜の花と枝。"
       },
       {
         "id": "seasons-002",
         "word": "ちょうちょ",
         "prompt": "花のそばにいるかな？",
-        "image": "ehon/seasons-002.svg",
-        "alt": "ちょうちょを表した絵"
+        "image": "ehon/seasons-002.webp",
+        "alt": "花の近くを飛ぶ黄色と黒の模様のチョウ。"
       },
       {
         "id": "seasons-003",
         "word": "たんぽぽ",
         "prompt": "黄色い花を探そう。",
-        "image": "ehon/seasons-003.svg",
-        "alt": "たんぽぽを表した絵"
+        "image": "ehon/seasons-003.webp",
+        "alt": "草むらに咲いた黄色いたんぽぽとギザギザの葉。"
       },
       {
         "id": "seasons-004",
         "word": "はる",
         "prompt": "春に何を見つけた？",
-        "image": "ehon/seasons-004.svg",
-        "alt": "はるを表した絵"
+        "image": "ehon/seasons-004.webp",
+        "alt": "花と新緑に囲まれた春の公園を歩く二人の子ども。"
       },
       {
         "id": "seasons-005",
         "word": "ひまわり",
         "prompt": "大きな黄色い花だね。",
-        "image": "ehon/seasons-005.svg",
-        "alt": "ひまわりを表した絵"
+        "image": "ehon/seasons-005.webp",
+        "alt": "青空に向かって大きく咲く黄色いひまわり。"
       },
       {
         "id": "seasons-006",
         "word": "すいか",
         "prompt": "夏に食べたことがある？",
-        "image": "ehon/seasons-006.svg",
-        "alt": "すいかを表した絵"
+        "image": "ehon/seasons-006.webp",
+        "alt": "緑のしま模様のすいかと赤い果肉の切り口。"
       },
       {
         "id": "seasons-007",
         "word": "せみ",
         "prompt": "どんな鳴き声かな？",
-        "image": "ehon/seasons-007.svg",
-        "alt": "せみを表した絵"
+        "image": "ehon/seasons-007.webp",
+        "alt": "夏の木の幹にとまっているセミ。"
       },
       {
         "id": "seasons-008",
