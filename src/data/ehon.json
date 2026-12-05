@@ -302,71 +302,71 @@
         "id": "opposites-018",
         "word": "した",
         "prompt": "下にあるものは？",
-        "image": "ehon/opposites-018.svg",
-        "alt": "したを表した絵"
+        "image": "ehon/opposites-018.webp",
+        "alt": "木の棚の下に座っているクマのぬいぐるみ。"
       },
       {
         "id": "opposites-019",
         "word": "ひだり",
         "prompt": "左の印を見つけよう。",
-        "image": "ehon/opposites-019.svg",
-        "alt": "ひだりを表した絵"
+        "image": "ehon/opposites-019.webp",
+        "alt": "木の机の左側にある赤い丸印。"
       },
       {
         "id": "opposites-020",
         "word": "みぎ",
         "prompt": "右の印を見つけよう。",
-        "image": "ehon/opposites-020.svg",
-        "alt": "みぎを表した絵"
+        "image": "ehon/opposites-020.webp",
+        "alt": "木の机の右側にある赤い丸印。"
       },
       {
         "id": "opposites-021",
         "word": "まえ",
         "prompt": "前にあるものを指そう。",
-        "image": "ehon/opposites-021.svg",
-        "alt": "まえを表した絵"
+        "image": "ehon/opposites-021.webp",
+        "alt": "青い箱の手前に置かれた赤いボール。"
       },
       {
         "id": "opposites-022",
         "word": "うしろ",
         "prompt": "後ろにあるものを探そう。",
-        "image": "ehon/opposites-022.svg",
-        "alt": "うしろを表した絵"
+        "image": "ehon/opposites-022.webp",
+        "alt": "青い箱の後ろから一部が見える赤いボール。"
       },
       {
         "id": "opposites-023",
         "word": "ひろい",
         "prompt": "広い場所はどこ？",
-        "image": "ehon/opposites-023.svg",
-        "alt": "ひろいを表した絵"
+        "image": "ehon/opposites-023.webp",
+        "alt": "広い部屋の床で車のおもちゃで遊ぶ子。"
       },
       {
         "id": "opposites-024",
         "word": "せまい",
         "prompt": "狭い場所はどこ？",
-        "image": "ehon/opposites-024.svg",
-        "alt": "せまいを表した絵"
+        "image": "ehon/opposites-024.webp",
+        "alt": "左右の壁が近い狭い場所で車のおもちゃで遊ぶ子。"
       },
       {
         "id": "opposites-025",
         "word": "あける",
         "prompt": "箱を開けてみよう。",
-        "image": "ehon/opposites-025.svg",
-        "alt": "あけるを表した絵"
+        "image": "ehon/opposites-025.webp",
+        "alt": "木の箱のふたを開ける子。"
       },
       {
         "id": "opposites-026",
         "word": "しめる",
         "prompt": "箱を閉めてみよう。",
-        "image": "ehon/opposites-026.svg",
-        "alt": "しめるを表した絵"
+        "image": "ehon/opposites-026.webp",
+        "alt": "木の箱のふたを閉める子。"
       },
       {
         "id": "opposites-027",
         "word": "いれる",
         "prompt": "箱の中に入れよう。",
-        "image": "ehon/opposites-027.svg",
-        "alt": "いれるを表した絵"
+        "image": "ehon/opposites-027.webp",
+        "alt": "木の箱の中に赤い車のおもちゃを入れる子。"
       },
       {
         "id": "opposites-028",
