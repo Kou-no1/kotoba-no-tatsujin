@@ -589,71 +589,71 @@
         "id": "sounds-010",
         "word": "すやすや",
         "prompt": "眠っているね。",
-        "image": "ehon/sounds-010.svg",
-        "alt": "すやすやを表した絵"
+        "image": "ehon/sounds-010.webp",
+        "alt": "布団ですやすや眠る子。"
       },
       {
         "id": "sounds-011",
         "word": "わんわん",
         "prompt": "犬の声をまねしよう。",
-        "image": "ehon/sounds-011.svg",
-        "alt": "わんわんを表した絵"
+        "image": "ehon/sounds-011.webp",
+        "alt": "口を開けて元気にほえる犬。"
       },
       {
         "id": "sounds-012",
         "word": "にゃあにゃあ",
         "prompt": "猫の声をまねしよう。",
-        "image": "ehon/sounds-012.svg",
-        "alt": "にゃあにゃあを表した絵"
+        "image": "ehon/sounds-012.webp",
+        "alt": "口を開けて鳴く猫。"
       },
       {
         "id": "sounds-013",
         "word": "ぽたぽた",
         "prompt": "水のしずくを見つけよう。",
-        "image": "ehon/sounds-013.svg",
-        "alt": "ぽたぽたを表した絵"
+        "image": "ehon/sounds-013.webp",
+        "alt": "蛇口から一滴ずつ落ちる水。"
       },
       {
         "id": "sounds-014",
         "word": "きらきら",
         "prompt": "何が光っているかな？",
-        "image": "ehon/sounds-014.svg",
-        "alt": "きらきらを表した絵"
+        "image": "ehon/sounds-014.webp",
+        "alt": "夜空にきらきら輝く星。"
       },
       {
         "id": "sounds-015",
         "word": "さらさら",
         "prompt": "砂が流れる様子をまねしよう。",
-        "image": "ehon/sounds-015.svg",
-        "alt": "さらさらを表した絵"
+        "image": "ehon/sounds-015.webp",
+        "alt": "手からさらさら流れる砂。"
       },
       {
         "id": "sounds-016",
         "word": "ぐるぐる",
         "prompt": "回る動きをまねしよう。",
-        "image": "ehon/sounds-016.svg",
-        "alt": "ぐるぐるを表した絵"
+        "image": "ehon/sounds-016.webp",
+        "alt": "ぐるぐる回る色鮮やかなこま。"
       },
       {
         "id": "sounds-017",
         "word": "ぎゅうぎゅう",
         "prompt": "いっぱい詰まっているね。",
-        "image": "ehon/sounds-017.svg",
-        "alt": "ぎゅうぎゅうを表した絵"
+        "image": "ehon/sounds-017.webp",
+        "alt": "箱に隙間なく詰まったおもちゃ。"
       },
       {
         "id": "sounds-018",
         "word": "ぱくぱく",
         "prompt": "食べるまねをしよう。",
-        "image": "ehon/sounds-018.svg",
-        "alt": "ぱくぱくを表した絵"
+        "image": "ehon/sounds-018.webp",
+        "alt": "スプーンでご飯を食べる子。"
       },
       {
         "id": "sounds-019",
         "word": "ごくごく",
         "prompt": "飲むまねをしよう。",
-        "image": "ehon/sounds-019.svg",
-        "alt": "ごくごくを表した絵"
+        "image": "ehon/sounds-019.webp",
+        "alt": "コップの水をごくごく飲む子。"
       },
       {
         "id": "sounds-020",
