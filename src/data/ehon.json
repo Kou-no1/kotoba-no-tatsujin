@@ -1268,71 +1268,71 @@
         "id": "shapes-002",
         "word": "さんかく",
         "prompt": "三つの角があるね。",
-        "image": "ehon/shapes-002.svg",
-        "alt": "さんかくを表した絵"
+        "image": "ehon/shapes-002.webp",
+        "alt": "大きな三角形と三角形の積み木。"
       },
       {
         "id": "shapes-003",
         "word": "しかく",
         "prompt": "四つの角があるね。",
-        "image": "ehon/shapes-003.svg",
-        "alt": "しかくを表した絵"
+        "image": "ehon/shapes-003.webp",
+        "alt": "大きな四角形と四角い紙や積み木。"
       },
       {
         "id": "shapes-004",
         "word": "ほし",
         "prompt": "星の形を見つけよう。",
-        "image": "ehon/shapes-004.svg",
-        "alt": "ほしを表した絵"
+        "image": "ehon/shapes-004.webp",
+        "alt": "大きな星形と小さな星たち。"
       },
       {
         "id": "shapes-005",
         "word": "はーと",
         "prompt": "ハートの形を探そう。",
-        "image": "ehon/shapes-005.svg",
-        "alt": "はーとを表した絵"
+        "image": "ehon/shapes-005.webp",
+        "alt": "大きなハート形と小さなハート。"
       },
       {
         "id": "shapes-006",
         "word": "だえん",
         "prompt": "丸をのばしたような形だね。",
-        "image": "ehon/shapes-006.svg",
-        "alt": "だえんを表した絵"
+        "image": "ehon/shapes-006.webp",
+        "alt": "大きな楕円形と卵や楕円の小物。"
       },
       {
         "id": "shapes-007",
         "word": "あか",
         "prompt": "赤いものは何？",
-        "image": "ehon/shapes-007.svg",
-        "alt": "あかを表した絵"
+        "image": "ehon/shapes-007.webp",
+        "alt": "赤い消防車と赤い風船。"
       },
       {
         "id": "shapes-008",
         "word": "あお",
         "prompt": "青いものは何？",
-        "image": "ehon/shapes-008.svg",
-        "alt": "あおを表した絵"
+        "image": "ehon/shapes-008.webp",
+        "alt": "青い傘と青いコップ。"
       },
       {
         "id": "shapes-009",
         "word": "きいろ",
         "prompt": "黄色いものは何？",
-        "image": "ehon/shapes-009.svg",
-        "alt": "きいろを表した絵"
+        "image": "ehon/shapes-009.webp",
+        "alt": "黄色い長靴と黄色いおもちゃのあひる。"
       },
       {
         "id": "shapes-010",
         "word": "みどり",
         "prompt": "緑のものは何？",
-        "image": "ehon/shapes-010.svg",
-        "alt": "みどりを表した絵"
+        "image": "ehon/shapes-010.webp",
+        "alt": "緑の葉と緑のじょうろ。"
       },
       {
         "id": "shapes-011",
         "word": "むらさき",
         "prompt": "紫のものは何？",
-        "image": "ehon/shapes-011.svg",
-        "alt": "むらさきを表した絵"
+        "image": "ehon/shapes-011.webp",
+        "alt": "紫のぶどうと紫のリボン。"
       },
       {
         "id": "shapes-012",

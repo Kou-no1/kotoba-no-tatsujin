@@ -58,3 +58,23 @@ for(const [p,digest] of Object.entries(feelings025)){
  assert(card&&card.image===p,'missing reviewed card '+id);
  assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+p,import.meta.url),p)).digest('hex'),digest,'card art checksum '+id);
 }
+
+// 0.8.40: verify the ten accepted shape and colour card assets.
+const shapes040={
+  "ehon/shapes-002.webp": "e76a0d81acd4b3fffb0a729f2c56e00839b13f26de98d88b194bea01347a6cb9",
+  "ehon/shapes-003.webp": "2a7430442dc08df78cb121ff6350a5f2f646f0978e0caafd784c27084b2ecd96",
+  "ehon/shapes-004.webp": "2e33a5d9aaca60a7ba4fc7ce205a9301a0e028d0a8de65efab6e344cae1078e5",
+  "ehon/shapes-005.webp": "76bc377c765ea2bdad75bf7e942b1cb82d4ea429fb60f81b6cd078bc79469908",
+  "ehon/shapes-006.webp": "ce781c752eb82a4b9edd48a5c95714440ffbd8ec185631e85fb9fbaff2fdcd56",
+  "ehon/shapes-007.webp": "de4ead4aaf2d2a82d3fd774acdd6586d61de0ac7ab3674def6a91801c0cf9a4d",
+  "ehon/shapes-008.webp": "297983a95ca945920ac6352ee145d569703c96803c11024e67471d7476b4a5c7",
+  "ehon/shapes-009.webp": "c5e2efc64374e60e49e6e7590139b4ff4b2aec4faa1c8d8dd19487f0523b8140",
+  "ehon/shapes-010.webp": "a0cb35787561c6db1e5da9a68823961287af3c55de87c80089b0b0b1b682349c",
+  "ehon/shapes-011.webp": "36bcb1e0866ab893d8c4ecb2faae7ba911f51a403f4e40d0333db458d2a66c9d"
+};
+for(const [p,digest] of Object.entries(shapes040)){
+ const id=p.split('/').at(-1).replace('.webp','');
+ const card=cards.find(c=>c.id===id);
+ assert(card&&card.image===p,'missing reviewed card '+id);
+ assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+p,import.meta.url),p)).digest('hex'),digest,'card art checksum '+id);
+}
