@@ -736,71 +736,71 @@
         "id": "actions-006",
         "word": "のむ",
         "prompt": "水を飲むまねをしよう。",
-        "image": "ehon/actions-006.svg",
-        "alt": "のむを表した絵"
+        "image": "ehon/actions-006.webp",
+        "alt": "コップの水を飲む男の子。"
       },
       {
         "id": "actions-007",
         "word": "よむ",
         "prompt": "何の本が好き？",
-        "image": "ehon/actions-007.svg",
-        "alt": "よむを表した絵"
+        "image": "ehon/actions-007.webp",
+        "alt": "絵本を読む女の子。"
       },
       {
         "id": "actions-008",
         "word": "かく",
         "prompt": "何を描きたい？",
-        "image": "ehon/actions-008.svg",
-        "alt": "かくを表した絵"
+        "image": "ehon/actions-008.webp",
+        "alt": "クレヨンで絵を描く女の子。"
       },
       {
         "id": "actions-009",
         "word": "きく",
         "prompt": "どんな音が聞こえる？",
-        "image": "ehon/actions-009.svg",
-        "alt": "きくを表した絵"
+        "image": "ehon/actions-009.webp",
+        "alt": "木の上の鳥の声を聞く子ども。"
       },
       {
         "id": "actions-010",
         "word": "はなす",
         "prompt": "今日のことを話そう。",
-        "image": "ehon/actions-010.svg",
-        "alt": "はなすを表した絵"
+        "image": "ehon/actions-010.webp",
+        "alt": "向かい合って話す二人の子ども。"
       },
       {
         "id": "actions-011",
         "word": "ねる",
         "prompt": "おやすみのまねをしよう。",
-        "image": "ehon/actions-011.svg",
-        "alt": "ねるを表した絵"
+        "image": "ehon/actions-011.webp",
+        "alt": "布団で気持ちよさそうに眠る男の子。"
       },
       {
         "id": "actions-012",
         "word": "おきる",
         "prompt": "朝起きたら何をする？",
-        "image": "ehon/actions-012.svg",
-        "alt": "おきるを表した絵"
+        "image": "ehon/actions-012.webp",
+        "alt": "朝、ベッドで起き上がる男の子。"
       },
       {
         "id": "actions-013",
         "word": "あらう",
         "prompt": "手を洗うまねをしよう。",
-        "image": "ehon/actions-013.svg",
-        "alt": "あらうを表した絵"
+        "image": "ehon/actions-013.webp",
+        "alt": "せっけんの泡で手を洗う女の子。"
       },
       {
         "id": "actions-014",
         "word": "はこぶ",
         "prompt": "両手で荷物を運ぼう。",
-        "image": "ehon/actions-014.svg",
-        "alt": "はこぶを表した絵"
+        "image": "ehon/actions-014.webp",
+        "alt": "箱を両手で運ぶ子ども。"
       },
       {
         "id": "actions-015",
         "word": "おす",
         "prompt": "箱を押すまねをしよう。",
-        "image": "ehon/actions-015.svg",
-        "alt": "おすを表した絵"
+        "image": "ehon/actions-015.webp",
+        "alt": "大きな箱を両手で押す男の子。"
       },
       {
         "id": "actions-016",
