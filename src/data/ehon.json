@@ -512,8 +512,8 @@
         "id": "opposites-048",
         "word": "すわる",
         "prompt": "座ってみよう。",
-        "image": "ehon/opposites-048.svg",
-        "alt": "すわるを表した絵"
+        "image": "ehon/opposites-048.webp",
+        "alt": "木のいすに腰を下ろして座る子。"
       }
     ]
   },
@@ -526,64 +526,64 @@
         "id": "sounds-001",
         "word": "ふわふわ",
         "prompt": "柔らかいものに触ってみよう。",
-        "image": "ehon/sounds-001.svg",
-        "alt": "ふわふわを表した絵"
+        "image": "ehon/sounds-001.webp",
+        "alt": "ふわふわした白い綿に触れる子。"
       },
       {
         "id": "sounds-002",
         "word": "ぴかぴか",
         "prompt": "光っているものを探そう。",
-        "image": "ehon/sounds-002.svg",
-        "alt": "ぴかぴかを表した絵"
+        "image": "ehon/sounds-002.webp",
+        "alt": "布で磨いてぴかぴかになった鏡。"
       },
       {
         "id": "sounds-003",
         "word": "どきどき",
         "prompt": "胸がどきどきすることは？",
-        "image": "ehon/sounds-003.svg",
-        "alt": "どきどきを表した絵"
+        "image": "ehon/sounds-003.webp",
+        "alt": "かけっこの前に緊張して胸に手を当てる子。"
       },
       {
         "id": "sounds-004",
         "word": "にこにこ",
         "prompt": "どんな顔かな？",
-        "image": "ehon/sounds-004.svg",
-        "alt": "にこにこを表した絵"
+        "image": "ehon/sounds-004.webp",
+        "alt": "にこにこと笑顔を見せる子。"
       },
       {
         "id": "sounds-005",
         "word": "ぽかぽか",
         "prompt": "お日さまの暖かさを感じよう。",
-        "image": "ehon/sounds-005.svg",
-        "alt": "ぽかぽかを表した絵"
+        "image": "ehon/sounds-005.webp",
+        "alt": "日なたのベンチで暖かそうにくつろぐ子。"
       },
       {
         "id": "sounds-006",
         "word": "ざあざあ",
         "prompt": "雨の音をまねしよう。",
-        "image": "ehon/sounds-006.svg",
-        "alt": "ざあざあを表した絵"
+        "image": "ehon/sounds-006.webp",
+        "alt": "窓の外で勢いよく降る雨と水しぶき。"
       },
       {
         "id": "sounds-007",
         "word": "ころころ",
         "prompt": "丸いものを転がそう。",
-        "image": "ehon/sounds-007.svg",
-        "alt": "ころころを表した絵"
+        "image": "ehon/sounds-007.webp",
+        "alt": "草の坂をころころ転がる赤いボール。"
       },
       {
         "id": "sounds-008",
         "word": "ぐんぐん",
         "prompt": "伸びていくものは何？",
-        "image": "ehon/sounds-008.svg",
-        "alt": "ぐんぐんを表した絵"
+        "image": "ehon/sounds-008.webp",
+        "alt": "小さな芽から大きく伸びる植物の三つの成長段階。"
       },
       {
         "id": "sounds-009",
         "word": "ぱちぱち",
         "prompt": "手をたたいてみよう。",
-        "image": "ehon/sounds-009.svg",
-        "alt": "ぱちぱちを表した絵"
+        "image": "ehon/sounds-009.webp",
+        "alt": "笑顔で両手を合わせて拍手する子。"
       },
       {
         "id": "sounds-010",
