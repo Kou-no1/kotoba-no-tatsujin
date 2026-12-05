@@ -126,3 +126,56 @@ const allArt042=new Set([...json('../public/illustrations/catalog.json'),...mani
 const digests042=new Map();
 for(const p of allArt042){const digest=createHash('sha256').update(validateArt(new URL('../public/'+p,import.meta.url),p)).digest('hex');assert(!digests042.has(digest),'duplicate art bytes: '+p+' and '+digests042.get(digest));digests042.set(digest,p);}
 console.log('All '+allArt042.size+' unique catalog art paths validated; exact duplicate bytes: 0.');
+
+// 0.8.43: exact bytes and zero-based keys for the ten reviewed comic panels.
+const comicArt043={
+  "proverb-0001:0": {
+    "path": "comics/proverb-0001-1.webp",
+    "sha256": "8da36cd9d14413ad0c335941273568afa0e6f9f44254f50e294f7c4b0af468b9"
+  },
+  "proverb-0001:1": {
+    "path": "comics/proverb-0001-2.webp",
+    "sha256": "f0f1c31ec378d889b487baee62ad7423f6c884e44ac21fd4ef2825655e66296f"
+  },
+  "proverb-0001:2": {
+    "path": "comics/proverb-0001-3.webp",
+    "sha256": "e9e0dde172ee43cff97f2fd4cbef15d93e9e1066e71be9ad37a83f98c03a578a"
+  },
+  "proverb-0009:0": {
+    "path": "comics/proverb-0009-1.webp",
+    "sha256": "75b396ff9e0e1229b902d0e77c6db0cd543cee33c5f918e00a4853352aaef248"
+  },
+  "proverb-0009:1": {
+    "path": "comics/proverb-0009-2.webp",
+    "sha256": "8f69e443c32bb0c5db6374aafe9b11e2f72c966fc37264995e5d1fc6b1dd4b85"
+  },
+  "proverb-0009:2": {
+    "path": "comics/proverb-0009-3.webp",
+    "sha256": "df5277820c00669a3d0e4ec3df4691a587bc842a064761fe6c2eba6e3e443d52"
+  },
+  "proverb-0006:0": {
+    "path": "comics/proverb-0006-1.webp",
+    "sha256": "569c979805d559482c7b2a9a1ad68fcfb9721836540d5785d658794d329ce2e4"
+  },
+  "proverb-0006:1": {
+    "path": "comics/proverb-0006-2.webp",
+    "sha256": "efbb526773477a9ce6e12ff58a189d27b3bad5f2fed2746589bb7e2774cf8f68"
+  },
+  "proverb-0006:2": {
+    "path": "comics/proverb-0006-3.webp",
+    "sha256": "0105c302f300ba6d57a633a038197ab9e0382e0ef7fb4aa5c543d3fc111e0da4"
+  },
+  "yoji-0001:0": {
+    "path": "comics/yoji-0001-1.webp",
+    "sha256": "40b40e1adfee114870dbc7f62f43db1a1191f686f5b4328a844652fc744680a9"
+  }
+};
+const comicMap043=json('../src/data/art.json'),comicCatalog043=json('../public/art-catalog.json'),comicData043=json('../src/data/comics.json');
+for(const [key,asset] of Object.entries(comicArt043)){
+ const [id,index]=key.split(':');
+ assert(Number(index)>=0&&Number(index)<3&&comicData043.some(c=>c.entryId===id&&c.panels[Number(index)]),'unknown comic panel '+key);
+ assert.equal(comicMap043.comicPanels[key],asset.path,'comic art mapping '+key);
+ assert(comicCatalog043.includes(asset.path),'missing comic catalog asset '+asset.path);
+ assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+asset.path,import.meta.url),asset.path)).digest('hex'),asset.sha256,'comic art checksum '+key);
+}
+console.log('Ten reviewed comic panels: references and exact bytes passed.');

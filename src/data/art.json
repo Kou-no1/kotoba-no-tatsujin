@@ -9,5 +9,16 @@
     "suiko": "stories/suiko.webp",
     "saiou": "stories/saiou.webp"
   },
-  "comicPanels": {}
+  "comicPanels": {
+    "proverb-0001:0": "comics/proverb-0001-1.webp",
+    "proverb-0001:1": "comics/proverb-0001-2.webp",
+    "proverb-0001:2": "comics/proverb-0001-3.webp",
+    "proverb-0009:0": "comics/proverb-0009-1.webp",
+    "proverb-0009:1": "comics/proverb-0009-2.webp",
+    "proverb-0009:2": "comics/proverb-0009-3.webp",
+    "proverb-0006:0": "comics/proverb-0006-1.webp",
+    "proverb-0006:1": "comics/proverb-0006-2.webp",
+    "proverb-0006:2": "comics/proverb-0006-3.webp",
+    "yoji-0001:0": "comics/yoji-0001-1.webp"
+  }
 }
