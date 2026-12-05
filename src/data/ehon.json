@@ -1338,71 +1338,71 @@
         "id": "shapes-012",
         "word": "ぴんく",
         "prompt": "桃色のものは何？",
-        "image": "ehon/shapes-012.svg",
-        "alt": "ぴんくを表した絵"
+        "image": "ehon/shapes-012.webp",
+        "alt": "桃色の花と桃色のリボン。"
       },
       {
         "id": "shapes-013",
         "word": "しろ",
         "prompt": "白いものは何？",
-        "image": "ehon/shapes-013.svg",
-        "alt": "しろを表した絵"
+        "image": "ehon/shapes-013.webp",
+        "alt": "白いウサギと白い皿。"
       },
       {
         "id": "shapes-014",
         "word": "くろ",
         "prompt": "黒いものは何？",
-        "image": "ehon/shapes-014.svg",
-        "alt": "くろを表した絵"
+        "image": "ehon/shapes-014.webp",
+        "alt": "黒い靴と黒い帽子。"
       },
       {
         "id": "shapes-015",
         "word": "ちゃいろ",
         "prompt": "茶色いものは何？",
-        "image": "ehon/shapes-015.svg",
-        "alt": "ちゃいろを表した絵"
+        "image": "ehon/shapes-015.webp",
+        "alt": "茶色いクマのぬいぐるみと茶色の積み木。"
       },
       {
         "id": "shapes-016",
         "word": "おれんじ",
         "prompt": "橙色のものは何？",
-        "image": "ehon/shapes-016.svg",
-        "alt": "おれんじを表した絵"
+        "image": "ehon/shapes-016.webp",
+        "alt": "橙色の果物と橙色の車のおもちゃ。"
       },
       {
         "id": "shapes-017",
         "word": "おおきい",
         "prompt": "大きな丸はどれ？",
-        "image": "ehon/shapes-017.svg",
-        "alt": "おおきいを表した絵"
+        "image": "ehon/shapes-017.webp",
+        "alt": "同じ青色の大きな丸と小さな丸。"
       },
       {
         "id": "shapes-018",
         "word": "ちいさい",
         "prompt": "小さな丸はどれ？",
-        "image": "ehon/shapes-018.svg",
-        "alt": "ちいさいを表した絵"
+        "image": "ehon/shapes-018.webp",
+        "alt": "同じ緑色の小さな丸と大きな丸。"
       },
       {
         "id": "shapes-019",
         "word": "ながい",
         "prompt": "長さを比べよう。",
-        "image": "ehon/shapes-019.svg",
-        "alt": "ながいを表した絵"
+        "image": "ehon/shapes-019.webp",
+        "alt": "左端をそろえて比べた長い黄色の鉛筆と短い黄色の鉛筆。"
       },
       {
         "id": "shapes-020",
         "word": "みじかい",
         "prompt": "短い方を見つけよう。",
-        "image": "ehon/shapes-020.svg",
-        "alt": "みじかいを表した絵"
+        "image": "ehon/shapes-020.webp",
+        "alt": "左端をそろえて比べた長い赤色の鉛筆と短い赤色の鉛筆。"
       },
       {
         "id": "shapes-021",
         "word": "たかい",
         "prompt": "高さを比べよう。",
-        "image": "ehon/shapes-021.svg",
-        "alt": "たかいを表した絵"
+        "image": "ehon/shapes-021.webp",
+        "alt": "同じ大きさの青い積み木を五つと二つ積んだ高い塔と低い塔。"
       },
       {
         "id": "shapes-022",
