@@ -659,36 +659,36 @@
         "id": "sounds-020",
         "word": "とことこ",
         "prompt": "小さな歩幅で歩こう。",
-        "image": "ehon/sounds-020.svg",
-        "alt": "とことこを表した絵"
+        "image": "ehon/sounds-020.webp",
+        "alt": "小さな歩幅で歩く子とその足跡。"
       },
       {
         "id": "sounds-021",
         "word": "ぴょんぴょん",
         "prompt": "跳んでみよう。",
-        "image": "ehon/sounds-021.svg",
-        "alt": "ぴょんぴょんを表した絵"
+        "image": "ehon/sounds-021.webp",
+        "alt": "草の上をぴょんぴょん跳ねるウサギ。"
       },
       {
         "id": "sounds-022",
         "word": "すいすい",
         "prompt": "魚が泳いでいるよ。",
-        "image": "ehon/sounds-022.svg",
-        "alt": "すいすいを表した絵"
+        "image": "ehon/sounds-022.webp",
+        "alt": "水中をすいすい泳ぐ金魚。"
       },
       {
         "id": "sounds-023",
         "word": "ごろごろ",
         "prompt": "雷の音をまねしよう。",
-        "image": "ehon/sounds-023.svg",
-        "alt": "ごろごろを表した絵"
+        "image": "ehon/sounds-023.webp",
+        "alt": "暗い雲から稲妻が走り雷が鳴る空。"
       },
       {
         "id": "sounds-024",
         "word": "しとしと",
         "prompt": "静かな雨の音を聞こう。",
-        "image": "ehon/sounds-024.svg",
-        "alt": "しとしとを表した絵"
+        "image": "ehon/sounds-024.webp",
+        "alt": "窓の外にしとしと降る雨とアジサイ。"
       }
     ]
   },
@@ -701,36 +701,36 @@
         "id": "actions-001",
         "word": "あるく",
         "prompt": "ゆっくり歩こう。",
-        "image": "ehon/actions-001.svg",
-        "alt": "あるくを表した絵"
+        "image": "ehon/actions-001.webp",
+        "alt": "公園の道を歩く子。"
       },
       {
         "id": "actions-002",
         "word": "はしる",
         "prompt": "走るまねをしよう。",
-        "image": "ehon/actions-002.svg",
-        "alt": "はしるを表した絵"
+        "image": "ehon/actions-002.webp",
+        "alt": "公園の道を元気に走る子。"
       },
       {
         "id": "actions-003",
         "word": "とぶ",
         "prompt": "ぴょんと跳んでみよう。",
-        "image": "ehon/actions-003.svg",
-        "alt": "とぶを表した絵"
+        "image": "ehon/actions-003.webp",
+        "alt": "両足で地面を蹴って跳び上がる子。"
       },
       {
         "id": "actions-004",
         "word": "およぐ",
         "prompt": "水の中ではどんな動き？",
-        "image": "ehon/actions-004.svg",
-        "alt": "およぐを表した絵"
+        "image": "ehon/actions-004.webp",
+        "alt": "水泳帽をかぶってプールで泳ぐ子。"
       },
       {
         "id": "actions-005",
         "word": "たべる",
         "prompt": "食べるときは何を使う？",
-        "image": "ehon/actions-005.svg",
-        "alt": "たべるを表した絵"
+        "image": "ehon/actions-005.webp",
+        "alt": "スプーンで食事をする子。"
       },
       {
         "id": "actions-006",
