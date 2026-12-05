@@ -179,3 +179,61 @@ for(const [key,asset] of Object.entries(comicArt043)){
  assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+asset.path,import.meta.url),asset.path)).digest('hex'),asset.sha256,'comic art checksum '+key);
 }
 console.log('Ten reviewed comic panels: references and exact bytes passed.');
+
+// 0.8.44: final eight reviewed panels and full artwork coverage.
+const comicArt044={
+  "yoji-0001:1": {
+    "path": "comics/yoji-0001-2.webp",
+    "sha256": "b457e10e68d5bab8a1b8357a34c159e3c7dca0ad314ffe2ea437d63a920aec0c"
+  },
+  "yoji-0001:2": {
+    "path": "comics/yoji-0001-3.webp",
+    "sha256": "2815149f1a6b7f38269e99964bc0338913500a6bc81745fed913d2a6a6b8ab94"
+  },
+  "idiom-0010:0": {
+    "path": "comics/idiom-0010-1.webp",
+    "sha256": "b5294af1836af446d363169a23028f8a3d3df470dd413830c6ae3ef71477ac50"
+  },
+  "idiom-0010:1": {
+    "path": "comics/idiom-0010-2.webp",
+    "sha256": "b12b7f1dca04813814c32fed8d031bdbdf56b7bbd144ac069b85fe3c59c71eab"
+  },
+  "idiom-0010:2": {
+    "path": "comics/idiom-0010-3.webp",
+    "sha256": "e37f574972952ec0678fdfe996f6369a91922e2f9405777da93190c581f9c1e7"
+  },
+  "idiom-0008:0": {
+    "path": "comics/idiom-0008-1.webp",
+    "sha256": "76cc035b0c8e070dce5675d57ea3b0d2146ad7e3d935703faa8b17c8803fd9bb"
+  },
+  "idiom-0008:1": {
+    "path": "comics/idiom-0008-2.webp",
+    "sha256": "23078583e6a72ccfd9a3adc77869c98303f87fb141dd0ae3e97d5d11eb4deead"
+  },
+  "idiom-0008:2": {
+    "path": "comics/idiom-0008-3.webp",
+    "sha256": "a0dfd91d0c58f78b75bbcf18034d52b6ba3cdc769e6dcb1633c9f5fc4e0498c0"
+  }
+};
+const art044=json('../src/data/art.json'), artCatalog044=json('../public/art-catalog.json');
+for(const [key,asset] of Object.entries(comicArt044)){
+ assert.equal(art044.comicPanels[key],asset.path,'final comic mapping '+key);
+ assert(artCatalog044.includes(asset.path),'missing final comic asset '+asset.path);
+ assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+asset.path,import.meta.url),asset.path)).digest('hex'),asset.sha256,'final comic checksum '+key);
+}
+const expectedComicKeys044=comics.flatMap(c=>c.panels.slice(0,3).map((_,i)=>c.entryId+':'+i));
+assert.equal(expectedComicKeys044.length,18);
+assert.deepEqual(new Set(Object.keys(art044.comicPanels)),new Set(expectedComicKeys044),'all 18 dedicated comic panels, no fourth-panel overrides');
+for(const c of comics)for(let i=0;i<3;i++)assert.equal(art044.comicPanels[c.entryId+':'+i],'comics/'+c.entryId+'-'+(i+1)+'.webp');
+assert.equal(Object.keys(art044.stories).length,7);
+for(const [id,p] of Object.entries(art044.stories)){assert(stories.some(s=>s.id===id));assert.equal(p,'stories/'+id+'.webp');}
+assert.equal(artCatalog044.length,26);
+assert.deepEqual(new Set(artCatalog044),new Set([art044.hero,...Object.values(art044.stories),...Object.values(art044.comicPanels)]));
+const dict044=json('../public/illustrations/catalog.json');
+assert.equal(dict044.length,221);assert.equal(manifest.length,196);
+assert.equal(cards.filter(c=>c.image.startsWith('ehon/')).length,184);
+assert.equal(cards.filter(c=>dict044.includes(c.image)).length,12);
+const all044=new Set([...dict044,...manifest,...artCatalog044]);
+assert.equal(all044.size,431,'all 431 unique WebP artworks');
+assert([...all044].every(p=>p.endsWith('.webp')),'all artwork references must use WebP');
+console.log('Final artwork coverage: 431/431 WebP; 18 dedicated comic panels and 7 dedicated story illustrations.');
