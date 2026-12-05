@@ -372,71 +372,71 @@
         "id": "opposites-028",
         "word": "だす",
         "prompt": "箱から出そう。",
-        "image": "ehon/opposites-028.svg",
-        "alt": "だすを表した絵"
+        "image": "ehon/opposites-028.webp",
+        "alt": "木の箱から赤い車のおもちゃを取り出す子。"
       },
       {
         "id": "opposites-029",
         "word": "あがる",
         "prompt": "上がる向きはどちら？",
-        "image": "ehon/opposites-029.svg",
-        "alt": "あがるを表した絵"
+        "image": "ehon/opposites-029.webp",
+        "alt": "木の階段を上っていく子。"
       },
       {
         "id": "opposites-030",
         "word": "さがる",
         "prompt": "下がる向きはどちら？",
-        "image": "ehon/opposites-030.svg",
-        "alt": "さがるを表した絵"
+        "image": "ehon/opposites-030.webp",
+        "alt": "同じ木の階段を下りていく子。"
       },
       {
         "id": "opposites-031",
         "word": "ふとい",
         "prompt": "太い線はどれ？",
-        "image": "ehon/opposites-031.svg",
-        "alt": "ふといを表した絵"
+        "image": "ehon/opposites-031.webp",
+        "alt": "白い紙に描かれた太い青い線。"
       },
       {
         "id": "opposites-032",
         "word": "ほそい",
         "prompt": "細い線はどれ？",
-        "image": "ehon/opposites-032.svg",
-        "alt": "ほそいを表した絵"
+        "image": "ehon/opposites-032.webp",
+        "alt": "白い紙に描かれた細い青い線。"
       },
       {
         "id": "opposites-033",
         "word": "かたい",
         "prompt": "硬いものは何かな？",
-        "image": "ehon/opposites-033.svg",
-        "alt": "かたいを表した絵"
+        "image": "ehon/opposites-033.webp",
+        "alt": "指で押しても形が変わらない硬い石。"
       },
       {
         "id": "opposites-034",
         "word": "やわらかい",
         "prompt": "柔らかいものは何かな？",
-        "image": "ehon/opposites-034.svg",
-        "alt": "やわらかいを表した絵"
+        "image": "ehon/opposites-034.webp",
+        "alt": "指で押すとへこむ柔らかい青いクッション。"
       },
       {
         "id": "opposites-035",
         "word": "まるい",
         "prompt": "丸いものを探そう。",
-        "image": "ehon/opposites-035.svg",
-        "alt": "まるいを表した絵"
+        "image": "ehon/opposites-035.webp",
+        "alt": "丸い木製の積み木。"
       },
       {
         "id": "opposites-036",
         "word": "しかくい",
         "prompt": "四角いものを探そう。",
-        "image": "ehon/opposites-036.svg",
-        "alt": "しかくいを表した絵"
+        "image": "ehon/opposites-036.webp",
+        "alt": "四角い木製の積み木。"
       },
       {
         "id": "opposites-037",
         "word": "あたらしい",
         "prompt": "新しいものと古いものを比べよう。",
-        "image": "ehon/opposites-037.svg",
-        "alt": "あたらしいを表した絵"
+        "image": "ehon/opposites-037.webp",
+        "alt": "新品のきれいな赤い靴。"
       },
       {
         "id": "opposites-038",
