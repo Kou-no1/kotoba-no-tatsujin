@@ -1408,22 +1408,22 @@
         "id": "shapes-022",
         "word": "ひくい",
         "prompt": "低い方を見つけよう。",
-        "image": "ehon/shapes-022.svg",
-        "alt": "ひくいを表した絵"
+        "image": "ehon/shapes-022.webp",
+        "alt": "同じ大きさの青い積み木を二つと五つ積んだ低い塔と高い塔。"
       },
       {
         "id": "shapes-023",
         "word": "おおい",
         "prompt": "数を比べよう。",
-        "image": "ehon/shapes-023.svg",
-        "alt": "おおいを表した絵"
+        "image": "ehon/shapes-023.webp",
+        "alt": "同じ赤い玉を八個と二個並べて数を比べる絵。"
       },
       {
         "id": "shapes-024",
         "word": "すくない",
         "prompt": "少ない方はどれ？",
-        "image": "ehon/shapes-024.svg",
-        "alt": "すくないを表した絵"
+        "image": "ehon/shapes-024.webp",
+        "alt": "同じ青い玉を二個と八個並べて数を比べる絵。"
       }
     ]
   }

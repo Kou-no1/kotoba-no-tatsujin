@@ -98,3 +98,31 @@ for(const [p,digest] of Object.entries(shapes041)){
  assert(card&&card.image===p,'missing reviewed card '+id);
  assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+p,import.meta.url),p)).digest('hex'),digest,'card art checksum '+id);
 }
+
+// 0.8.42: completed preschool cards and seven reviewed story illustrations.
+const art042={
+  "ehon/shapes-022.webp": "089807673f9412157114886db6955ff462fc713bb8f4ce286041ce3fe298bded",
+  "ehon/shapes-023.webp": "30d5cfc00e0ce24e91b53f5b5bc2c32e315a1b2ad5667fa70e4654ec6de68270",
+  "ehon/shapes-024.webp": "a50379854017dd917733941555a68eb257bb6da3f77977da8e169a3759cc831b",
+  "stories/mujun.webp": "1df071ab2e24ac4cdb48b972d891564beef17a763f3e98c15f666e57bb430779",
+  "stories/dasoku.webp": "5acf517ee7722ed7abadc2e5d75108693b3a0e4af1388130ae44183942591146",
+  "stories/gojippo.webp": "fa2cde88c07fedd4efafa54fd2ceffa6a7076e9cfa7dce3a3c94479c80286b11",
+  "stories/kikuu.webp": "6f6e38b6ee2e9565f98eacf00c760aaffe53d3a4dfb8cf84e54ca9de28a3dee9",
+  "stories/gyofu.webp": "a5752e5ce9b6f2810996be4a7503a14174127597ff5b0bb3908d0d21aad58db2",
+  "stories/suiko.webp": "75c3a2f08ca20356ce822d0ec319a89657785f7879b1d7e0f08bf504fdf51428",
+  "stories/saiou.webp": "3d655aea26a34b0cdf566e2c17fc8b5fc9d4e5b2fc2da60439599831080eb7cf"
+};
+const storyArt042=json('../src/data/art.json'),storyCatalog042=json('../public/art-catalog.json');
+for(const [p,digest] of Object.entries(art042)){
+ const id=p.split('/').at(-1).replace('.webp','');
+ if(p.startsWith('ehon/'))assert(cards.some(c=>c.id===id&&c.image===p),'missing reviewed card '+id);
+ else{assert(stories.some(s=>s.id===id));assert.equal(storyArt042.stories[id],p);assert(storyCatalog042.includes(p));}
+ assert.equal(createHash('sha256').update(validateArt(new URL('../public/'+p,import.meta.url),p)).digest('hex'),digest,'reviewed art checksum '+p);
+}
+assert(cards.every(c=>c.image.endsWith('.webp')),'all preschool and shared cards must use WebP');
+assert.deepEqual(new Set(storyCatalog042),new Set([storyArt042.hero,...Object.values(storyArt042.stories),...Object.values(storyArt042.comicPanels)]));
+assert.equal(storyCatalog042.length,new Set(storyCatalog042).size,'duplicate art catalog reference');
+const allArt042=new Set([...json('../public/illustrations/catalog.json'),...manifest,...storyCatalog042]);
+const digests042=new Map();
+for(const p of allArt042){const digest=createHash('sha256').update(validateArt(new URL('../public/'+p,import.meta.url),p)).digest('hex');assert(!digests042.has(digest),'duplicate art bytes: '+p+' and '+digests042.get(digest));digests042.set(digest,p);}
+console.log('All '+allArt042.size+' unique catalog art paths validated; exact duplicate bytes: 0.');

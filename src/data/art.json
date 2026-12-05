@@ -1,5 +1,13 @@
 {
   "hero": "hero.webp",
-  "stories": {},
+  "stories": {
+    "mujun": "stories/mujun.webp",
+    "dasoku": "stories/dasoku.webp",
+    "gojippo": "stories/gojippo.webp",
+    "kikuu": "stories/kikuu.webp",
+    "gyofu": "stories/gyofu.webp",
+    "suiko": "stories/suiko.webp",
+    "saiou": "stories/saiou.webp"
+  },
   "comicPanels": {}
 }
