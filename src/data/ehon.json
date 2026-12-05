@@ -883,71 +883,71 @@
         "id": "things-002",
         "word": "みかん",
         "prompt": "みかんはどんな形？",
-        "image": "ehon/things-002.svg",
-        "alt": "みかんを表した絵"
+        "image": "ehon/things-002.webp",
+        "alt": "葉が付いたみかんと皮をむいたみかんの房。"
       },
       {
         "id": "things-003",
         "word": "ばなな",
         "prompt": "皮をむくとどうなる？",
-        "image": "ehon/things-003.svg",
-        "alt": "ばななを表した絵"
+        "image": "ehon/things-003.webp",
+        "alt": "黄色いバナナの房と皮をむいたバナナ。"
       },
       {
         "id": "things-004",
         "word": "いちご",
         "prompt": "どんな味かな？",
-        "image": "ehon/things-004.svg",
-        "alt": "いちごを表した絵"
+        "image": "ehon/things-004.webp",
+        "alt": "赤く熟したいちごと半分に切ったいちご。"
       },
       {
         "id": "things-005",
         "word": "ぱん",
         "prompt": "朝ごはんに食べることはある？",
-        "image": "ehon/things-005.svg",
-        "alt": "ぱんを表した絵"
+        "image": "ehon/things-005.webp",
+        "alt": "こんがり焼けた食パンと一枚の食パン。"
       },
       {
         "id": "things-006",
         "word": "おにぎり",
         "prompt": "どんな具が好き？",
-        "image": "ehon/things-006.svg",
-        "alt": "おにぎりを表した絵"
+        "image": "ehon/things-006.webp",
+        "alt": "海苔を巻いた三角のおにぎり。"
       },
       {
         "id": "things-007",
         "word": "くるま",
         "prompt": "何で動くのかな？",
-        "image": "ehon/things-007.svg",
-        "alt": "くるまを表した絵"
+        "image": "ehon/things-007.webp",
+        "alt": "赤い乗用車。"
       },
       {
         "id": "things-008",
         "word": "でんしゃ",
         "prompt": "どこへ行きたい？",
-        "image": "ehon/things-008.svg",
-        "alt": "でんしゃを表した絵"
+        "image": "ehon/things-008.webp",
+        "alt": "線路を走る緑色の帯の電車。"
       },
       {
         "id": "things-009",
         "word": "ばす",
         "prompt": "バスに乗ったことはある？",
-        "image": "ehon/things-009.svg",
-        "alt": "ばすを表した絵"
+        "image": "ehon/things-009.webp",
+        "alt": "道路を走る青と白の路線バス。"
       },
       {
         "id": "things-010",
         "word": "ひこうき",
         "prompt": "どこを飛ぶのかな？",
-        "image": "ehon/things-010.svg",
-        "alt": "ひこうきを表した絵"
+        "image": "ehon/things-010.webp",
+        "alt": "青空を飛ぶ白と青の旅客機。"
       },
       {
         "id": "things-011",
         "word": "ふね",
         "prompt": "どこを進むのかな？",
-        "image": "ehon/things-011.svg",
-        "alt": "ふねを表した絵"
+        "image": "ehon/things-011.webp",
+        "alt": "海を進む白と青の船。"
       },
       {
         "id": "things-012",
