@@ -1100,64 +1100,64 @@
         "id": "seasons-008",
         "word": "なつ",
         "prompt": "夏には何をしたい？",
-        "image": "ehon/seasons-008.svg",
-        "alt": "なつを表した絵"
+        "image": "ehon/seasons-008.webp",
+        "alt": "青い海と砂浜で砂遊びをする夏の子どもたち。"
       },
       {
         "id": "seasons-009",
         "word": "どんぐり",
         "prompt": "木の下で探してみよう。",
-        "image": "ehon/seasons-009.svg",
-        "alt": "どんぐりを表した絵"
+        "image": "ehon/seasons-009.webp",
+        "alt": "木の下に落ちた帽子付きのどんぐり。"
       },
       {
         "id": "seasons-010",
         "word": "もみじ",
         "prompt": "秋になると葉の色は？",
-        "image": "ehon/seasons-010.svg",
-        "alt": "もみじを表した絵"
+        "image": "ehon/seasons-010.webp",
+        "alt": "赤やオレンジ色に色づいたもみじの葉。"
       },
       {
         "id": "seasons-011",
         "word": "くり",
         "prompt": "どんな形かな？",
-        "image": "ehon/seasons-011.svg",
-        "alt": "くりを表した絵"
+        "image": "ehon/seasons-011.webp",
+        "alt": "いがの中と外にある茶色のくり。"
       },
       {
         "id": "seasons-012",
         "word": "あき",
         "prompt": "秋の色を探そう。",
-        "image": "ehon/seasons-012.svg",
-        "alt": "あきを表した絵"
+        "image": "ehon/seasons-012.webp",
+        "alt": "紅葉と落ち葉のある秋の公園を歩く子どもたち。"
       },
       {
         "id": "seasons-013",
         "word": "ゆき",
         "prompt": "雪に触れたことはある？",
-        "image": "ehon/seasons-013.svg",
-        "alt": "ゆきを表した絵"
+        "image": "ehon/seasons-013.webp",
+        "alt": "空から降り、手すりや葉に積もる白い雪。"
       },
       {
         "id": "seasons-014",
         "word": "ゆきだるま",
         "prompt": "雪で何を作ろう？",
-        "image": "ehon/seasons-014.svg",
-        "alt": "ゆきだるまを表した絵"
+        "image": "ehon/seasons-014.webp",
+        "alt": "雪の中に立つ赤い帽子とマフラーの雪だるま。"
       },
       {
         "id": "seasons-015",
         "word": "てぶくろ",
         "prompt": "寒い日に使うものだね。",
-        "image": "ehon/seasons-015.svg",
-        "alt": "てぶくろを表した絵"
+        "image": "ehon/seasons-015.webp",
+        "alt": "青い毛糸で編まれた一組の手袋。"
       },
       {
         "id": "seasons-016",
         "word": "ふゆ",
         "prompt": "冬は何をして遊ぶ？",
-        "image": "ehon/seasons-016.svg",
-        "alt": "ふゆを表した絵"
+        "image": "ehon/seasons-016.webp",
+        "alt": "厚い上着と帽子を着て雪の公園を歩く子どもたち。"
       }
     ]
   },
@@ -1261,8 +1261,8 @@
         "id": "shapes-001",
         "word": "まる",
         "prompt": "丸い形を探そう。",
-        "image": "ehon/shapes-001.svg",
-        "alt": "まるを表した絵"
+        "image": "ehon/shapes-001.webp",
+        "alt": "中央に描かれた大きな青い丸と丸い身近な物。"
       },
       {
         "id": "shapes-002",
