@@ -953,71 +953,71 @@
         "id": "things-012",
         "word": "じてんしゃ",
         "prompt": "何で進むのかな？",
-        "image": "ehon/things-012.svg",
-        "alt": "じてんしゃを表した絵"
+        "image": "ehon/things-012.webp",
+        "alt": "かごの付いた赤い自転車。"
       },
       {
         "id": "things-013",
         "word": "いぬ",
         "prompt": "どんな声で鳴く？",
-        "image": "ehon/things-013.svg",
-        "alt": "いぬを表した絵"
+        "image": "ehon/things-013.webp",
+        "alt": "赤い首輪を付けた茶色と白の犬。"
       },
       {
         "id": "things-014",
         "word": "ねこ",
         "prompt": "どんな声で鳴く？",
-        "image": "ehon/things-014.svg",
-        "alt": "ねこを表した絵"
+        "image": "ehon/things-014.webp",
+        "alt": "白と黒と茶色の三毛猫。"
       },
       {
         "id": "things-015",
         "word": "うさぎ",
         "prompt": "耳はどんな形？",
-        "image": "ehon/things-015.svg",
-        "alt": "うさぎを表した絵"
+        "image": "ehon/things-015.webp",
+        "alt": "長い耳の白いウサギ。"
       },
       {
         "id": "things-016",
         "word": "くま",
         "prompt": "どんな動物かな？",
-        "image": "ehon/things-016.svg",
-        "alt": "くまを表した絵"
+        "image": "ehon/things-016.webp",
+        "alt": "森の中にいる茶色いクマ。"
       },
       {
         "id": "things-017",
         "word": "さかな",
         "prompt": "どこに住むかな？",
-        "image": "ehon/things-017.svg",
-        "alt": "さかなを表した絵"
+        "image": "ehon/things-017.webp",
+        "alt": "水中を泳ぐ青と黄色の魚。"
       },
       {
         "id": "things-018",
         "word": "とり",
         "prompt": "羽は何に使う？",
-        "image": "ehon/things-018.svg",
-        "alt": "とりを表した絵"
+        "image": "ehon/things-018.webp",
+        "alt": "木の枝にとまった青とオレンジ色の小鳥。"
       },
       {
         "id": "things-019",
         "word": "ほん",
         "prompt": "好きな本は？",
-        "image": "ehon/things-019.svg",
-        "alt": "ほんを表した絵"
+        "image": "ehon/things-019.webp",
+        "alt": "風景とウサギの絵が描かれた開いた絵本。"
       },
       {
         "id": "things-020",
         "word": "えんぴつ",
         "prompt": "何を書こう？",
-        "image": "ehon/things-020.svg",
-        "alt": "えんぴつを表した絵"
+        "image": "ehon/things-020.webp",
+        "alt": "先を削った黄色い鉛筆。"
       },
       {
         "id": "things-021",
         "word": "かさ",
         "prompt": "いつ使う？",
-        "image": "ehon/things-021.svg",
-        "alt": "かさを表した絵"
+        "image": "ehon/things-021.webp",
+        "alt": "雨の中で開いた赤い傘。"
       },
       {
         "id": "things-022",
