@@ -806,64 +806,64 @@
         "id": "actions-016",
         "word": "ひく",
         "prompt": "箱を引くまねをしよう。",
-        "image": "ehon/actions-016.svg",
-        "alt": "ひくを表した絵"
+        "image": "ehon/actions-016.webp",
+        "alt": "ロープを両手で引いて箱を動かす男の子。"
       },
       {
         "id": "actions-017",
         "word": "うたう",
         "prompt": "好きな歌を歌おう。",
-        "image": "ehon/actions-017.svg",
-        "alt": "うたうを表した絵"
+        "image": "ehon/actions-017.webp",
+        "alt": "マイクを持って楽しそうに歌う女の子。"
       },
       {
         "id": "actions-018",
         "word": "おどる",
         "prompt": "音楽に合わせて踊ろう。",
-        "image": "ehon/actions-018.svg",
-        "alt": "おどるを表した絵"
+        "image": "ehon/actions-018.webp",
+        "alt": "音楽に合わせて楽しそうに踊る女の子。"
       },
       {
         "id": "actions-019",
         "word": "なげる",
         "prompt": "ボールを投げるまねをしよう。",
-        "image": "ehon/actions-019.svg",
-        "alt": "なげるを表した絵"
+        "image": "ehon/actions-019.webp",
+        "alt": "ボールを投げる男の子。"
       },
       {
         "id": "actions-020",
         "word": "つかむ",
         "prompt": "手でつかんでみよう。",
-        "image": "ehon/actions-020.svg",
-        "alt": "つかむを表した絵"
+        "image": "ehon/actions-020.webp",
+        "alt": "手で木の積み木をつかむ様子。"
       },
       {
         "id": "actions-021",
         "word": "きる",
         "prompt": "紙を切るときは大人と一緒に。",
-        "image": "ehon/actions-021.svg",
-        "alt": "きるを表した絵"
+        "image": "ehon/actions-021.webp",
+        "alt": "大人に見守られて、はさみで紙を切る女の子。"
       },
       {
         "id": "actions-022",
         "word": "つくる",
         "prompt": "何を作りたい？",
-        "image": "ehon/actions-022.svg",
-        "alt": "つくるを表した絵"
+        "image": "ehon/actions-022.webp",
+        "alt": "積み木で家を作る男の子。"
       },
       {
         "id": "actions-023",
         "word": "かたづける",
         "prompt": "おもちゃを片づけよう。",
-        "image": "ehon/actions-023.svg",
-        "alt": "かたづけるを表した絵"
+        "image": "ehon/actions-023.webp",
+        "alt": "ぬいぐるみをおもちゃかごに片づける女の子。"
       },
       {
         "id": "actions-024",
         "word": "てつだう",
         "prompt": "どんなお手伝いができる？",
-        "image": "ehon/actions-024.svg",
-        "alt": "てつだうを表した絵"
+        "image": "ehon/actions-024.webp",
+        "alt": "大人と一緒に洗濯物をたたむ男の子。"
       }
     ]
   },
@@ -876,8 +876,8 @@
         "id": "things-001",
         "word": "りんご",
         "prompt": "どんな色のりんごがある？",
-        "image": "ehon/things-001.svg",
-        "alt": "りんごを表した絵"
+        "image": "ehon/things-001.webp",
+        "alt": "赤いりんごと青りんご。"
       },
       {
         "id": "things-002",

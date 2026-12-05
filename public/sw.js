@@ -1,7 +1,7 @@
 /* アプリ内の静的資産だけをキャッシュする。別アプリの保存領域には触れない。 */
 const scope = new URL(self.registration.scope);
 const prefix = 'kotoba-tatsujin-' + scope.pathname + '-';
-const cacheName = prefix + 'v43';
+const cacheName = prefix + 'v44';
 const within = url => url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
