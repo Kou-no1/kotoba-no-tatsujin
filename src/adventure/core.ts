@@ -1,7 +1,7 @@
 import type {Bank, Question, QuizType} from '../engines/quizEngine';
 import {buildQuestion, buildSession, isCorrect, shuffle} from '../engines/quizEngine';
 import {applyAttempt, localDay, mastered, dueIds, wrongIds} from '../engines/learning';
-import type {Learning, AdventureSave, AdventureSession} from '../engines/learning';
+import type {Learning, AdventureSave, AdventureSession, SpiritId} from '../engines/learning';
 import type {Level} from '../types';
 
 export const MAX_FLOOR=100;
@@ -55,14 +55,17 @@ export function trainingQuestions(bank:Bank,state:Learning,kind:TrainingKind,rng
  const scope=kind==='wrong'?wrongIds(state):kind==='due'?dueIds(state):undefined;
  return buildSession(bank,{category:'all',level:'all',mode:'mixed',count:5},scope,rng);
 }
-export function startSession(state:Learning,session:AdventureSession,limit:number):Learning{
+export function startSession(state:Learning,session:AdventureSession,limit:number,worldLimit=6):Learning{
  const s=adventure(state);
  if(s.active)throw Error('先に進行中の冒険を終えてね。');
  if(session.cursor!==0||session.answers.length!==0||!session.questions.length)throw Error('invalid session');
  if(session.kind==='tower'){
   const spec=floorSpec(session.floor!);
   if(spec.floor>limit||spec.floor>highestFloor(s)+1||session.questions.length!==spec.total)throw Error('まだ挑戦できない階です。');
- }else if(session.floor!==null||session.questions.length>5)throw Error('invalid training');
+ }else if(session.kind==='world'){
+  const stage=worldStage(session.stage!);
+  if(session.floor!==null||stage.number>worldLimit||stage.number>worldCleared(s)+1||session.questions.length!==5||new Set(session.questions.map(q=>q.entryId)).size!==5||session.questions.some(q=>!stage.entryIds.includes(q.entryId)))throw Error('まだ挑戦できないステージです。');
+ }else if(session.kind!=='training'||session.stage!==undefined||session.floor!==null||session.questions.length>5)throw Error('invalid training');
  return {...state,adventure:{...s,active:{...session,startXp:s.xp,startCrystals:s.crystals}}};
 }
 export function score(session:AdventureSession){return session.answers.reduce((n,a,i)=>n+(isCorrect(session.questions[i],a)?1:0),0)}
@@ -73,7 +76,7 @@ export function answerSession(state:Learning,id:string,index:number,value:string
  if(!value.trim()||value.length>100||q.mode==='choice'&&!q.options.some(o=>o.id===value))throw Error('invalid answer');
  const correct=isCorrect(q,value),before=state.words[q.entryId],day=localDay(new Date(at));
  let next=applyAttempt(state,{entryId:q.entryId,type:q.type,correct,at});
- let xp=s.xp,crystals=s.crystals,dailyXp={...s.dailyXp},masteryRewards=[...s.masteryRewards],floors={...s.floors};
+ let xp=s.xp,crystals=s.crystals,dailyXp={...s.dailyXp},masteryRewards=[...s.masteryRewards],floors={...s.floors},worldStages={...s.worldStages};
  const claim=q.entryId+':'+q.type;
  if(correct&&dailyXp[claim]!==day){
   xp+=10+(before?.correct?0:20)+(before&&before.due<=day?10:0);
@@ -87,9 +90,13 @@ export function answerSession(state:Learning,id:string,index:number,value:string
    const spec=floorSpec(a.floor!),key=String(a.floor),old=floors[key],points=score(active),cleared=points>=spec.pass;
    if(cleared&&!old?.cleared){xp+=spec.boss?150:50;crystals+=spec.boss?50:20}
    floors[key]={best:Math.max(old?.best||0,points),attempts:(old?.attempts||0)+1,total:spec.total,cleared:!!old?.cleared||cleared};
+  }else if(a.kind==='world'){
+   const key=String(a.stage),old=worldStages[key],points=score(active),cleared=points>=4;
+   if(cleared&&!old?.cleared){xp+=60;crystals+=15;if(a.stage!%6===0){xp+=300;crystals+=50}}
+   worldStages[key]={best:Math.max(old?.best||0,points),attempts:(old?.attempts||0)+1,total:5,cleared:!!old?.cleared||cleared};
   }
  }
- return {...next,adventure:{...s,xp,crystals,dailyXp,masteryRewards,floors,active}};
+ return {...next,adventure:{...s,xp,crystals,dailyXp,masteryRewards,floors,worldStages,active}};
 }
 export function advanceSession(state:Learning,id:string,index:number):Learning{
  const s=adventure(state),a=s.active;
@@ -112,4 +119,522 @@ export function sessionReward(save:AdventureSave,session:AdventureSession){
  const level=adventurerLevel(save.xp);
  const gainedLevels=session.startXp===undefined?0:Math.max(0,level-adventurerLevel(session.startXp));
  return {xp,crystals,level,gainedLevels};
+}
+
+// Stable curriculum: IDs are assigned once and preserved when vocabulary is extended.
+export const worldRegions=[
+  {
+    "name": "はじまりの草原",
+    "theme": "やさしいことば・意味と読み方",
+    "mark": "草",
+    "color": "#9bbf8b"
+  },
+  {
+    "name": "知恵の森",
+    "theme": "ことわざ・暮らしの知恵",
+    "mark": "森",
+    "color": "#8bb4a6"
+  },
+  {
+    "name": "古代の砂漠",
+    "theme": "四字熟語・知恵のことば",
+    "mark": "砂",
+    "color": "#d9b784"
+  },
+  {
+    "name": "感情の湖",
+    "theme": "慣用句・身近な場面",
+    "mark": "湖",
+    "color": "#88b8cc"
+  },
+  {
+    "name": "氷雪の山脈",
+    "theme": "難しいことば・使い方",
+    "mark": "雪",
+    "color": "#b0c8df"
+  },
+  {
+    "name": "天空の島",
+    "theme": "総合・発展",
+    "mark": "空",
+    "color": "#b7a3da"
+  }
+];
+export const worldStages:{number:number;region:number;entryIds:string[]}[]=[
+  {
+    "number": 1,
+    "region": 0,
+    "entryIds": [
+      "proverb-0001",
+      "proverb-0005",
+      "proverb-0006",
+      "proverb-0007",
+      "proverb-0008",
+      "proverb-0031"
+    ]
+  },
+  {
+    "number": 2,
+    "region": 0,
+    "entryIds": [
+      "proverb-0036",
+      "proverb-0041",
+      "proverb-0046",
+      "proverb-0051",
+      "proverb-0056",
+      "proverb-0061"
+    ]
+  },
+  {
+    "number": 3,
+    "region": 0,
+    "entryIds": [
+      "proverb-0071",
+      "proverb-0076",
+      "idiom-0001",
+      "idiom-0005",
+      "idiom-0006",
+      "idiom-0007"
+    ]
+  },
+  {
+    "number": 4,
+    "region": 0,
+    "entryIds": [
+      "idiom-0008",
+      "idiom-0021",
+      "idiom-0026",
+      "idiom-0031",
+      "idiom-0036",
+      "idiom-0041"
+    ]
+  },
+  {
+    "number": 5,
+    "region": 0,
+    "entryIds": [
+      "idiom-0046",
+      "idiom-0051",
+      "idiom-0056",
+      "idiom-0061",
+      "idiom-0066",
+      "yoji-0001"
+    ]
+  },
+  {
+    "number": 6,
+    "region": 0,
+    "entryIds": [
+      "yoji-0005",
+      "yoji-0006",
+      "yoji-0007",
+      "yoji-0008",
+      "yoji-0021",
+      "yoji-0026"
+    ]
+  },
+  {
+    "number": 7,
+    "region": 1,
+    "entryIds": [
+      "proverb-0002",
+      "proverb-0009",
+      "proverb-0010",
+      "proverb-0011",
+      "proverb-0012",
+      "proverb-0013"
+    ]
+  },
+  {
+    "number": 8,
+    "region": 1,
+    "entryIds": [
+      "proverb-0014",
+      "proverb-0015",
+      "proverb-0016",
+      "proverb-0017",
+      "proverb-0032",
+      "proverb-0035"
+    ]
+  },
+  {
+    "number": 9,
+    "region": 1,
+    "entryIds": [
+      "proverb-0037",
+      "proverb-0040",
+      "proverb-0042",
+      "proverb-0045",
+      "proverb-0047",
+      "proverb-0050"
+    ]
+  },
+  {
+    "number": 10,
+    "region": 1,
+    "entryIds": [
+      "proverb-0052",
+      "proverb-0055",
+      "proverb-0057",
+      "proverb-0060",
+      "proverb-0062",
+      "proverb-0065"
+    ]
+  },
+  {
+    "number": 11,
+    "region": 1,
+    "entryIds": [
+      "proverb-0067",
+      "proverb-0070",
+      "proverb-0072",
+      "proverb-0075",
+      "proverb-0077",
+      "proverb-0080"
+    ]
+  },
+  {
+    "number": 12,
+    "region": 1,
+    "entryIds": [
+      "proverb-0003",
+      "proverb-0018",
+      "proverb-0019",
+      "proverb-0020",
+      "proverb-0021",
+      "proverb-0022",
+      "proverb-0023"
+    ]
+  },
+  {
+    "number": 13,
+    "region": 2,
+    "entryIds": [
+      "yoji-0031",
+      "yoji-0036",
+      "yoji-0041",
+      "yoji-0046",
+      "yoji-0051",
+      "yoji-0056"
+    ]
+  },
+  {
+    "number": 14,
+    "region": 2,
+    "entryIds": [
+      "yoji-0061",
+      "yoji-0066",
+      "yoji-0002",
+      "yoji-0009",
+      "yoji-0010",
+      "yoji-0011"
+    ]
+  },
+  {
+    "number": 15,
+    "region": 2,
+    "entryIds": [
+      "yoji-0012",
+      "yoji-0022",
+      "yoji-0025",
+      "yoji-0027",
+      "yoji-0030",
+      "yoji-0032"
+    ]
+  },
+  {
+    "number": 16,
+    "region": 2,
+    "entryIds": [
+      "yoji-0035",
+      "yoji-0037",
+      "yoji-0040",
+      "yoji-0042",
+      "yoji-0045",
+      "yoji-0047"
+    ]
+  },
+  {
+    "number": 17,
+    "region": 2,
+    "entryIds": [
+      "yoji-0050",
+      "yoji-0052",
+      "yoji-0055",
+      "yoji-0057",
+      "yoji-0060",
+      "yoji-0062"
+    ]
+  },
+  {
+    "number": 18,
+    "region": 2,
+    "entryIds": [
+      "yoji-0065",
+      "yoji-0067",
+      "yoji-0070",
+      "yoji-0003",
+      "yoji-0013",
+      "yoji-0014",
+      "yoji-0015"
+    ]
+  },
+  {
+    "number": 19,
+    "region": 3,
+    "entryIds": [
+      "idiom-0002",
+      "idiom-0009",
+      "idiom-0010",
+      "idiom-0011",
+      "idiom-0012",
+      "idiom-0022"
+    ]
+  },
+  {
+    "number": 20,
+    "region": 3,
+    "entryIds": [
+      "idiom-0025",
+      "idiom-0027",
+      "idiom-0030",
+      "idiom-0032",
+      "idiom-0035",
+      "idiom-0037"
+    ]
+  },
+  {
+    "number": 21,
+    "region": 3,
+    "entryIds": [
+      "idiom-0040",
+      "idiom-0042",
+      "idiom-0045",
+      "idiom-0047",
+      "idiom-0050",
+      "idiom-0052"
+    ]
+  },
+  {
+    "number": 22,
+    "region": 3,
+    "entryIds": [
+      "idiom-0055",
+      "idiom-0057",
+      "idiom-0060",
+      "idiom-0062",
+      "idiom-0065",
+      "idiom-0067"
+    ]
+  },
+  {
+    "number": 23,
+    "region": 3,
+    "entryIds": [
+      "idiom-0070",
+      "idiom-0003",
+      "idiom-0013",
+      "idiom-0014",
+      "idiom-0015",
+      "idiom-0016"
+    ]
+  },
+  {
+    "number": 24,
+    "region": 3,
+    "entryIds": [
+      "idiom-0023",
+      "idiom-0028",
+      "idiom-0033",
+      "idiom-0038",
+      "idiom-0043",
+      "idiom-0048",
+      "idiom-0053"
+    ]
+  },
+  {
+    "number": 25,
+    "region": 4,
+    "entryIds": [
+      "idiom-0058",
+      "idiom-0063",
+      "idiom-0068",
+      "proverb-0024",
+      "proverb-0025",
+      "proverb-0033"
+    ]
+  },
+  {
+    "number": 26,
+    "region": 4,
+    "entryIds": [
+      "proverb-0038",
+      "proverb-0043",
+      "proverb-0048",
+      "proverb-0053",
+      "proverb-0058",
+      "proverb-0063"
+    ]
+  },
+  {
+    "number": 27,
+    "region": 4,
+    "entryIds": [
+      "proverb-0068",
+      "proverb-0073",
+      "proverb-0078",
+      "proverb-0081",
+      "yoji-0016",
+      "yoji-0023"
+    ]
+  },
+  {
+    "number": 28,
+    "region": 4,
+    "entryIds": [
+      "yoji-0028",
+      "yoji-0033",
+      "yoji-0038",
+      "yoji-0043",
+      "yoji-0048",
+      "yoji-0053"
+    ]
+  },
+  {
+    "number": 29,
+    "region": 4,
+    "entryIds": [
+      "yoji-0058",
+      "yoji-0063",
+      "yoji-0068",
+      "idiom-0004",
+      "idiom-0017",
+      "idiom-0018"
+    ]
+  },
+  {
+    "number": 30,
+    "region": 4,
+    "entryIds": [
+      "idiom-0019",
+      "idiom-0020",
+      "idiom-0024",
+      "idiom-0029",
+      "idiom-0034",
+      "idiom-0039",
+      "idiom-0044"
+    ]
+  },
+  {
+    "number": 31,
+    "region": 5,
+    "entryIds": [
+      "idiom-0049",
+      "idiom-0054",
+      "idiom-0059",
+      "idiom-0064",
+      "idiom-0069",
+      "proverb-0004"
+    ]
+  },
+  {
+    "number": 32,
+    "region": 5,
+    "entryIds": [
+      "proverb-0026",
+      "proverb-0027",
+      "proverb-0028",
+      "proverb-0029",
+      "proverb-0030",
+      "proverb-0034"
+    ]
+  },
+  {
+    "number": 33,
+    "region": 5,
+    "entryIds": [
+      "proverb-0039",
+      "proverb-0044",
+      "proverb-0049",
+      "proverb-0054",
+      "proverb-0059",
+      "proverb-0064"
+    ]
+  },
+  {
+    "number": 34,
+    "region": 5,
+    "entryIds": [
+      "proverb-0066",
+      "proverb-0069",
+      "proverb-0074",
+      "proverb-0079",
+      "yoji-0004",
+      "yoji-0017"
+    ]
+  },
+  {
+    "number": 35,
+    "region": 5,
+    "entryIds": [
+      "yoji-0018",
+      "yoji-0019",
+      "yoji-0020",
+      "yoji-0024",
+      "yoji-0029",
+      "yoji-0034"
+    ]
+  },
+  {
+    "number": 36,
+    "region": 5,
+    "entryIds": [
+      "yoji-0039",
+      "yoji-0044",
+      "yoji-0049",
+      "yoji-0054",
+      "yoji-0059",
+      "yoji-0064",
+      "yoji-0069"
+    ]
+  }
+];
+
+export function worldStage(number:number){
+ const stage=worldStages[number-1];if(!Number.isInteger(number)||!stage||stage.number!==number)throw Error('unknown stage');return stage;
+}
+export function worldCleared(save:AdventureSave){let n=0;while(n<worldStages.length&&save.worldStages?.[String(n+1)]?.cleared)n++;return n}
+export function worldQuestions(bank:Bank,number:number,rng:()=>number=Math.random){
+ const stage=worldStage(number);
+ const questions=buildSession(bank,{category:'all',level:'all',mode:'mixed',count:5},stage.entryIds,rng);
+ if(questions.length!==5)throw Error('このステージの出題に必要なことばが足りません。');
+ return questions;
+}
+type SpiritRule={id:SpiritId;name:string;mark:string;description:string;minimum:number;category?:'proverb'|'yoji'|'idiom';reviewOnly?:boolean;advanced?:boolean};
+export const spirits:SpiritRule[]=[
+ {id:'light',name:'光の竜',mark:'🐉',description:'すべてのことばで育つ冒険の仲間',minimum:0},
+ {id:'flame',name:'炎の竜',mark:'🔥',description:'ことわざの力で育つ',minimum:10,category:'proverb'},
+ {id:'water',name:'水の精霊',mark:'💧',description:'慣用句の力で育つ',minimum:10,category:'idiom'},
+ {id:'thunder',name:'雷の獣',mark:'⚡',description:'四字熟語の力で育つ',minimum:10,category:'yoji'},
+ {id:'forest',name:'森の妖精',mark:'🌿',description:'別の日にも復習する力で育つ',minimum:5,reviewOnly:true},
+ {id:'ice',name:'氷の鳥',mark:'❄',description:'難しいことばに挑む力で育つ',minimum:10,advanced:true}
+];
+export const spiritStages=['たまご','幼体','成長体','最終進化'] as const;
+export function spiritProgress(state:Learning,bank:Bank,id:SpiritId,full=false){
+ const rule=spirits.find(s=>s.id===id);if(!rule)throw Error('unknown spirit');
+ const words=bank.entries.filter(e=>(!rule.category||rule.category===e.category)&&(!rule.advanced||e.level>=3));
+ const known=words.filter(e=>!!state.words[e.id]?.correct&&(!rule.reviewOnly||state.words[e.id].days.length>=2));
+ const reviewed=known.filter(e=>state.words[e.id].days.length>=2).length;
+ const diverse=known.filter(e=>state.words[e.id].days.length>=2&&state.words[e.id].types.length>=2).length;
+ const count=known.length, unlocked=id==='light'||full&&count>=rule.minimum;
+ const stage=count>=25&&diverse>=8?3:count>=12&&reviewed>=3?2:count>=5?1:0;
+ const next=stage===0?{words:5,reviewed:0,diverse:0}:stage===1?{words:12,reviewed:3,diverse:0}:stage===2?{words:25,reviewed:3,diverse:8}:null;
+ return {rule,count,reviewed,diverse,unlocked,stage,next};
+}
+export function equippedSpirit(state:Learning,bank:Bank,full=false){
+ const id=adventure(state).spiritId||'light';const p=spiritProgress(state,bank,id,full);return p.unlocked?p:spiritProgress(state,bank,'light',full);
+}
+export function equipSpirit(state:Learning,bank:Bank,id:SpiritId,full=false):Learning{
+ if(!spiritProgress(state,bank,id,full).unlocked)throw Error('まだ仲間になっていない精霊です。');
+ return {...state,adventure:{...adventure(state),spiritId:id}};
 }

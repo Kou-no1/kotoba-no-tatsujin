@@ -67,5 +67,45 @@ try{
  const oldSession=JSON.parse(JSON.stringify(active));delete oldSession.adventure.active.startXp;delete oldSession.adventure.active.startCrystals;assert(learn.validLearning(oldSession));assert.equal(core.sessionReward(oldSession.adventure,oldSession.adventure.active).xp,null);
 assert.throws(()=>core.closeSession(active,active.adventure.active.id));
  assert.equal(core.closeSession(active,active.adventure.active.id,true).adventure.active,null);
+ const stageIds=core.worldStages.flatMap(s=>s.entryIds);
+ assert.equal(core.worldStages.length,36);assert.equal(stageIds.length,221);assert.equal(new Set(stageIds).size,221);
+ assert.deepEqual(new Set(stageIds),new Set(bank.entries.map(e=>e.id)));
+ let journey=learn.emptyLearning();const first=core.worldStages[0];
+ const makeWorld=n=>({id:'world-'+n,kind:'world',stage:n,floor:null,questions:core.worldQuestions(bank,n,rng),answers:[],cursor:0,startedAt:at});
+ assert.throws(()=>core.startSession(journey,makeWorld(2),10,6));
+ let worldQuestionCount=0;
+ for(let n=1;n<=36;n++){
+  const a=makeWorld(n);assert(a.questions.every(q=>core.worldStage(n).entryIds.includes(q.entryId)));
+  worldQuestionCount+=a.questions.length;
+  if(n===7)assert.throws(()=>core.startSession(journey,a,10,6));
+  journey=core.startSession(journey,a,10,36);
+  for(let i=0;i<5;i++){
+   const q=a.questions[i];
+   journey=core.answerSession(journey,a.id,i,q.answer,at);
+   assert.equal(core.answerSession(journey,a.id,i,q.answer,at),journey);
+   assert(learn.validLearning(journey));
+   journey=core.advanceSession(JSON.parse(JSON.stringify(journey)),a.id,i);
+   assert(learn.validLearning(journey));
+  }
+  assert.equal(core.worldCleared(journey.adventure),n);
+  assert.equal(core.sessionReward(journey.adventure,journey.adventure.active).crystals,15+(n%6===0?50:0));
+  journey=core.closeSession(journey,a.id);
+ }
+ assert.equal(worldQuestionCount,180);assert.equal(journey.adventure.crystals,36*15+6*50);
+ const again=makeWorld(1);journey=core.startSession(journey,again,10,36);
+ for(let i=0;i<5;i++){journey=core.answerSession(journey,again.id,i,again.questions[i].answer,at);journey=core.advanceSession(journey,again.id,i)}
+ assert.equal(core.sessionReward(journey.adventure,journey.adventure.active).crystals,0);
+ journey=core.closeSession(journey,again.id);
+ assert.equal(core.equippedSpirit(learn.emptyLearning(),bank).stage,0);
+ assert.equal(core.equippedSpirit(journey,bank).stage,1,'same-day play cannot reach later evolution');
+ assert.throws(()=>core.equipSpirit(journey,bank,'flame',false));
+ let growth=learn.emptyLearning();
+ for(let i=0;i<25;i++){const id=bank.entries[i].id;growth=learn.applyAttempt(growth,{entryId:id,type:'meaning-word',correct:true,at});growth=learn.applyAttempt(growth,{entryId:id,type:'reading',correct:true,at:'2026-12-07T01:00:00.000Z'})}
+ assert.equal(core.equippedSpirit(growth,bank).stage,3);
+ const afterError=learn.applyAttempt(growth,{entryId:bank.entries[0].id,type:'reading',correct:false,at:'2026-12-08T01:00:00.000Z'});
+ assert.equal(core.equippedSpirit(afterError,bank).stage,3);
+ const equipped=core.equipSpirit(journey,bank,'flame',true);assert(learn.validLearning(equipped));assert.equal(core.equippedSpirit(equipped,bank,true).rule.id,'flame');assert.equal(core.equippedSpirit(equipped,bank,false).rule.id,'light');
+ const invalidWorld=JSON.parse(JSON.stringify(journey));invalidWorld.adventure.worldStages['37']={best:5,attempts:1,total:5,cleared:true};assert(!learn.validLearning(invalidWorld));
+ console.log('World: 36 stages, 221 distinct lesson words, 180 questions; unlocks, replay rewards, 4 spirit evolution stages and old saves validated.');
  console.log('Adventure: all 100 floors / 550 questions, progression, first-clear reward, per-answer save, duplicate prevention, review and backup validated.');
 }finally{rmSync(temp,{recursive:true,force:true})}
