@@ -18,7 +18,10 @@ async function read():Promise<Learning>{const fallback=local();if(fallback)retur
 export async function loadLearning():Promise<Learning>{await pending.catch(()=>undefined);return read()}
 export function updateLearning(change:(old:Learning)=>Learning):Promise<Learning>{
  const work=async()=>{const next=change(await read());if(!validLearning(next))throw new Error('invalid learning record');try{await setDB(next);try{localStorage.removeItem(key)}catch{/* noop */}}catch{localStorage.setItem(key,JSON.stringify(next))}return next};
- const job=pending.catch(()=>undefined).then(()=>typeof navigator!=='undefined'&&navigator.locks?navigator.locks.request(dbName,work):work());
+ const job:Promise<Learning>=pending.catch(()=>undefined).then(async()=>{
+  if(typeof navigator!=='undefined'&&navigator.locks)return await navigator.locks.request(dbName,work);
+  return await work();
+ });
  pending=job;return job;
 }
 export function downloadLearning(state:Learning){
