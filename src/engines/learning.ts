@@ -3,8 +3,9 @@ export type Attempt={entryId:string;type:QuizType;correct:boolean;at:string};
 export type WordProgress={attempts:number;correct:number;streak:number;last:string;due:string;days:string[];types:QuizType[];lastCorrect:boolean};
 export type RankResult={rank:number;score:number;total:number;at:string};
 export type FloorResult={best:number;attempts:number;total:number;cleared:boolean};
-export type AdventureSession={id:string;kind:'tower'|'training';floor:number|null;questions:Question[];answers:string[];cursor:number;startedAt:string;startXp?:number;startCrystals?:number};
-export type AdventureSave={schemaVersion:1;xp:number;crystals:number;floors:Record<string,FloorResult>;dailyXp:Record<string,string>;masteryRewards:string[];active:AdventureSession|null};
+export type AdventureSession={id:string;kind:'tower'|'training'|'world';floor:number|null;stage?:number;questions:Question[];answers:string[];cursor:number;startedAt:string;startXp?:number;startCrystals?:number};
+export type SpiritId='light'|'flame'|'water'|'thunder'|'forest'|'ice';
+export type AdventureSave={schemaVersion:1;worldStages?:Record<string,FloorResult>;spiritId?:SpiritId;xp:number;crystals:number;floors:Record<string,FloorResult>;dailyXp:Record<string,string>;masteryRewards:string[];active:AdventureSession|null};
 export type Learning={version:1;words:Record<string,WordProgress>;ranks:RankResult[];sessions:number;adventure?:AdventureSave};
 export const intervals=[1,3,7,14,30];
 export const emptyLearning=():Learning=>({version:1,words:{},ranks:[],sessions:0});
@@ -71,6 +72,8 @@ export function validAdventure(x:unknown):x is AdventureSave{
  }))return false;
  if(Object.keys(x.dailyXp).length>20000||!Object.entries(x.dailyXp).every(([k,v])=>{const [id,type,...rest]=k.split(':');return !rest.length&&entryId(id)&&questionTypes.includes(type)&&dayString(v)}))return false;
  if(x.masteryRewards.length>10000||!x.masteryRewards.every(entryId)||new Set(x.masteryRewards).size!==x.masteryRewards.length)return false;
+ if(x.worldStages!==undefined&&(!record(x.worldStages)||Object.keys(x.worldStages).length>36||!Object.entries(x.worldStages).every(([k,f])=>{const n=Number(k);return Number.isInteger(n)&&String(n)===k&&n>=1&&n<=36&&record(f)&&f.total===5&&natural(f.best,5)&&natural(f.attempts)&&f.attempts>0&&f.cleared===(f.best>=4)})))return false;
+ if(x.spiritId!==undefined&&!['light','flame','water','thunder','forest','ice'].includes(String(x.spiritId)))return false;
  const a=x.active;
  if(a===null)return true;
  if(!record(a)||!str(a.id,100)||!a.id||!dateString(a.startedAt)||!Array.isArray(a.questions)||a.questions.length<1||a.questions.length>10||!a.questions.every(validQuestion)||new Set(a.questions.map(q=>q.entryId)).size!==a.questions.length||!Array.isArray(a.answers)||!natural(a.cursor,a.questions.length)||a.answers.length<a.cursor||a.answers.length>a.cursor+1||a.answers.length>a.questions.length)return false;
@@ -78,6 +81,8 @@ export function validAdventure(x:unknown):x is AdventureSave{
  if(a.startCrystals!==undefined&&!natural(a.startCrystals,x.crystals))return false;
  const questions=a.questions as Question[];
  if(!a.answers.every((v,i)=>str(v,100)&&!!v.trim()&&(questions[i].mode!=='choice'||questions[i].options.some(o=>o.id===v))))return false;
+ if(a.kind==='world')return a.floor===null&&natural(a.stage,36)&&a.stage>0&&a.questions.length===5;
+ if(a.stage!==undefined)return false;
  if(a.kind==='tower')return natural(a.floor,100)&&a.floor>0&&a.questions.length===(a.floor%10===0?10:5);
  return a.kind==='training'&&a.floor===null&&a.questions.length<=5;
 }

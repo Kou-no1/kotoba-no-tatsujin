@@ -70,6 +70,37 @@ try{
   await page.getByRole('button',{name:'冒険ホーム'}).click();
   await page.getByRole('button',{name:/いつものことば遊び/}).click();
   await page.getByText('暗記カード',{exact:true}).first().waitFor();
+  // A fresh device opens the world without an active tower session.
+  const worldContext=await browser.newContext({viewport,serviceWorkers:'block'});
+  const worldPage=await worldContext.newPage();
+  const worldErrors=[];worldPage.on('pageerror',e=>worldErrors.push(e.message));worldPage.on('response',res=>{if(res.status()>=400&&res.url().startsWith(base))worldErrors.push(res.status()+' '+res.url())});
+  await worldPage.goto(base+'#/games',{waitUntil:'networkidle'});
+  await worldPage.getByRole('button',{name:/精霊の森/}).click();
+  await worldPage.getByRole('heading',{name:'精霊の森'}).waitFor();
+  assert.equal(await worldPage.locator('.adv-spirit-feature strong').first().innerText(),'たまご');
+  await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
+  await worldPage.getByRole('button',{name:/冒険の大地/}).click();
+  await worldPage.getByRole('button',{name:/ステージ1.*学ぶ/}).click();
+  for(let i=0;i<5;i++)await worldPage.getByRole('button',{name:'次のことば →'}).click();
+  await worldPage.getByRole('button',{name:'5問の試練に挑戦！'}).click();
+  const readWorld=()=>worldPage.evaluate(()=>new Promise((resolve,reject)=>{const req=indexedDB.open('manabitane-kotoba-no-tatsujin-learning-v1',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,g=db.transaction('state','readonly').objectStore('state').get('learning');g.onerror=()=>{db.close();reject(g.error)};g.onsuccess=()=>{resolve(g.result);db.close()}}}));
+  for(let i=0;i<5;i++){
+   const a=(await readWorld()).adventure.active,q=a.questions[a.cursor];
+   if(q.mode==='choice')await worldPage.locator('.adv-option').nth(q.options.findIndex(o=>o.id===q.answer)).click();
+   else if(q.mode==='input'){await worldPage.locator('.adv-input input').fill(q.answer);await worldPage.getByRole('button',{name:'答え合わせ'}).click()}
+   else {const used=new Set();for(const char of Array.from(q.answer)){const k=q.tiles.findIndex((t,j)=>t.char===char&&!used.has(j));used.add(k);await worldPage.locator('.adv-tiles').nth(1).getByRole('button').nth(k).click()}await worldPage.getByRole('button',{name:'答え合わせ'}).click()}
+   await worldPage.locator('.adv-feedback').waitFor();
+   await worldPage.getByRole('button',{name:i===4?'結果を見る':'次の問題へ'}).click();
+  }
+  await worldPage.getByRole('heading',{name:'クリア！',exact:true}).waitFor();
+  assert.equal((await readWorld()).adventure.worldStages['1'].cleared,true);
+  await worldPage.getByRole('button',{name:'次のステージで学ぶ →'}).click();
+  await worldPage.getByRole('heading',{name:'ことばを見つけよう'}).waitFor();
+  await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
+  await worldPage.getByRole('button',{name:/精霊の森/}).click();
+  assert.equal(await worldPage.locator('.adv-spirit-feature strong').first().innerText(),'幼体');
+  assert.deepEqual(worldErrors,[]);
+  await worldContext.close();
   await page.goto(base+'#/quiz');
   await page.getByRole('button',{name:/すべてのことば/}).click();
   await page.getByRole('button',{name:/すべてのレベル/}).click();
