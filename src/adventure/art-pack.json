@@ -1,0 +1,50 @@
+[
+  {
+    "id": "light-egg",
+    "path": "adventure/light-egg.webp",
+    "bytes": 41926,
+    "sha256": "bd79c5f02adf4a9411d006e31c84decc0894c9f2144bf52a7bcc274c31b8b820",
+    "gitBlob": "ded0eccd2bbe6c6aafbfe2c6aebfafcd53aea9b1",
+    "alt": "青と金の星模様の竜のたまご。"
+  },
+  {
+    "id": "light-hatchling",
+    "path": "adventure/light-hatchling.webp",
+    "bytes": 35982,
+    "sha256": "96146aea552593b6ec7cc32b60f5c349adacd18158a91ce42aaff7cee33a4a0d",
+    "gitBlob": "3ad66f5d4725e51df9c31f0ad2aaf9b88d95681d",
+    "alt": "金の角と青い翼を持つ小さな光の竜。"
+  },
+  {
+    "id": "light-young",
+    "path": "adventure/light-young.webp",
+    "bytes": 40826,
+    "sha256": "77ec3231cf7dbf9f0edc150a7829474d2d472315a53719f13125c40ae4dc4dc5",
+    "gitBlob": "a77eb2d51015947cb172d1d30d27a6f59f589132",
+    "alt": "翼を広げた成長した光の竜。"
+  },
+  {
+    "id": "light-final",
+    "path": "adventure/light-final.webp",
+    "bytes": 55010,
+    "sha256": "caea53d53230590975bf8a249bf9230d85e8e01ce894e2729bf02ed9d35d19e4",
+    "gitBlob": "e7336580fe88f41a3c0db9d3e3aa9240c1441641",
+    "alt": "金の星の紋章と大きな翼を持つ最終進化の光の竜。"
+  },
+  {
+    "id": "world-grassland",
+    "path": "adventure/world-grassland.webp",
+    "bytes": 84106,
+    "sha256": "979c73cae337eebdb808cdfae220ea812084f56f746dc94076f988c3201f0ad3",
+    "gitBlob": "b9e0a47fc4fa548bedb01250e331804e34b2148f",
+    "alt": "花の咲く草原と白い城へ続く道。"
+  },
+  {
+    "id": "spirit-forest",
+    "path": "adventure/spirit-forest.webp",
+    "bytes": 101978,
+    "sha256": "ca691cbecf6f18881f5c7de90ccf96956b5660603e0f6e1372696aee89b87107",
+    "gitBlob": "4d7f26d110e561dd25d132f79d8956831fb05454",
+    "alt": "木漏れ日と小さな滝、青い花の精霊の森。"
+  }
+]

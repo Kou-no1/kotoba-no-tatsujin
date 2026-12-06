@@ -6,3 +6,11 @@ export const adventureArt={
  guardian:{path:'adventure/castle-guardian.webp',alt:'青いマント、星の盾と魔法の杖を持つ笑顔の守護騎士。'},
  chest:{path:'adventure/treasure-chest.webp',alt:'青と金色の星の宝箱。'}
 } satisfies Record<string,Picture>;
+
+// Only display assets actually registered in the offline catalog.
+import catalog from '../../public/adventure/catalog.json';
+import pack from './art-pack.json';
+const registered=new Set(catalog);
+const optional=(id:string):Picture|undefined=>{const p=pack.find(x=>x.id===id);return p&&registered.has(p.path)?{path:p.path,alt:p.alt}:undefined};
+export const lightArt=['light-egg','light-hatchling','light-young','light-final'].map(optional);
+export const optionalArt={grassland:optional('world-grassland'),forest:optional('spirit-forest')};

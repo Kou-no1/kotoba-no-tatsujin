@@ -1,7 +1,7 @@
 import type {Bank, Question, QuizType} from '../engines/quizEngine';
 import {buildQuestion, buildSession, isCorrect, shuffle} from '../engines/quizEngine';
 import {applyAttempt, localDay, mastered, dueIds, wrongIds} from '../engines/learning';
-import type {Learning, AdventureSave, AdventureSession, SpiritId} from '../engines/learning';
+import type {Learning, AdventureSave, AdventureSession, SpiritId, DetectiveId} from '../engines/learning';
 import type {Level} from '../types';
 
 export const MAX_FLOOR=100;
@@ -55,13 +55,16 @@ export function trainingQuestions(bank:Bank,state:Learning,kind:TrainingKind,rng
  const scope=kind==='wrong'?wrongIds(state):kind==='due'?dueIds(state):undefined;
  return buildSession(bank,{category:'all',level:'all',mode:'mixed',count:5},scope,rng);
 }
-export function startSession(state:Learning,session:AdventureSession,limit:number,worldLimit=6):Learning{
+export function startSession(state:Learning,session:AdventureSession,limit:number,worldLimit=6,detectiveFull=false):Learning{
  const s=adventure(state);
  if(s.active)throw Error('先に進行中の冒険を終えてね。');
  if(session.cursor!==0||session.answers.length!==0||!session.questions.length)throw Error('invalid session');
  if(session.kind==='tower'){
   const spec=floorSpec(session.floor!);
   if(spec.floor>limit||spec.floor>highestFloor(s)+1||session.questions.length!==spec.total)throw Error('まだ挑戦できない階です。');
+ }else if(session.kind==='detective'){
+  const spec=detectiveCase(session.caseId!);
+  if(session.floor!==null||session.stage!==undefined||(!detectiveFull&&!spec.free)||session.questions.length!==spec.total||new Set(session.questions.map(q=>q.entryId)).size!==spec.total||session.questions.some(q=>q.type!==spec.type))throw Error('この事件簿にはまだ挑戦できません。');
  }else if(session.kind==='world'){
   const stage=worldStage(session.stage!);
   if(session.floor!==null||stage.number>worldLimit||stage.number>worldCleared(s)+1||session.questions.length!==5||new Set(session.questions.map(q=>q.entryId)).size!==5||session.questions.some(q=>!stage.entryIds.includes(q.entryId)))throw Error('まだ挑戦できないステージです。');
@@ -76,7 +79,7 @@ export function answerSession(state:Learning,id:string,index:number,value:string
  if(!value.trim()||value.length>100||q.mode==='choice'&&!q.options.some(o=>o.id===value))throw Error('invalid answer');
  const correct=isCorrect(q,value),before=state.words[q.entryId],day=localDay(new Date(at));
  let next=applyAttempt(state,{entryId:q.entryId,type:q.type,correct,at});
- let xp=s.xp,crystals=s.crystals,dailyXp={...s.dailyXp},masteryRewards=[...s.masteryRewards],floors={...s.floors},worldStages={...s.worldStages};
+ let xp=s.xp,crystals=s.crystals,dailyXp={...s.dailyXp},masteryRewards=[...s.masteryRewards],floors={...s.floors},worldStages={...s.worldStages},detectiveCases={...s.detectiveCases};
  const claim=q.entryId+':'+q.type;
  if(correct&&dailyXp[claim]!==day){
   xp+=10+(before?.correct?0:20)+(before&&before.due<=day?10:0);
@@ -94,9 +97,13 @@ export function answerSession(state:Learning,id:string,index:number,value:string
    const key=String(a.stage),old=worldStages[key],points=score(active),cleared=points>=4;
    if(cleared&&!old?.cleared){xp+=60;crystals+=15;if(a.stage!%6===0){xp+=300;crystals+=50}}
    worldStages[key]={best:Math.max(old?.best||0,points),attempts:(old?.attempts||0)+1,total:5,cleared:!!old?.cleared||cleared};
+  }else if(a.kind==='detective'){
+   const spec=detectiveCase(a.caseId!),old=detectiveCases[spec.id],points=score(active),cleared=points>=spec.pass;
+   if(cleared&&!old?.cleared){xp+=80;crystals+=20}
+   detectiveCases[spec.id]={best:Math.max(old?.best||0,points),attempts:(old?.attempts||0)+1,total:spec.total,cleared:!!old?.cleared||cleared};
   }
  }
- return {...next,adventure:{...s,xp,crystals,dailyXp,masteryRewards,floors,worldStages,active}};
+ return {...next,adventure:{...s,xp,crystals,dailyXp,masteryRewards,floors,worldStages,detectiveCases,active}};
 }
 export function advanceSession(state:Learning,id:string,index:number):Learning{
  const s=adventure(state),a=s.active;
@@ -637,4 +644,29 @@ export function equippedSpirit(state:Learning,bank:Bank,full=false){
 export function equipSpirit(state:Learning,bank:Bank,id:SpiritId,full=false):Learning{
  if(!spiritProgress(state,bank,id,full).unlocked)throw Error('まだ仲間になっていない精霊です。');
  return {...state,adventure:{...adventure(state),spiritId:id}};
+}
+
+export type ComicClue={entryId:string;panels:string[][];options:string[]};
+export const detectiveCasesList:{id:DetectiveId;name:string;detail:string;mark:string;type:QuizType;total:number;pass:number;free:boolean}[]=[
+ {id:'comic',name:'4コマ事件簿',detail:'水彩の物語を読み、かくれたことばを見つけよう',mark:'絵',type:'context',total:6,pass:5,free:true},
+ {id:'scene',name:'会話の謎',detail:'場面や会話にぴったりの表現を選ぶ',mark:'話',type:'context',total:5,pass:4,free:false},
+ {id:'usage',name:'にせものを探せ',detail:'ことばの正しい使い方を見抜く',mark:'真',type:'usage',total:5,pass:4,free:false},
+ {id:'fill',name:'意味の暗号',detail:'空欄に入ることばを見つける',mark:'鍵',type:'fill',total:5,pass:4,free:false}
+];
+export function detectiveCase(id:DetectiveId){const c=detectiveCasesList.find(c=>c.id===id);if(!c)throw Error('unknown case');return c}
+export function detectiveQuestions(bank:Bank,comics:ComicClue[],id:DetectiveId,rng:()=>number=Math.random):Question[]{
+ const spec=detectiveCase(id);
+ if(id==='comic'){
+  const byId=new Map(bank.entries.map(e=>[e.id,e]));
+  const qs=shuffle(comics,rng).slice(0,spec.total).map(c=>{
+   const e=byId.get(c.entryId);
+   if(!e||c.panels.length!==4||c.options.length!==4||new Set(c.options).size!==4||!c.options.includes(e.id)||c.options.some(id=>!byId.has(id)))throw Error('事件簿の教材が見つかりません。');
+   return {id:'detective-comic:'+e.id,entryId:e.id,type:'context' as const,mode:'choice' as const,prompt:'この物語に合うことばは？',display:'',options:shuffle(c.options.map(id=>({id,label:byId.get(id)!.word})),rng),answer:e.id,answerText:e.word,explanation:e.meaning};
+  });
+  if(qs.length!==spec.total)throw Error('事件簿の問題が足りません。');
+  return qs;
+ }
+ const qs=buildSession(bank,{category:'all',level:'all',mode:spec.type,count:spec.total},undefined,rng);
+ if(qs.length!==spec.total)throw Error('事件簿の問題が足りません。');
+ return qs;
 }

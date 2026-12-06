@@ -5,42 +5,50 @@ import {practiceBank} from '../data/practice';
 import {isCorrect,quizLabels} from '../engines/quizEngine';
 import type {Question,Picture} from '../engines/quizEngine';
 import {dueIds,wrongIds,mastered} from '../engines/learning';
-import type {Learning,AdventureSession} from '../engines/learning';
+import type {Learning,AdventureSession,DetectiveId} from '../engines/learning';
 import {downloadLearning,loadLearning,updateLearning} from '../storage/learningStore';
 import {Games} from '../features/games/Games';
-import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit} from './core';
+import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit,detectiveCase,detectiveCasesList,detectiveQuestions} from './core';
 import type {TrainingKind} from './core';
 import {adventureAccess} from './access';
-import {adventureArt} from './art';
+import {adventureArt,lightArt,optionalArt} from './art';
+import comics from '../data/comics.json';
+import storyArt from '../data/art.json';
 import {createWebEffects} from '../platform/effects';
 import type {EffectsPort} from '../platform/effects';
 import './adventure.css';
 
-type View='home'|'tower'|'battle'|'training'|'collection'|'classic'|'world'|'lesson'|'spirits';
+type View='home'|'tower'|'battle'|'training'|'collection'|'classic'|'world'|'lesson'|'spirits'|'detective';
 const byId=new Map(entries.map(e=>[e.id,e]));
 const soundKey='manabitane:kotoba-no-tatsujin:adventure-sound';
 function initialSound(){try{return localStorage.getItem(soundKey)==='on'}catch{return false}}
 type Pulse={key:string;correct:boolean;xp:number;level:number;levelUp:boolean};
 function BattleScene({session,spec,pulse}:{session:AdventureSession;spec:ReturnType<typeof floorSpec>|null;pulse:Pulse|null}){
  const world=session.kind==='world'&&session.stage?worldRegions[worldStage(session.stage).region]:null;
- const castle=!!spec&&spec.floor<=10,boss=!!spec?.boss,needed=spec?.pass||(world?4:session.questions.length),hits=score(session),left=Math.max(0,needed-hits);
+ const caseSpec=session.kind==='detective'?detectiveCase(session.caseId!):null;
+ const worldPicture=world&&session.stage&&worldStage(session.stage).region===0?optionalArt.grassland:undefined;
+ const castle=!!spec&&spec.floor<=10,boss=!!spec?.boss,needed=spec?.pass||(world?4:caseSpec?.pass||session.questions.length),hits=score(session),left=Math.max(0,needed-hits);
  const effect=pulse?.key===session.id+':'+session.cursor?pulse:null;
  return <div className={'adv-scene '+(castle?'adv-scene-castle':'')} style={{borderColor:spec?.zone.color}} data-pulse={effect?(effect.correct?'hit':'retry'):'none'}>
-  {castle&&<img className="adv-scene-bg" src={import.meta.env.BASE_URL+adventureArt.hall.path} alt="" aria-hidden="true"/>}
+  {(castle||worldPicture)&&<img className="adv-scene-bg" src={import.meta.env.BASE_URL+(castle?adventureArt.hall.path:worldPicture!.path)} alt="" aria-hidden="true"/>}
   <div className="adv-scene-shade"/>
-  <div className="adv-scene-top"><span className="adv-scene-label">{boss?'BOSS ・ '+spec!.floor+'F':spec?spec.floor+'F ・ '+spec.zone.name:world?'QUEST '+session.stage:'TRAINING'}</span><span className="adv-scene-label">第{session.cursor+1}問 / {session.questions.length}問</span></div>
+  <div className="adv-scene-top"><span className="adv-scene-label">{boss?'BOSS ・ '+spec!.floor+'F':spec?spec.floor+'F ・ '+spec.zone.name:world?'QUEST '+session.stage:caseSpec?'CASE ・ '+caseSpec.name:'TRAINING'}</span><span className="adv-scene-label">第{session.cursor+1}問 / {session.questions.length}問</span></div>
   <div className="adv-scene-center">
-   {castle&&boss?<Art picture={adventureArt.guardian} className="adv-guardian"/>:<div className="adv-magic-emblem" aria-hidden="true">{spec?.zone.mark||world?.mark||'詞'}</div>}
+   {castle&&boss?<Art picture={adventureArt.guardian} className="adv-guardian"/>:<div className="adv-magic-emblem" aria-hidden="true">{spec?.zone.mark||world?.mark||caseSpec?.mark||'詞'}</div>}
    {effect?.correct&&<div className="adv-spell" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>}
    {effect&&<div className="adv-hit-label" role="status">{effect.correct?(effect.xp>0?'＋'+effect.xp+' EXP':'正解！'):'次もチャレンジ！'}</div>}
   </div>
-  <div className="adv-scene-hud"><strong>{spec?(boss?spec.zone.boss:spec.zone.name):world?world.name:'ことばの修練'}</strong><div className="adv-hp"><span>{boss?'守護者 HP':'のこり'}</span><progress max={needed} value={left} aria-label="クリアまでの残り正解数"/><b>{left}/{needed}</b></div><small>{left===0?'クリア条件達成！ 残りの問題もがんばろう。':'クリアまで '+left+'問正解'}</small></div>
+  <div className="adv-scene-hud"><strong>{spec?(boss?spec.zone.boss:spec.zone.name):world?world.name:caseSpec?caseSpec.name:'ことばの修練'}</strong><div className="adv-hp"><span>{boss?'守護者 HP':'のこり'}</span><progress max={needed} value={left} aria-label="クリアまでの残り正解数"/><b>{left}/{needed}</b></div><small>{left===0?'クリア条件達成！ 残りの問題もがんばろう。':'クリアまで '+left+'問正解'}</small></div>
  </div>
 }
 function makeId(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
 function Art({picture,className=''}:{picture:Picture;className?:string}){
  const [bad,setBad]=useState(false);
  return bad?<div className={'adv-art-fallback '+className}>{picture.alt}</div>:<img className={className} src={import.meta.env.BASE_URL+picture.path} alt={picture.alt} onError={()=>setBad(true)} />;
+}
+function SpiritPicture({id,stage,mark,className}:{id:string;stage:number;mark:string;className:string}){
+ const picture=id==='light'?lightArt[stage]:undefined;
+ return picture?<Art key={picture.path} picture={picture} className={className}/>:<span className={className} aria-hidden="true">{stage===0?'🥚':mark}</span>;
 }
 function MenuCard({title,mark,detail,onClick,children}:{title:string;mark:string;detail:string;onClick:()=>void;children?:ReactNode}){
  return <button type="button" className="adv-menu-card" onClick={onClick}><span className="adv-emblem" aria-hidden="true">{mark}</span><span><strong>{title}</strong><small>{detail}</small>{children}</span><span aria-hidden="true">›</span></button>;
@@ -49,12 +57,14 @@ function QuestionPanel({q,answer,onAnswer,busy}:{q:Question;answer:string|undefi
  const [tiles,setTiles]=useState<string[]>([]),[input,setInput]=useState('');
  const answered=answer!==undefined,correct=answered&&isCorrect(q,answer);
  const word=byId.get(q.entryId);
+ const comic=q.id.startsWith('detective-comic:')?comics.find(c=>c.entryId===q.entryId):undefined;
  const built=tiles.map(id=>q.tiles?.find(t=>t.id===id)?.char||'').join('');
  const disabled=busy||answered;
  function submit(e:FormEvent){e.preventDefault();if(input.trim())onAnswer(input)}
  return <div className="adv-paper">
   <div className="adv-kicker">{word?categories[word.category]:''} ・ {quizLabels[q.type]}</div>
   <h2>{q.prompt}</h2>
+  {comic&&<div className="adv-comic-clues">{comic.panels.map(([caption],i)=>{const path=i<3?storyArt.comicPanels[comic.entryId+':'+i as keyof typeof storyArt.comicPanels]:word?.images[word.imageKind];return <article key={i}><small>手がかり {i+1}</small>{path&&(i<3||answered)&&<Art picture={{path,alt:caption}} className="adv-comic-art"/>}<p>{caption}</p></article>})}</div>}
   {q.picture&&<Art key={q.picture.path} picture={q.picture} className="adv-question-art"/>}
   {q.display&&<p className="adv-question-text">{q.display}</p>}
   {q.mode==='choice'&&<div className={'adv-options '+(q.type==='word-image'?'adv-image-options':'')} role="group" aria-label="選択肢">
@@ -84,14 +94,14 @@ export function Adventure(){
   finally{pending.current=false;if(mounted.current)setBusy(false)}
  }
  function go(v:View){if(!pending.current){setNotice('');setView(v)}}
- async function begin(floor:number|null,kind:TrainingKind='mixed',finishedId?:string,stage?:number){
+ async function begin(floor:number|null,kind:TrainingKind='mixed',finishedId?:string,stage?:number,caseId?:DetectiveId){
   const id=makeId(),startedAt=new Date().toISOString();
   if(await change(old=>{
    if(finishedId&&adventure(old).active?.id!==finishedId)throw Error('冒険の記録が更新されています。もう一度開いてね。');
    const base=finishedId?closeSession(old,finishedId):old;
-   const questions=stage!==undefined?worldQuestions(practiceBank,stage):floor===null?trainingQuestions(practiceBank,base,kind):floorQuestions(practiceBank,floor);
+   const questions=caseId?detectiveQuestions(practiceBank,comics,caseId):stage!==undefined?worldQuestions(practiceBank,stage):floor===null?trainingQuestions(practiceBank,base,kind):floorQuestions(practiceBank,floor);
    if(!questions.length)throw Error('今は対象のことばがありません。ほかの修練を選んでね。');
-   return startSession(base,{id,kind:stage!==undefined?'world':floor===null?'training':'tower',floor,stage,questions,answers:[],cursor:0,startedAt},adventureAccess.floorLimit,adventureAccess.worldLimit);
+   return startSession(base,{id,kind:caseId?'detective':stage!==undefined?'world':floor===null?'training':'tower',floor,stage,caseId,questions,answers:[],cursor:0,startedAt},adventureAccess.floorLimit,adventureAccess.worldLimit,adventureAccess.hasAccess('detective.full'));
   })){setPulse(null);setView('battle');window.scrollTo(0,0)}
  }
  async function respond(session:AdventureSession,value:string){
@@ -116,23 +126,24 @@ export function Adventure(){
  const current=active?.kind==='tower'&&active.floor?floorSpec(active.floor):null;
  const isResult=!!active&&active.cursor===active.questions.length;
  const currentWorld=active?.kind==='world'&&active.stage?worldStage(active.stage):null;
- const pass=!!active&&(current?score(active)>=current.pass:currentWorld?score(active)>=4:true);
+ const currentCase=active?.kind==='detective'?detectiveCase(active.caseId!):null;
+ const pass=!!active&&(current?score(active)>=current.pass:currentWorld?score(active)>=4:currentCase?score(active)>=currentCase.pass:true);
  const worldDone=worldCleared(save),fullSpirits=adventureAccess.hasAccess('spirits.full'),companion=equippedSpirit(state,practiceBank,fullSpirits);
  const lessonStage=worldStage(lesson),lessonWord=byId.get(lessonStage.entryIds[lessonIndex]);
- const resultView:View=current?'tower':currentWorld?'world':'training';
+ const resultView:View=current?'tower':currentWorld?'world':currentCase?'detective':'training';
  const levelProgress=level===100?1:(save.xp-xpThreshold(level))/(xpThreshold(level+1)-xpThreshold(level));
  const card=selectedCard?byId.get(selectedCard):undefined;
  const reward=active?sessionReward(save,active):null;
  return <section className="adventure" aria-label="ことばの大冒険">
-  <header className="adv-header"><div><p className="adv-kicker">まなびたね ・ ADVENTURE</p><h1>{view==='home'?'ことば遊び':view==='tower'?'試練の塔':view==='battle'?(current?'試練の塔 '+current.floor+'階':currentWorld?'冒険の大地 ステージ'+currentWorld.number:'ことばの修練'):view==='training'?'修練場':view==='collection'?'記憶の図書館':view==='world'?'冒険の大地':view==='lesson'?'ことばを見つけよう':view==='spirits'?'精霊の森':'ことば遊び'}</h1></div>{view!=='home'&&<button className="adv-sub-button" disabled={busy} onClick={()=>go('home')}>冒険ホーム</button>}</header>
+  <header className="adv-header"><div><p className="adv-kicker">まなびたね ・ ADVENTURE</p><h1>{view==='home'?'ことば遊び':view==='tower'?'試練の塔':view==='battle'?(current?'試練の塔 '+current.floor+'階':currentWorld?'冒険の大地 ステージ'+currentWorld.number:currentCase?currentCase.name:'ことばの修練'):view==='training'?'修練場':view==='collection'?'記憶の図書館':view==='world'?'冒険の大地':view==='lesson'?'ことばを見つけよう':view==='spirits'?'精霊の森':view==='detective'?'探偵ギルド':'ことば遊び'}</h1></div>{view!=='home'&&<button className="adv-sub-button" disabled={busy} onClick={()=>go('home')}>冒険ホーム</button>}</header>
   {notice&&<p role="alert" className="adv-notice">{notice}</p>}
   {view==='home'||view==='battle'?<div className="adv-settings-line"><button className="adv-sub-button adv-sound" aria-pressed={sound} onClick={toggleSound}>効果音 {sound?'ON':'OFF'}</button><small>音はいつでも切り替えられるよ</small></div>:null}
   <div className="adv-profile"><div className="adv-profile-symbol" aria-hidden="true">詞</div><div className="adv-level"><strong>Lv.{level}　冒険者</strong><progress max={1} value={levelProgress} aria-label="レベル経験値"/><small>{save.xp.toLocaleString()} EXP</small></div><div className="adv-crystals"><strong>◆ {save.crystals}</strong><small>結晶</small></div></div>
   {view==='home'&&<>
-   <button className="adv-companion" onClick={()=>go('spirits')}><span className="adv-spirit-mark" aria-hidden="true">{companion.stage===0?'🥚':companion.rule.mark}</span><span><strong>{companion.rule.name} ・ {spiritStages[companion.stage]}</strong><small>{companion.count}語発見 ・ {companion.reviewed}語を別の日に復習</small></span><span aria-hidden="true">›</span></button>
+   <button className="adv-companion" onClick={()=>go('spirits')}><SpiritPicture id={companion.rule.id} stage={companion.stage} mark={companion.rule.mark} className="adv-spirit-mark"/><span><strong>{companion.rule.name} ・ {spiritStages[companion.stage]}</strong><small>{companion.count}語発見 ・ {companion.reviewed}語を別の日に復習</small></span><span aria-hidden="true">›</span></button>
    <div className="adv-hero"><Art picture={adventureArt.tower} className="adv-world-art"/><div><p className="adv-kicker">THE WORD ADVENTURE</p><h2>ことばの大冒険</h2><p>ことばの力を集め、塔の頂上を目指そう。</p><button className="adv-main-button" onClick={()=>active?go('battle'):highest>=adventureAccess.floorLimit?go('tower'):begin(nextFloor)} disabled={busy}>{active?'冒険をつづける':highest>=adventureAccess.floorLimit?'試練の塔を見る':highest===0?'冒険をはじめる':'次の階へ挑戦'}</button></div></div>
-   <div className="adv-menu"><MenuCard title="試練の塔" mark="塔" detail={highest+' / 100階を攻略'} onClick={()=>go('tower')}/><MenuCard title="冒険の大地" mark="地" detail={worldDone+' / 36ステージ ・ 新しいことば'} onClick={()=>go('world')}/><MenuCard title="精霊の森" mark="竜" detail="学んだことばで仲間を育てよう" onClick={()=>go('spirits')}/><MenuCard title="修練場" mark="修" detail="苦手なことば・復習・5問練習" onClick={()=>go('training')}/><MenuCard title="記憶の図書館" mark="書" detail={owned+' / '+entries.length+'枚を発見'} onClick={()=>go('collection')}/><MenuCard title="いつものことば遊び" mark="遊" detail="かるた・神経衰弱・4コマ・暗記カード・故事成語" onClick={()=>go('classic')}/></div>
-   <div className="adv-roadmap"><strong>これから広がる世界</strong><p>探偵ギルドや無限の塔は開発予定です。</p><p>今は無料で1〜{adventureAccess.floorLimit}階、冒険の大地の最初の{adventureAccess.worldLimit}ステージ、精霊育成と既存のゲームを楽しめます。購入や会員登録は不要です。</p></div>
+   <div className="adv-menu"><MenuCard title="試練の塔" mark="塔" detail={highest+' / 100階を攻略'} onClick={()=>go('tower')}/><MenuCard title="冒険の大地" mark="地" detail={worldDone+' / 36ステージ ・ 新しいことば'} onClick={()=>go('world')}/><MenuCard title="精霊の森" mark="竜" detail="学んだことばで仲間を育てよう" onClick={()=>go('spirits')}/><MenuCard title="探偵ギルド" mark="謎" detail="物語・会話からことばの謎を解く" onClick={()=>go('detective')}/><MenuCard title="修練場" mark="修" detail="苦手なことば・復習・5問練習" onClick={()=>go('training')}/><MenuCard title="記憶の図書館" mark="書" detail={owned+' / '+entries.length+'枚を発見'} onClick={()=>go('collection')}/><MenuCard title="いつものことば遊び" mark="遊" detail="かるた・神経衰弱・4コマ・暗記カード・故事成語" onClick={()=>go('classic')}/></div>
+   <div className="adv-roadmap"><strong>これから広がる世界</strong><p>無限の塔や新しい事件簿は開発予定です。</p><p>今は無料で1〜{adventureAccess.floorLimit}階、冒険の大地の最初の{adventureAccess.worldLimit}ステージ、精霊育成と既存のゲームを楽しめます。購入や会員登録は不要です。</p></div>
    <button className="adv-sub-button" onClick={()=>downloadLearning(state)}>学習・冒険データをバックアップ</button>
   </>}
   {view==='tower'&&<>
@@ -154,6 +165,7 @@ export function Adventure(){
    <p className="adv-hint">まず絵と意味で6〜7語を学び、5問中4問正解で次のステージへ。各エリアの最後には特別な初回クリア報酬があるよ。</p>
    {active&&<button className="adv-main-button" onClick={()=>go('battle')}>進行中の冒険に戻る</button>}
    {worldRegions.map((region,i)=><div className="adv-zone" key={region.name} style={{borderColor:region.color}}>
+    {i===0&&optionalArt.grassland&&<Art picture={optionalArt.grassland} className="adv-region-art"/>}
     <div className="adv-zone-header"><span className="adv-emblem" style={{color:region.color}} aria-hidden="true">{region.mark}</span><div><strong>{region.name}</strong><small>{region.theme}</small></div>{i*6+1>adventureAccess.worldLimit&&<span className="adv-lock">公開準備中</span>}</div>
     {i*6+1<=adventureAccess.worldLimit?<div className="adv-world-stages">{worldStages.filter(s=>s.region===i).map(s=>{
      const result=save.worldStages?.[String(s.number)],locked=s.number>worldDone+1||s.number>adventureAccess.worldLimit;
@@ -172,12 +184,20 @@ export function Adventure(){
    <button className="adv-sub-button" onClick={()=>go('world')}>冒険の大地へ戻る</button>
   </>}
   {view==='spirits'&&<>
-   <div className="adv-spirit-feature"><span className="adv-spirit-feature-mark" aria-hidden="true">{companion.stage===0?'🥚':companion.rule.mark}</span><h2>{companion.rule.name}</h2><strong>{spiritStages[companion.stage]}</strong><p>{companion.rule.description}</p><div className="adv-spirit-track">{spiritStages.map((name,i)=><span key={name} className={i<=companion.stage?'is-grown':''}>{name}</span>)}</div>
+   {optionalArt.forest&&<Art picture={optionalArt.forest} className="adv-region-art"/>}
+   <div className="adv-spirit-feature"><SpiritPicture id={companion.rule.id} stage={companion.stage} mark={companion.rule.mark} className="adv-spirit-feature-mark"/><h2>{companion.rule.name}</h2><strong>{spiritStages[companion.stage]}</strong><p>{companion.rule.description}</p><div className="adv-spirit-track">{spiritStages.map((name,i)=><span key={name} className={i<=companion.stage?'is-grown':''}>{name}</span>)}</div>
     {companion.next?<div className="adv-spirit-goal"><strong>次の進化まで</strong><label>発見したことば {Math.min(companion.count,companion.next.words)}/{companion.next.words}<progress max={companion.next.words} value={Math.min(companion.count,companion.next.words)}/></label>{companion.next.reviewed>0&&<label>別の日にも正解した語 {Math.min(companion.reviewed,companion.next.reviewed)}/{companion.next.reviewed}<progress max={companion.next.reviewed} value={Math.min(companion.reviewed,companion.next.reviewed)}/></label>}{companion.next.diverse>0&&<label>別の日・別形式でも正解した語 {Math.min(companion.diverse,companion.next.diverse)}/{companion.next.diverse}<progress max={companion.next.diverse} value={Math.min(companion.diverse,companion.next.diverse)}/></label>}</div>:<p>最終進化に到達したよ！</p>}
    </div>
    <p className="adv-hint">塔、冒険、クイズの学習記録で育つよ。遊ばない日があっても弱くならない。結晶やお金を使う必要はないよ。</p>
    <div className="adv-menu">{spirits.map(s=>{const p=spiritProgress(state,practiceBank,s.id,fullSpirits),selected=companion.rule.id===s.id;return <button className={'adv-menu-card adv-spirit-card '+(selected?'is-equipped':'')} key={s.id} disabled={busy||!p.unlocked||selected} onClick={()=>void change(old=>equipSpirit(old,practiceBank,s.id,fullSpirits))}><span className="adv-emblem" aria-hidden="true">{p.unlocked&&p.stage===0?'🥚':s.mark}</span><span><strong>{s.name}</strong><small>{selected?'冒険中 ・ '+spiritStages[p.stage]:p.unlocked?'仲間にする':!fullSpirits?'今後公開予定':p.count+' / '+s.minimum+'語で解放'}</small><small>{s.description}</small></span></button>})}</div>
    <button className="adv-main-button" onClick={()=>go('home')}>冒険へ戻る</button>
+  </>}
+  {view==='detective'&&<>
+   <div className="adv-detective-banner"><span aria-hidden="true">🔎</span><div><h2>ことばの謎を解こう</h2><p>手がかりを読み、ぴったりのことばを推理しよう。</p></div></div>
+   <div className="adv-summary"><div><small>解決した事件簿</small><strong>{detectiveCasesList.filter(c=>save.detectiveCases?.[c.id]?.cleared).length} / {detectiveCasesList.length}</strong></div><div><small>初回解決の報酬</small><strong>80 EXP・20結晶</strong></div></div>
+   {active&&<button className="adv-main-button" onClick={()=>go('battle')}>進行中の冒険に戻る</button>}
+   <div className="adv-menu">{detectiveCasesList.map(c=>{const enabled=c.free||adventureAccess.hasAccess('detective.full'),result=save.detectiveCases?.[c.id];return <button className="adv-menu-card" key={c.id} disabled={busy||!!active||!enabled} onClick={()=>begin(null,'mixed',undefined,undefined,c.id)}><span className="adv-emblem">{c.mark}</span><span><strong>{c.name}</strong><small>{c.detail}</small><small>{result?.cleared?'解決済み ・ '+result.best+'/'+c.total+'問':enabled?c.total+'問中'+c.pass+'問で解決':'公開準備中'}</small></span></button>})}</div>
+   <p className="adv-hint">解決しても何度でも挑戦できるよ。正解したことばは図書館と精霊の成長に反映される。</p>
   </>}
   {view==='training'&&<>
    <p className="adv-hint">塔で間違えたことばを練習しよう。修練の正解も学習記録とカードに反映されるよ。</p>
@@ -198,11 +218,12 @@ export function Adventure(){
    </div>
    {current&&pass&&current.floor<adventureAccess.floorLimit&&<button className="adv-main-button" disabled={busy} onClick={()=>begin(current.floor+1,'mixed',active.id)}>次の階へ挑戦　{current.floor+1}F →</button>}
    {currentWorld&&pass&&currentWorld.number<adventureAccess.worldLimit&&<button className="adv-main-button" disabled={busy} onClick={async()=>{if(await change(s=>closeSession(s,active.id))){setLesson(currentWorld.number+1);setLessonIndex(0);go('lesson')}}}>次のステージで学ぶ →</button>}
+   {currentCase&&<button className="adv-main-button" disabled={busy} onClick={()=>begin(null,'mixed',active.id,undefined,currentCase.id)}>同じ事件簿にもう一度挑戦</button>}
    {currentWorld&&!pass&&<button className="adv-main-button" disabled={busy} onClick={()=>begin(null,'mixed',active.id,currentWorld.number)}>もう一度挑戦</button>}
    {currentWorld&&pass&&currentWorld.number===adventureAccess.worldLimit&&<p className="adv-hint">公開中の冒険をクリアしたね！ 精霊を育てたり、試練の塔に挑戦したりしよう。</p>}
    {current&&!pass&&<button className="adv-main-button" disabled={busy} onClick={()=>begin(current.floor,'mixed',active.id)}>もう一度挑戦</button>}
    {current&&pass&&current.floor===adventureAccess.floorLimit&&<p className="adv-hint">公開中の試練をすべてクリア！ 修練場やカード集めも楽しめるよ。</p>}
-   <button className="adv-sub-button" disabled={busy} onClick={async()=>{if(await change(s=>closeSession(s,active.id)))go(resultView)}}>{current?'塔へ戻る':currentWorld?'冒険の大地へ戻る':'修練場へ戻る'}</button>
+   <button className="adv-sub-button" disabled={busy} onClick={async()=>{if(await change(s=>closeSession(s,active.id)))go(resultView)}}>{current?'塔へ戻る':currentWorld?'冒険の大地へ戻る':currentCase?'探偵ギルドへ戻る':'修練場へ戻る'}</button>
    {!pass&&<button className="adv-sub-button" disabled={busy} onClick={async()=>{if(await change(s=>closeSession(s,active.id)))go('training')}}>苦手特訓へ</button>}
    {active.answers.some((v,i)=>!isCorrect(active.questions[i],v))&&<div className="adv-paper"><h3>復習することば</h3>{active.questions.filter((q,i)=>!isCorrect(q,active.answers[i])).map(q=><p key={q.id}>{byId.get(q.entryId)?.word}：{q.explanation}</p>)}</div>}
   </>:<>
