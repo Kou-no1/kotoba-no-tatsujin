@@ -8,7 +8,7 @@ const assets=[...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map(m=>m[
 assert(assets.some(p=>p.endsWith('.js')),'compiled JS missing');
 assert(assets.some(p=>p.endsWith('.css')),'compiled CSS missing');
 for(const path of [...assets,'./sw.js','./manifest.webmanifest','./favicon.svg','./art-catalog.json','./illustrations/catalog.json','./ehon/catalog.json'])assert(existsSync(resolve(dist,path)),'missing '+path);
-for(const file of ['illustrations/catalog.json','ehon/catalog.json','art-catalog.json']){
+for(const file of ['illustrations/catalog.json','ehon/catalog.json','art-catalog.json','adventure/catalog.json']){
  const paths=JSON.parse(readFileSync(resolve(dist,file),'utf8'));
  for(const path of paths)assert(existsSync(resolve(dist,path)),'missing '+path);
 }
@@ -43,3 +43,8 @@ assert(appManifest.icons.some(i=>i.src==='./icon-512.png'&&i.sizes==='512x512'&&
 assert(appManifest.icons.some(i=>i.src==='./icon-maskable-512.png'&&i.sizes==='512x512'&&i.purpose==='maskable'));
 for(const p of ['favicon.ico','favicon-32.png','apple-touch-icon.png'])assert(html.includes('./'+p),'HTML missing '+p);
 console.log('Favicon and PWA icon hashes, dimensions, manifest and HTML references passed.');
+
+for(const [p,meta] of Object.entries({"adventure/tower-world.webp":{"bytes":99520,"sha256":"da60915eb5b74563d53c467f124f4a78133cca6f6be47486ee725881f9a3cdfe"},"adventure/castle-hall.webp":{"bytes":93860,"sha256":"b05b46ab7b1ee8db54db1e108c5cd8b3f3907c94c2600625c597c399187bb837"},"adventure/castle-guardian.webp":{"bytes":63226,"sha256":"522d6ad0ed1e0ecead852c8d6d7525cab41dcaba3d9f3a822e58134af28fb8b9"},"adventure/treasure-chest.webp":{"bytes":58966,"sha256":"fc09ca660d8edabbf5234cbfbce132d7f62e4bb3202c5deff9a75c4909ce7694"}})){
+ const b=readFileSync(resolve(dist,p));assert.equal(b.length,meta.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),meta.sha256);
+}
+console.log('Four adventure artworks copied to the deployment artifact with matching checksums.');
