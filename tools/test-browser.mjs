@@ -110,6 +110,25 @@ try{
   await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
   await worldPage.getByRole('button',{name:/精霊の森/}).click();
   assert.equal(await worldPage.locator('.adv-spirit-feature strong').first().innerText(),'幼体');
+  await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
+  await worldPage.getByRole('button',{name:/探偵ギルド/}).click();
+  await worldPage.getByRole('heading',{name:'探偵ギルド'}).waitFor();
+  assert(await worldPage.getByRole('button',{name:/会話の謎/}).isDisabled());
+  await worldPage.getByRole('button',{name:/4コマ事件簿/}).click();
+  for(let i=0;i<6;i++){
+   await worldPage.getByText('第'+(i+1)+'問 / 6問',{exact:true}).waitFor();
+   await worldPage.locator('.adv-feedback').waitFor({state:'hidden'});
+   const a=(await readWorld()).adventure.active;assert.equal(a.cursor,i);const q=a.questions[i];
+   assert.equal(await worldPage.locator('.adv-comic-clues img').count(),3);
+   await worldPage.locator('.adv-option').nth(q.options.findIndex(o=>o.id===q.answer)).click();
+   await worldPage.locator('.adv-feedback-good').waitFor();
+   assert.equal(await worldPage.locator('.adv-comic-clues img').count(),4);
+   await worldPage.getByRole('button',{name:i===5?'結果を見る':'次の問題へ'}).click();
+  }
+  await worldPage.getByRole('heading',{name:'クリア！',exact:true}).waitFor();
+  assert.equal((await readWorld()).adventure.detectiveCases.comic.cleared,true);
+  await worldPage.getByRole('button',{name:'探偵ギルドへ戻る'}).click();
+  await worldPage.getByRole('heading',{name:'探偵ギルド'}).waitFor();
   assert.deepEqual(worldErrors,[]);
   await worldContext.close();
   await page.goto(base+'#/quiz');

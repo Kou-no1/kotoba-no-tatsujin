@@ -106,6 +106,23 @@ assert.throws(()=>core.closeSession(active,active.adventure.active.id));
  assert.equal(core.equippedSpirit(afterError,bank).stage,3);
  const equipped=core.equipSpirit(journey,bank,'flame',true);assert(learn.validLearning(equipped));assert.equal(core.equippedSpirit(equipped,bank,true).rule.id,'flame');assert.equal(core.equippedSpirit(equipped,bank,false).rule.id,'light');
  const invalidWorld=JSON.parse(JSON.stringify(journey));invalidWorld.adventure.worldStages['37']={best:5,attempts:1,total:5,cleared:true};assert(!learn.validLearning(invalidWorld));
+ const comicData=JSON.parse(read('../src/data/comics.json'));
+ let detective=learn.emptyLearning();
+ for(const spec of core.detectiveCasesList){
+  const qs=core.detectiveQuestions(bank,comicData,spec.id,rng);
+  assert.equal(qs.length,spec.total);assert.equal(new Set(qs.map(q=>q.entryId)).size,spec.total);assert(qs.every(q=>q.type===spec.type&&quiz.isCorrect(q,q.answer)));
+  const a={id:'case-'+spec.id,kind:'detective',floor:null,caseId:spec.id,questions:qs,answers:[],cursor:0,startedAt:at};
+  if(!spec.free)assert.throws(()=>core.startSession(detective,a,10,6,false));
+  for(let round=0;round<2;round++){
+   detective=core.startSession(detective,a,10,6,true);
+   for(let i=0;i<qs.length;i++){detective=core.answerSession(detective,a.id,i,qs[i].answer,at);assert(learn.validLearning(detective));assert.equal(core.answerSession(detective,a.id,i,qs[i].answer,at),detective);detective=core.advanceSession(detective,a.id,i)}
+   assert.equal(core.sessionReward(detective.adventure,detective.adventure.active).crystals,round===0?20:0);
+   assert(detective.adventure.detectiveCases[spec.id].cleared);
+   detective=core.closeSession(detective,a.id);
+  }
+ }
+ assert.equal(detective.adventure.crystals,80);
+ console.log('Detective: four case formats, 21 questions per full run, saved attempts and first-clear reward validated.');
  console.log('World: 36 stages, 221 distinct lesson words, 180 questions; unlocks, replay rewards, 4 spirit evolution stages and old saves validated.');
  console.log('Adventure: all 100 floors / 550 questions, progression, first-clear reward, per-answer save, duplicate prevention, review and backup validated.');
 }finally{rmSync(temp,{recursive:true,force:true})}

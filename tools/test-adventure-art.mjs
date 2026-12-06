@@ -22,6 +22,10 @@ const expected={
 };
 const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const catalog=json('../public/adventure/catalog.json');
+const pack=json('../src/adventure/art-pack.json');
+const registered=pack.filter(p=>catalog.includes(p.path));
+assert(registered.length===0||registered.length===pack.length,'six-piece art pack must be registered atomically');
+for(const p of registered)expected[p.path]={bytes:p.bytes,sha256:p.sha256};
 assert.deepEqual(catalog,Object.keys(expected));
 const used=new Set();
 const educational=new Set([...json('../public/illustrations/catalog.json'),...json('../public/ehon/catalog.json'),...json('../public/art-catalog.json')]);
@@ -30,4 +34,4 @@ for(const p of educational){used.add(createHash('sha256').update(readFileSync(ne
 for(const p of catalog){const b=validateArt(new URL('../public/'+p,import.meta.url),p);const h=createHash('sha256').update(b).digest('hex');assert.equal(b.length,expected[p].bytes);assert.equal(h,expected[p].sha256);assert(!used.has(h),'duplicate art '+p);used.add(h)}
 const sw=readFileSync(new URL('../public/sw.js',import.meta.url),'utf8');
 assert(sw.includes("'./adventure/catalog.json'")&&sw.includes('...art,...adventure'),'offline adventure art missing');
-console.log('Adventure art: four distinct GPT Images WebP assets, exact bytes and offline catalog validated; educational catalog still 431.');
+console.log('Adventure art: '+catalog.length+' distinct registered GPT Images WebP assets; exact bytes and offline catalog validated; educational catalog still 431.');
