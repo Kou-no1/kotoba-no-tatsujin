@@ -85,12 +85,20 @@ try{
   await worldPage.getByRole('button',{name:/精霊の森/}).click();
   await worldPage.getByRole('heading',{name:'精霊の森'}).waitFor();
   assert.equal(await worldPage.locator('.adv-spirit-feature strong').first().innerText(),'たまご');
+  const waitImage=async(selector,file)=>{
+   const img=worldPage.locator(selector);await img.waitFor();
+   await worldPage.waitForFunction(({selector,file})=>{const el=document.querySelector(selector);return el instanceof HTMLImageElement&&el.complete&&el.naturalWidth>0&&el.getAttribute('src').endsWith(file)},{selector,file});
+  };
+  await waitImage('.adv-spirit-feature img.adv-spirit-feature-mark','light-egg.webp');
+  await waitImage('img.adv-region-art','spirit-forest.webp');
   await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
   await worldPage.getByRole('button',{name:/冒険の大地/}).click();
+  await waitImage('img.adv-region-art','world-grassland.webp');
   await worldPage.getByRole('button',{name:/ステージ1.*学ぶ/}).click();
   for(let i=0;i<5;i++)await worldPage.getByRole('button',{name:'次のことば →'}).click();
   await worldPage.getByRole('button',{name:'5問の試練に挑戦！'}).click();
   await worldPage.getByRole('heading',{name:'冒険の大地 ステージ1'}).waitFor();
+  await waitImage('img.adv-scene-bg','world-grassland.webp');
   const readWorld=()=>worldPage.evaluate(()=>new Promise((resolve,reject)=>{const req=indexedDB.open('manabitane-kotoba-no-tatsujin-learning-v1',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,g=db.transaction('state','readonly').objectStore('state').get('learning');g.onerror=()=>{db.close();reject(g.error)};g.onsuccess=()=>{resolve(g.result);db.close()}}}));
   for(let i=0;i<5;i++){
    await worldPage.getByText('第'+(i+1)+'問 / 5問',{exact:true}).waitFor();
@@ -110,6 +118,7 @@ try{
   await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
   await worldPage.getByRole('button',{name:/精霊の森/}).click();
   assert.equal(await worldPage.locator('.adv-spirit-feature strong').first().innerText(),'幼体');
+  await waitImage('.adv-spirit-feature img.adv-spirit-feature-mark','light-hatchling.webp');
   await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
   await worldPage.getByRole('button',{name:/探偵ギルド/}).click();
   await worldPage.getByRole('heading',{name:'探偵ギルド'}).waitFor();
