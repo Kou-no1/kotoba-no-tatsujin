@@ -41,21 +41,28 @@ try{
    req.onerror=()=>reject(req.error);
    req.onsuccess=()=>{const db=req.result;const get=db.transaction('state','readonly').objectStore('state').get('learning');get.onerror=()=>{db.close();reject(get.error)};get.onsuccess=()=>{resolve(get.result.adventure.active);db.close()}};
   }));
-  const answerCorrect=async()=>{const a=await readActive();const q=a.questions[a.cursor];assert.equal(q.mode,'choice');await page.locator('.adv-option').nth(q.options.findIndex(o=>o.id===q.answer)).click();await page.locator('.adv-feedback').waitFor()};
+  const answerCorrect=async(index)=>{
+   await page.getByText('第'+(index+1)+'問 / 5問',{exact:true}).waitFor();
+   await page.locator('.adv-feedback').waitFor({state:'hidden'});
+   const a=await readActive();assert.equal(a.cursor,index,'saved cursor');const q=a.questions[index];assert.equal(q.mode,'choice');
+   await page.locator('.adv-option').nth(q.options.findIndex(o=>o.id===q.answer)).click();
+   await page.locator('.adv-feedback-good').waitFor();
+   assert.equal((await readActive()).answers[index],q.answer,'saved correct response');
+  };
   await page.getByRole('button',{name:'冒険をはじめる'}).click();
   await page.getByRole('heading',{name:'試練の塔 1階'}).waitFor();
   const question=page.locator('.adv-paper h2');
   await question.waitFor();
   const prompt=await question.innerText();
-  await answerCorrect();
-  assert.equal(await page.locator('.adv-scene').getAttribute('data-pulse'),'hit');
+  await answerCorrect(0);
+  await page.locator('.adv-scene[data-pulse="hit"]').waitFor();
   await page.reload();
   await page.getByRole('button',{name:'冒険をつづける'}).click();
   await page.locator('.adv-feedback').waitFor();
   assert.equal(await question.innerText(),prompt,'persisted question and answer');
   await page.getByRole('button',{name:'次の問題へ'}).click();
   await page.getByText('第2問 / 5問',{exact:true}).waitFor();
-  for(let i=2;i<=5;i++){await answerCorrect();await page.getByRole('button',{name:i===5?'結果を見る':'次の問題へ'}).click()}
+  for(let i=2;i<=5;i++){await answerCorrect(i-1);await page.getByRole('button',{name:i===5?'結果を見る':'次の問題へ'}).click()}
   await page.getByRole('heading',{name:'クリア！',exact:true}).waitFor();
   await page.locator('.adv-chest').waitFor();
   assert(await page.locator('.adv-chest').evaluate(img=>img.complete&&img.naturalWidth>0));
@@ -83,13 +90,17 @@ try{
   await worldPage.getByRole('button',{name:/ステージ1.*学ぶ/}).click();
   for(let i=0;i<5;i++)await worldPage.getByRole('button',{name:'次のことば →'}).click();
   await worldPage.getByRole('button',{name:'5問の試練に挑戦！'}).click();
+  await worldPage.getByRole('heading',{name:'冒険の大地 ステージ1'}).waitFor();
   const readWorld=()=>worldPage.evaluate(()=>new Promise((resolve,reject)=>{const req=indexedDB.open('manabitane-kotoba-no-tatsujin-learning-v1',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,g=db.transaction('state','readonly').objectStore('state').get('learning');g.onerror=()=>{db.close();reject(g.error)};g.onsuccess=()=>{resolve(g.result);db.close()}}}));
   for(let i=0;i<5;i++){
-   const a=(await readWorld()).adventure.active,q=a.questions[a.cursor];
+   await worldPage.getByText('第'+(i+1)+'問 / 5問',{exact:true}).waitFor();
+   await worldPage.locator('.adv-feedback').waitFor({state:'hidden'});
+   const a=(await readWorld()).adventure.active;assert.equal(a.cursor,i,'world saved cursor');const q=a.questions[i];
    if(q.mode==='choice')await worldPage.locator('.adv-option').nth(q.options.findIndex(o=>o.id===q.answer)).click();
    else if(q.mode==='input'){await worldPage.locator('.adv-input input').fill(q.answer);await worldPage.getByRole('button',{name:'答え合わせ'}).click()}
    else {const used=new Set();for(const char of Array.from(q.answer)){const k=q.tiles.findIndex((t,j)=>t.char===char&&!used.has(j));used.add(k);await worldPage.locator('.adv-tiles').nth(1).getByRole('button').nth(k).click()}await worldPage.getByRole('button',{name:'答え合わせ'}).click()}
-   await worldPage.locator('.adv-feedback').waitFor();
+   await worldPage.locator('.adv-feedback-good').waitFor();
+   assert.equal((await readWorld()).adventure.active.answers[i],q.answer,'saved correct world response');
    await worldPage.getByRole('button',{name:i===4?'結果を見る':'次の問題へ'}).click();
   }
   await worldPage.getByRole('heading',{name:'クリア！',exact:true}).waitFor();
