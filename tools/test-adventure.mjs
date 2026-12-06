@@ -122,6 +122,54 @@ assert.throws(()=>core.closeSession(active,active.adventure.active.id));
   }
  }
  assert.equal(detective.adventure.crystals,80);
+ // Endless progression has a bounded-size save: no per-floor history beyond 100.
+ const baseCleared=state;
+ assert.equal(core.highestFloor(baseCleared.adventure),100);
+ const makeEndless=(s,n)=>({id:'endless-'+n,kind:'endless',floor:n,questions:core.endlessQuestions(bank,s,n,rng,'2026-12-06'),answers:[],cursor:0,startedAt:at});
+ assert.throws(()=>core.startSession(learn.emptyLearning(),makeEndless(learn.emptyLearning(),101),100,36,true,true));
+ assert.throws(()=>core.startSession(baseCleared,makeEndless(baseCleared,101),100,36,true,false));
+ assert.throws(()=>core.startSession(baseCleared,makeEndless(baseCleared,102),100,36,true,true));
+ const weak=learn.applyAttempt(baseCleared,{entryId:bank.entries[0].id,type:'meaning-word',correct:false,at});
+ assert(core.endlessQuestions(bank,weak,101,rng,'2026-12-06').some(q=>q.entryId===bank.entries[0].id),'wrong answer prioritized');
+ function runEndless(s,a,correct){
+  s=core.startSession(s,a,100,36,true,true);
+  for(let i=0;i<a.questions.length;i++){
+   const q=a.questions[i],v=correct?q.answer:q.mode==='choice'?q.options.find(o=>o.id!==q.answer).id:'不正解';
+   s=core.answerSession(s,a.id,i,v,at);
+   assert(learn.validLearning(s),'endless save '+a.floor);
+   assert.equal(core.answerSession(s,a.id,i,v,at),s);
+   s=core.advanceSession(JSON.parse(JSON.stringify(s)),a.id,i);
+   assert(learn.validLearning(s));
+  }
+  return core.closeSession(s,a.id);
+ }
+ let infinity=runEndless(baseCleared,makeEndless(baseCleared,101),false);
+ assert.equal(core.endlessBest(infinity.adventure),100);
+ assert.equal(infinity.adventure.crystals,baseCleared.adventure.crystals);
+ for(let n=101;n<=150;n++){
+  const a=makeEndless(infinity,n),before=infinity.adventure.crystals;
+  assert.equal(a.questions.length,n%10===0?10:5);
+  assert.equal(new Set(a.questions.map(q=>q.entryId)).size,a.questions.length);
+  infinity=runEndless(infinity,a,true);
+  assert.equal(core.endlessBest(infinity.adventure),n);
+  assert.equal(infinity.adventure.crystals-before,n%10===0?30:10);
+ }
+ assert.equal(Object.keys(infinity.adventure.floors).length,100);
+ assert.throws(()=>core.startSession(infinity,makeEndless(infinity,150),100,36,true,true));
+ assert.equal(core.adventurerTitle(infinity.adventure),'星巡りの達人');
+ const illegal=JSON.parse(JSON.stringify(learn.emptyLearning()));illegal.adventure={...core.emptyAdventure(),endlessBest:101};assert(!learn.validLearning(illegal));
+ let wardrobe=learn.emptyLearning();
+ assert.equal(core.currentFrame(core.adventure(wardrobe)).id,'classic');
+ assert.throws(()=>core.unlockFrame(wardrobe,'copper'));
+ assert.throws(()=>core.equipFrame(wardrobe,'azure'));
+ wardrobe={...wardrobe,adventure:{...core.emptyAdventure(),crystals:20}};
+ const inBattle=core.startSession(wardrobe,make(1),10);assert.throws(()=>core.unlockFrame(inBattle,'copper'));
+ wardrobe=core.unlockFrame(wardrobe,'copper');assert.equal(wardrobe.adventure.crystals,0);assert.equal(core.currentFrame(wardrobe.adventure).id,'copper');
+ assert.equal(core.unlockFrame(wardrobe,'copper'),wardrobe,'no duplicate spending');
+ wardrobe=core.equipFrame(wardrobe,'classic');assert.equal(wardrobe.adventure.crystals,0);assert.equal(core.currentFrame(wardrobe.adventure).id,'classic');
+ wardrobe=core.equipFrame(JSON.parse(JSON.stringify(wardrobe)),'copper');assert(learn.validLearning(wardrobe));
+ const invalidFrame=JSON.parse(JSON.stringify(wardrobe));invalidFrame.adventure.equippedFrame='starlight';assert(!learn.validLearning(invalidFrame));
+ console.log('Endless: 101–150F, adaptive review, access gates, bounded history and first-clear rewards; wardrobe: fixed prices, ownership, replay and legacy saves validated.');
  console.log('Detective: four case formats, 21 questions per full run, saved attempts and first-clear reward validated.');
  console.log('World: 36 stages, 221 distinct lesson words, 180 questions; unlocks, replay rewards, 4 spirit evolution stages and old saves validated.');
  console.log('Adventure: all 100 floors / 550 questions, progression, first-clear reward, per-answer save, duplicate prevention, review and backup validated.');

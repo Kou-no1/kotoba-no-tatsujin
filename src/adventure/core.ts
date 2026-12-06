@@ -1,7 +1,7 @@
 import type {Bank, Question, QuizType} from '../engines/quizEngine';
 import {buildQuestion, buildSession, isCorrect, shuffle} from '../engines/quizEngine';
-import {applyAttempt, localDay, mastered, dueIds, wrongIds} from '../engines/learning';
-import type {Learning, AdventureSave, AdventureSession, SpiritId, DetectiveId} from '../engines/learning';
+import {applyAttempt, localDay, mastered, dueIds, wrongIds, ENDLESS_MAX_FLOOR} from '../engines/learning';
+import type {Learning, AdventureSave, AdventureSession, SpiritId, DetectiveId, FrameId} from '../engines/learning';
 import type {Level} from '../types';
 
 export const MAX_FLOOR=100;
@@ -18,9 +18,11 @@ export const zones=[
  {name:'星界の神殿',boss:'星界の守護竜',mark:'星',color:'#ba9be0',levels:[2,3,4],types:['context','fill','order','relation','usage','meaning-word']}
 ] as {name:string;boss:string;mark:string;color:string;levels:Level[];types:QuizType[]}[];
 export function floorSpec(floor:number){
- if(!Number.isInteger(floor)||floor<1||floor>MAX_FLOOR)throw Error('unknown floor');
- const zone=zones[Math.floor((floor-1)/10)],boss=floor%10===0,total=boss?10:5;
- return {floor,zone,boss,total,pass:boss?8:4};
+ if(!Number.isSafeInteger(floor)||floor<1||floor>ENDLESS_MAX_FLOOR)throw Error('unknown floor');
+ const endless=floor>MAX_FLOOR;
+ const zone=endless?{...zones[(Math.floor((floor-101)/10))%zones.length],name:'星巡りの回廊',boss:'星巡りの守護者',mark:'∞',color:'#a6a2de'}:zones[Math.floor((floor-1)/10)];
+ const boss=floor%10===0,total=boss?10:5;
+ return {floor,zone,boss,total,pass:boss?8:4,endless};
 }
 export function emptyAdventure():AdventureSave{return {schemaVersion:1,xp:0,crystals:0,floors:{},dailyXp:{},masteryRewards:[],active:null}}
 export function adventure(state:Learning):AdventureSave{return state.adventure||emptyAdventure()}
@@ -30,7 +32,7 @@ export function highestFloor(save:AdventureSave):number{
 export function xpThreshold(level:number){return 100*(level-1)+25*(level-1)*(level-2)}
 export function adventurerLevel(xp:number){let n=1;while(n<100&&xp>=xpThreshold(n+1))n++;return n}
 export function floorQuestions(bank:Bank,floor:number,rng:()=>number=Math.random):Question[]{
- const spec=floorSpec(floor),pool=shuffle(bank.entries.filter(e=>spec.zone.levels.includes(e.level)),rng);
+ const spec=floorSpec(floor);if(spec.endless)throw Error('use endlessQuestions');const pool=shuffle(bank.entries.filter(e=>spec.zone.levels.includes(e.level)),rng);
  const cards=new Map(bank.cards.map(c=>[c.entryId,c]));
  const used=new Set<string>(),out:Question[]=[];
  // Prefer the intended format, then use only genuinely supported formats.
@@ -55,13 +57,16 @@ export function trainingQuestions(bank:Bank,state:Learning,kind:TrainingKind,rng
  const scope=kind==='wrong'?wrongIds(state):kind==='due'?dueIds(state):undefined;
  return buildSession(bank,{category:'all',level:'all',mode:'mixed',count:5},scope,rng);
 }
-export function startSession(state:Learning,session:AdventureSession,limit:number,worldLimit=6,detectiveFull=false):Learning{
+export function startSession(state:Learning,session:AdventureSession,limit:number,worldLimit=6,detectiveFull=false,endlessFull=false):Learning{
  const s=adventure(state);
  if(s.active)throw Error('先に進行中の冒険を終えてね。');
  if(session.cursor!==0||session.answers.length!==0||!session.questions.length)throw Error('invalid session');
  if(session.kind==='tower'){
   const spec=floorSpec(session.floor!);
-  if(spec.floor>limit||spec.floor>highestFloor(s)+1||session.questions.length!==spec.total)throw Error('まだ挑戦できない階です。');
+  if(spec.endless||spec.floor>limit||spec.floor>highestFloor(s)+1||session.questions.length!==spec.total)throw Error('まだ挑戦できない階です。');
+ }else if(session.kind==='endless'){
+  const spec=floorSpec(session.floor!);
+  if(!spec.endless||!endlessFull||limit<100||highestFloor(s)!==100||spec.floor!==endlessBest(s)+1||session.stage!==undefined||session.caseId!==undefined||session.questions.length!==spec.total||new Set(session.questions.map(q=>q.entryId)).size!==spec.total)throw Error('無限の塔にはまだ挑戦できません。');
  }else if(session.kind==='detective'){
   const spec=detectiveCase(session.caseId!);
   if(session.floor!==null||session.stage!==undefined||(!detectiveFull&&!spec.free)||session.questions.length!==spec.total||new Set(session.questions.map(q=>q.entryId)).size!==spec.total||session.questions.some(q=>q.type!==spec.type))throw Error('この事件簿にはまだ挑戦できません。');
@@ -79,7 +84,7 @@ export function answerSession(state:Learning,id:string,index:number,value:string
  if(!value.trim()||value.length>100||q.mode==='choice'&&!q.options.some(o=>o.id===value))throw Error('invalid answer');
  const correct=isCorrect(q,value),before=state.words[q.entryId],day=localDay(new Date(at));
  let next=applyAttempt(state,{entryId:q.entryId,type:q.type,correct,at});
- let xp=s.xp,crystals=s.crystals,dailyXp={...s.dailyXp},masteryRewards=[...s.masteryRewards],floors={...s.floors},worldStages={...s.worldStages},detectiveCases={...s.detectiveCases};
+ let xp=s.xp,crystals=s.crystals,dailyXp={...s.dailyXp},masteryRewards=[...s.masteryRewards],floors={...s.floors},worldStages={...s.worldStages},detectiveCases={...s.detectiveCases},bestEndless=s.endlessBest;
  const claim=q.entryId+':'+q.type;
  if(correct&&dailyXp[claim]!==day){
   xp+=10+(before?.correct?0:20)+(before&&before.due<=day?10:0);
@@ -93,6 +98,11 @@ export function answerSession(state:Learning,id:string,index:number,value:string
    const spec=floorSpec(a.floor!),key=String(a.floor),old=floors[key],points=score(active),cleared=points>=spec.pass;
    if(cleared&&!old?.cleared){xp+=spec.boss?150:50;crystals+=spec.boss?50:20}
    floors[key]={best:Math.max(old?.best||0,points),attempts:(old?.attempts||0)+1,total:spec.total,cleared:!!old?.cleared||cleared};
+  }else if(a.kind==='endless'){
+   const spec=floorSpec(a.floor!);
+   if(score(active)>=spec.pass&&spec.floor===endlessBest(s)+1){
+    bestEndless=spec.floor;xp+=spec.boss?180:70;crystals+=spec.boss?30:10;
+   }
   }else if(a.kind==='world'){
    const key=String(a.stage),old=worldStages[key],points=score(active),cleared=points>=4;
    if(cleared&&!old?.cleared){xp+=60;crystals+=15;if(a.stage!%6===0){xp+=300;crystals+=50}}
@@ -103,7 +113,7 @@ export function answerSession(state:Learning,id:string,index:number,value:string
    detectiveCases[spec.id]={best:Math.max(old?.best||0,points),attempts:(old?.attempts||0)+1,total:spec.total,cleared:!!old?.cleared||cleared};
   }
  }
- return {...next,adventure:{...s,xp,crystals,dailyXp,masteryRewards,floors,worldStages,detectiveCases,active}};
+ return {...next,adventure:{...s,xp,crystals,dailyXp,masteryRewards,floors,worldStages,detectiveCases,endlessBest:bestEndless,active}};
 }
 export function advanceSession(state:Learning,id:string,index:number):Learning{
  const s=adventure(state),a=s.active;
@@ -669,4 +679,56 @@ export function detectiveQuestions(bank:Bank,comics:ComicClue[],id:DetectiveId,r
  const qs=buildSession(bank,{category:'all',level:'all',mode:spec.type,count:spec.total},undefined,rng);
  if(qs.length!==spec.total)throw Error('事件簿の問題が足りません。');
  return qs;
+}
+
+// Post-game challenge: only the highest cleared floor is stored, so the save does not
+// grow with the number of floors. A new session takes a snapshot of actual questions.
+export function endlessBest(save:AdventureSave){return save.endlessBest??100}
+export function endlessQuestions(bank:Bank,state:Learning,floor:number,rng:()=>number=Math.random,today=localDay(new Date())):Question[]{
+ const spec=floorSpec(floor);if(!spec.endless)throw Error('not an endless floor');
+ const wrong=new Set(wrongIds(state)),due=new Set(dueIds(state,today));
+ const selected:Question[]=[],used=new Set<string>();
+ const take=(ids:string[],count:number)=>{
+  if(count<=0||!ids.length)return;
+  const qs=buildSession(bank,{category:'all',level:'all',mode:'mixed',count},ids.filter(id=>!used.has(id)),rng);
+  for(const q of qs){selected.push(q);used.add(q.entryId)}
+ };
+ // Reserve up to 60% for difficult-to-remember words. Wrong answers take precedence.
+ const reviewCount=Math.ceil(spec.total*.6);
+ take(bank.entries.filter(e=>wrong.has(e.id)).map(e=>e.id),reviewCount);
+ take(bank.entries.filter(e=>due.has(e.id)).map(e=>e.id),reviewCount-selected.length);
+ take(bank.entries.filter(e=>e.level>=3).map(e=>e.id),spec.total-selected.length);
+ take(bank.entries.map(e=>e.id),spec.total-selected.length);
+ if(selected.length!==spec.total)throw Error('無限の塔の問題が足りません。');
+ return shuffle(selected,rng);
+}
+
+export const frames:{id:FrameId;name:string;price:number;description:string;mark:string}[]=[
+ {id:'classic',name:'旅人の額縁',price:0,description:'最初から使える額縁',mark:'◇'},
+ {id:'copper',name:'青銅の紋章',price:20,description:'冒険のはじまりを記念して',mark:'✦'},
+ {id:'azure',name:'蒼空の額縁',price:60,description:'澄みわたる空の青',mark:'◆'},
+ {id:'amethyst',name:'紫晶の額縁',price:100,description:'魔法の書庫の紫',mark:'✧'},
+ {id:'emerald',name:'翠緑の額縁',price:150,description:'精霊の森の輝き',mark:'❖'},
+ {id:'starlight',name:'星界の額縁',price:250,description:'金色の星をまとった額縁',mark:'★'}
+];
+export function frameOwned(save:AdventureSave,id:FrameId){return id==='classic'||!!save.ownedFrames?.includes(id)}
+export function currentFrame(save:AdventureSave){return frames.find(f=>f.id===(save.equippedFrame||'classic')&&frameOwned(save,f.id))||frames[0]}
+export function unlockFrame(state:Learning,id:FrameId):Learning{
+ const save=adventure(state),frame=frames.find(f=>f.id===id);
+ if(!frame)throw Error('装飾が見つかりません。');
+ if(frameOwned(save,id))return state;
+ // Do not spend during a challenge: its reward baseline must stay intact.
+ if(save.active)throw Error('冒険を終えてから装飾を解放してね。');
+ if(save.crystals<frame.price)throw Error('結晶が足りません。');
+ return {...state,adventure:{...save,crystals:save.crystals-frame.price,ownedFrames:[...(save.ownedFrames||[]),id],equippedFrame:id}};
+}
+export function equipFrame(state:Learning,id:FrameId):Learning{
+ const save=adventure(state);
+ if(!frames.some(f=>f.id===id)||!frameOwned(save,id))throw Error('まだ解放されていない額縁です。');
+ if(save.equippedFrame===id)return state;
+ return {...state,adventure:{...save,equippedFrame:id}};
+}
+export function adventurerTitle(save:AdventureSave){
+ const n=highestFloor(save),endless=endlessBest(save);
+ return endless>100?'星巡りの達人':n===100?'ことばの達人':n>=80?'天空の英雄':n>=60?'ことばの賢者':n>=40?'黄金の騎士':n>=20?'白銀の騎士':n>=10?'青銅の騎士':n>=5?'ことばの旅人':'見習い冒険者';
 }
