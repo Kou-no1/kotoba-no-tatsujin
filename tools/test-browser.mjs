@@ -33,6 +33,27 @@ try{
    assert.equal(await page.locator('#startup').count(),0,'startup shell did not mount');
    assert.equal(await page.getByText('画面の表示中にエラーが発生しました。',{exact:false}).count(),0);
   }
+  await page.goto(base+'#/games');
+  await page.getByRole('button',{name:'冒険をはじめる'}).click();
+  await page.getByRole('heading',{name:'試練の塔 1階'}).waitFor();
+  const question=page.locator('.adv-paper h2');
+  await question.waitFor();
+  const prompt=await question.innerText();
+  await page.locator('.adv-option').first().click();
+  await page.locator('.adv-feedback').waitFor();
+  await page.reload();
+  await page.getByRole('button',{name:'冒険をつづける'}).click();
+  await page.locator('.adv-feedback').waitFor();
+  assert.equal(await question.innerText(),prompt,'persisted question and answer');
+  await page.getByRole('button',{name:'次の問題へ'}).click();
+  await page.getByText('第2問 / 5問',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'途中で休む（保存済み）'}).click();
+  await page.getByRole('button',{name:/記憶の図書館/}).click();
+  await page.getByRole('heading',{name:'記憶の図書館'}).waitFor();
+  assert(await page.locator('.adv-card').count()===221);
+  await page.getByRole('button',{name:'冒険ホーム'}).click();
+  await page.getByRole('button',{name:/いつものことば遊び/}).click();
+  await page.getByText('暗記カード',{exact:true}).first().waitFor();
   await page.goto(base+'#/quiz');
   await page.getByRole('button',{name:/すべてのことば/}).click();
   await page.getByRole('button',{name:/すべてのレベル/}).click();
