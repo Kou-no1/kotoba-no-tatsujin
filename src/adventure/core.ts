@@ -63,7 +63,7 @@ export function startSession(state:Learning,session:AdventureSession,limit:numbe
   const spec=floorSpec(session.floor!);
   if(spec.floor>limit||spec.floor>highestFloor(s)+1||session.questions.length!==spec.total)throw Error('まだ挑戦できない階です。');
  }else if(session.floor!==null||session.questions.length>5)throw Error('invalid training');
- return {...state,adventure:{...s,active:session}};
+ return {...state,adventure:{...s,active:{...session,startXp:s.xp,startCrystals:s.crystals}}};
 }
 export function score(session:AdventureSession){return session.answers.reduce((n,a,i)=>n+(isCorrect(session.questions[i],a)?1:0),0)}
 export function answerSession(state:Learning,id:string,index:number,value:string,at:string):Learning{
@@ -104,4 +104,12 @@ export function closeSession(state:Learning,id:string,discard=false):Learning{
 }
 export function cardRank(state:Learning,id:string):0|1|2|3{
  const p=state.words[id];return !p?.correct?0:mastered(p)?3:p.types.length>=2?2:1;
+}
+
+export function sessionReward(save:AdventureSave,session:AdventureSession){
+ const xp=session.startXp===undefined?null:Math.max(0,save.xp-session.startXp);
+ const crystals=session.startCrystals===undefined?null:Math.max(0,save.crystals-session.startCrystals);
+ const level=adventurerLevel(save.xp);
+ const gainedLevels=session.startXp===undefined?0:Math.max(0,level-adventurerLevel(session.startXp));
+ return {xp,crystals,level,gainedLevels};
 }

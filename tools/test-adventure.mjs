@@ -20,7 +20,8 @@ try{
  const at='2026-12-06T01:00:00.000Z';
  function make(floor){return {id:'session-'+floor,kind:'tower',floor,questions:core.floorQuestions(bank,floor,rng),answers:[],cursor:0,startedAt:at}}
  function run(s,a,correct=true){
-  s=core.startSession(s,a,100);
+  const starting=core.adventure(s);s=core.startSession(s,a,100);
+  assert.equal(s.adventure.active.startXp,starting.xp);assert.equal(s.adventure.active.startCrystals,starting.crystals);
   for(let i=0;i<a.questions.length;i++){
    const q=a.questions[i],v=correct?q.answer:q.mode==='choice'?q.options.find(o=>o.id!==q.answer).id:'不正解';
    s=core.answerSession(s,a.id,i,v,at);
@@ -31,6 +32,7 @@ try{
    s=core.advanceSession(snapshot,a.id,i);
    assert(learn.validLearning(s),'valid after next');
   }
+  const reward=core.sessionReward(s.adventure,s.adventure.active);assert.equal(reward.xp,s.adventure.xp-starting.xp);assert.equal(reward.crystals,s.adventure.crystals-starting.crystals);
   return core.closeSession(s,a.id);
  }
  assert(learn.validLearning(state),'legacy save');
@@ -61,7 +63,9 @@ try{
  const wrong=core.trainingQuestions(bank,failed,'wrong',rng);
  assert(wrong.length>0&&wrong.every(q=>failed.words[q.entryId]&&!failed.words[q.entryId].lastCorrect));
  const invalid=JSON.parse(JSON.stringify(state));invalid.adventure.xp=-1;assert(!learn.validLearning(invalid));
- const active=core.startSession(learn.emptyLearning(),make(1),10);assert.throws(()=>core.closeSession(active,active.adventure.active.id));
+ const active=core.startSession(learn.emptyLearning(),make(1),10);
+ const oldSession=JSON.parse(JSON.stringify(active));delete oldSession.adventure.active.startXp;delete oldSession.adventure.active.startCrystals;assert(learn.validLearning(oldSession));assert.equal(core.sessionReward(oldSession.adventure,oldSession.adventure.active).xp,null);
+assert.throws(()=>core.closeSession(active,active.adventure.active.id));
  assert.equal(core.closeSession(active,active.adventure.active.id,true).adventure.active,null);
  console.log('Adventure: all 100 floors / 550 questions, progression, first-clear reward, per-answer save, duplicate prevention, review and backup validated.');
 }finally{rmSync(temp,{recursive:true,force:true})}
