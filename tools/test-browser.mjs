@@ -114,8 +114,11 @@ try{
   await waitImage('img.adv-region-art','spirit-forest.webp');
   await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
   await worldPage.getByRole('button',{name:/冒険の大地/}).click();
-  await waitImage('img.adv-region-art','world-grassland.webp');
+  const regions=['world-grassland','world-wisdom-forest','world-ancient-desert','world-emotion-lake','world-snow-mountains','world-sky-islands'];
+  assert.equal(await worldPage.locator('img.adv-region-art').count(),6);
+  for(const id of regions)await waitImage('img.adv-region-art[src$="'+id+'.webp"]',id+'.webp');
   await worldPage.getByRole('button',{name:/ステージ1.*学ぶ/}).click();
+  await waitImage('img.adv-lesson-region','world-grassland.webp');
   for(let i=0;i<5;i++)await worldPage.getByRole('button',{name:'次のことば →'}).click();
   await worldPage.getByRole('button',{name:'5問の試練に挑戦！'}).click();
   await worldPage.getByRole('heading',{name:'冒険の大地 ステージ1'}).waitFor();
@@ -143,8 +146,10 @@ try{
   await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
   await worldPage.getByRole('button',{name:/探偵ギルド/}).click();
   await worldPage.getByRole('heading',{name:'探偵ギルド'}).waitFor();
+  await waitImage('img.adv-detective-art','detective-guild.webp');
   assert(await worldPage.getByRole('button',{name:/会話の謎/}).isDisabled());
   await worldPage.getByRole('button',{name:/4コマ事件簿/}).click();
+  await waitImage('img.adv-scene-bg','detective-guild.webp');
   for(let i=0;i<6;i++){
    await worldPage.getByText('第'+(i+1)+'問 / 6問',{exact:true}).waitFor();
    await worldPage.locator('.adv-feedback').waitFor({state:'hidden'});

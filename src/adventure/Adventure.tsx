@@ -11,7 +11,7 @@ import {Games} from '../features/games/Games';
 import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit,detectiveCase,detectiveCasesList,detectiveQuestions,endlessBest,endlessQuestions,frames,frameOwned,currentFrame,unlockFrame,equipFrame,adventurerTitle} from './core';
 import type {TrainingKind} from './core';
 import {adventureAccess} from './access';
-import {adventureArt,lightArt,optionalArt} from './art';
+import {adventureArt,lightArt,optionalArt,worldArt} from './art';
 import comics from '../data/comics.json';
 import storyArt from '../data/art.json';
 import {createWebEffects} from '../platform/effects';
@@ -26,11 +26,12 @@ type Pulse={key:string;correct:boolean;xp:number;level:number;levelUp:boolean};
 function BattleScene({session,spec,pulse}:{session:AdventureSession;spec:ReturnType<typeof floorSpec>|null;pulse:Pulse|null}){
  const world=session.kind==='world'&&session.stage?worldRegions[worldStage(session.stage).region]:null;
  const caseSpec=session.kind==='detective'?detectiveCase(session.caseId!):null;
- const worldPicture=world&&session.stage&&worldStage(session.stage).region===0?optionalArt.grassland:undefined;
+ const worldPicture=world&&session.stage?worldArt[worldStage(session.stage).region]:undefined;
  const castle=!!spec&&spec.floor<=10,boss=!!spec?.boss,needed=spec?.pass||(world?4:caseSpec?.pass||session.questions.length),hits=score(session),left=Math.max(0,needed-hits);
+ const scenePicture=castle?adventureArt.hall:worldPicture||(caseSpec?optionalArt.detective:undefined);
  const effect=pulse?.key===session.id+':'+session.cursor?pulse:null;
  return <div className={'adv-scene '+(castle?'adv-scene-castle':'')} style={{borderColor:spec?.zone.color}} data-pulse={effect?(effect.correct?'hit':'retry'):'none'}>
-  {(castle||worldPicture)&&<img className="adv-scene-bg" src={import.meta.env.BASE_URL+(castle?adventureArt.hall.path:worldPicture!.path)} alt="" aria-hidden="true"/>}
+  {scenePicture&&<img className="adv-scene-bg" src={import.meta.env.BASE_URL+scenePicture.path} alt="" aria-hidden="true"/>}
   <div className="adv-scene-shade"/>
   <div className="adv-scene-top"><span className="adv-scene-label">{boss?'BOSS ・ '+spec!.floor+'F':spec?spec.floor+'F ・ '+spec.zone.name:world?'QUEST '+session.stage:caseSpec?'CASE ・ '+caseSpec.name:'TRAINING'}</span><span className="adv-scene-label">第{session.cursor+1}問 / {session.questions.length}問</span></div>
   <div className="adv-scene-center">
@@ -182,7 +183,7 @@ export function Adventure(){
    <p className="adv-hint">まず絵と意味で6〜7語を学び、5問中4問正解で次のステージへ。各エリアの最後には特別な初回クリア報酬があるよ。</p>
    {active&&<button className="adv-main-button" onClick={()=>go('battle')}>進行中の冒険に戻る</button>}
    {worldRegions.map((region,i)=><div className="adv-zone" key={region.name} style={{borderColor:region.color}}>
-    {i===0&&optionalArt.grassland&&<Art picture={optionalArt.grassland} className="adv-region-art"/>}
+    {worldArt[i]&&<Art picture={worldArt[i]!} className="adv-region-art"/>}
     <div className="adv-zone-header"><span className="adv-emblem" style={{color:region.color}} aria-hidden="true">{region.mark}</span><div><strong>{region.name}</strong><small>{region.theme}</small></div>{i*6+1>adventureAccess.worldLimit&&<span className="adv-lock">公開準備中</span>}</div>
     {i*6+1<=adventureAccess.worldLimit?<div className="adv-world-stages">{worldStages.filter(s=>s.region===i).map(s=>{
      const result=save.worldStages?.[String(s.number)],locked=s.number>worldDone+1||s.number>adventureAccess.worldLimit;
@@ -191,6 +192,7 @@ export function Adventure(){
    </div>)}
   </>}
   {view==='lesson'&&lessonWord&&<>
+   {worldArt[lessonStage.region]&&<Art picture={worldArt[lessonStage.region]!} className="adv-lesson-region"/>}
    <div className="adv-lesson-top"><strong>{worldRegions[lessonStage.region].name} ・ ステージ{lesson}</strong><span>{lessonIndex+1} / {lessonStage.entryIds.length}語</span><progress max={lessonStage.entryIds.length} value={lessonIndex+1} aria-label="学習したことば"/></div>
    <div className="adv-paper adv-lesson-card">
     <p className="adv-kicker">{categories[lessonWord.category]}</p><h2><ruby>{lessonWord.word}<rt>{lessonWord.reading}</rt></ruby></h2>
@@ -210,7 +212,7 @@ export function Adventure(){
    <button className="adv-main-button" onClick={()=>go('home')}>冒険へ戻る</button>
   </>}
   {view==='detective'&&<>
-   <div className="adv-detective-banner"><span aria-hidden="true">🔎</span><div><h2>ことばの謎を解こう</h2><p>手がかりを読み、ぴったりのことばを推理しよう。</p></div></div>
+   <div className="adv-detective-banner">{optionalArt.detective?<Art picture={optionalArt.detective} className="adv-detective-art"/>:<span aria-hidden="true">🔎</span>}<div><h2>ことばの謎を解こう</h2><p>手がかりを読み、ぴったりのことばを推理しよう。</p></div></div>
    <div className="adv-summary"><div><small>解決した事件簿</small><strong>{detectiveCasesList.filter(c=>save.detectiveCases?.[c.id]?.cleared).length} / {detectiveCasesList.length}</strong></div><div><small>初回解決の報酬</small><strong>80 EXP・20結晶</strong></div></div>
    {active&&<button className="adv-main-button" onClick={()=>go('battle')}>進行中の冒険に戻る</button>}
    <div className="adv-menu">{detectiveCasesList.map(c=>{const enabled=c.free||adventureAccess.hasAccess('detective.full'),result=save.detectiveCases?.[c.id];return <button className="adv-menu-card" key={c.id} disabled={busy||!!active||!enabled} onClick={()=>begin(null,'mixed',undefined,undefined,c.id)}><span className="adv-emblem">{c.mark}</span><span><strong>{c.name}</strong><small>{c.detail}</small><small>{result?.cleared?'解決済み ・ '+result.best+'/'+c.total+'問':enabled?c.total+'問中'+c.pass+'問で解決':'公開準備中'}</small></span></button>})}</div>
