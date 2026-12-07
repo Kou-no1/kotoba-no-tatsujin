@@ -39,8 +39,8 @@ try{
    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('state'))req.result.createObjectStore('state')};
    req.onerror=()=>bad(req.error);
    req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readwrite');
-    const floors={};for(let n=1;n<=39;n++){const total=n%10===0?10:5;floors[String(n)]={best:total,total,attempts:1,cleared:true}}
-    tx.objectStore('state').put({version:1,words:{},ranks:[],sessions:39,adventure:{schemaVersion:1,xp:0,crystals:0,floors,dailyXp:{},masteryRewards:[],active:null}},'learning');
+    const floors={};for(let n=1;n<=69;n++){const total=n%10===0?10:5;floors[String(n)]={best:total,total,attempts:1,cleared:true}}
+    tx.objectStore('state').put({version:1,words:{},ranks:[],sessions:69,adventure:{schemaVersion:1,xp:0,crystals:0,floors,dailyXp:{},masteryRewards:[],active:null}},'learning');
     tx.oncomplete=()=>{db.close();ok()};tx.onerror=()=>{db.close();bad(tx.error)};tx.onabort=()=>{db.close();bad(tx.error)};
    };
   }));
@@ -48,8 +48,8 @@ try{
   await page.getByRole('heading',{name:'試練の塔',exact:true}).waitFor();
   assert.equal(await page.locator('.adv-floors .adv-floor').count(),100);
   const waitImage=async(selector,file)=>page.waitForFunction(({selector,file})=>{const img=document.querySelector(selector);return !!img&&img.complete&&img.naturalWidth>0&&img.getAttribute('src').endsWith(file)},{selector,file});
-  for(const [floor,chapter] of [[11,'garden'],[20,'garden'],[21,'library'],[30,'library'],[31,'ruins'],[40,'ruins']]){
-   await page.getByRole('button',{name:floor+'階 '+(floor===40?'挑戦':'クリア済み'),exact:true}).click();
+  for(const [floor,chapter] of [[11,'garden'],[20,'garden'],[21,'library'],[30,'library'],[31,'ruins'],[40,'ruins'],[41,'ice'],[50,'ice'],[51,'flame'],[60,'flame'],[61,'crystal'],[70,'crystal']]){
+   await page.getByRole('button',{name:floor+'階 '+(floor===70?'挑戦':'クリア済み'),exact:true}).click();
    await page.getByRole('heading',{name:'試練の塔 '+floor+'階',exact:true}).waitFor();
    await waitImage('img.adv-scene-bg','tower-'+chapter+'-hall.webp');
    if(floor%10===0)await waitImage('img.adv-guardian','tower-'+chapter+'-guardian.webp');
@@ -59,7 +59,7 @@ try{
    await page.getByRole('heading',{name:'試練の塔',exact:true}).waitFor();
   }
   assert.deepEqual(errors,[],'full-preview browser errors');await context.close();
-  console.log('Tower full preview: chapter arenas and 20/30/40F guardians passed at '+viewport.width+'x'+viewport.height);
+  console.log('Tower full preview: chapter arenas and 20/30/40/50/60/70F guardians passed at '+viewport.width+'x'+viewport.height);
  }
 }finally{
  await browser?.close();
