@@ -94,5 +94,69 @@
     "sha256": "10196b7241f0c213a22ff4a5cbf36e23b0a0e3e61f3243d557cbf67f606b2172",
     "gitBlob": "774f19ee3d0dec9e84b2b4d3c2d335d268a9518d",
     "alt": "虫眼鏡、古書、星の旗がある探偵ギルドの書斎。"
+  },
+  {
+    "id": "flame-egg",
+    "path": "adventure/flame-egg.webp",
+    "bytes": 30166,
+    "sha256": "a48ba1444c54aa05ff01312b96bea9070bb54f6b064acb566b855ebfdbbaa60f",
+    "gitBlob": "d98069eae06df541c45fb92c1634dcf7abf4a746",
+    "alt": "炎と金の星をまとった赤い竜のたまご。"
+  },
+  {
+    "id": "flame-hatchling",
+    "path": "adventure/flame-hatchling.webp",
+    "bytes": 31310,
+    "sha256": "257146d69a0b0d8753099f7fc3fdfeb2e544120ab47bffdca3a1f7c2edccc91a",
+    "gitBlob": "1ea8bd52af6c37fe6a902959439c112aadf91aeb",
+    "alt": "赤い翼と金の角を持つ小さな炎の竜。"
+  },
+  {
+    "id": "flame-young",
+    "path": "adventure/flame-young.webp",
+    "bytes": 35214,
+    "sha256": "cdddbd1cfd2a85c80b7e50ef175b82be51c6fb8b4d3b56cf97978ea270e4e35e",
+    "gitBlob": "0fe90f1b2a42c1174d0aa45e45e80925f5102d26",
+    "alt": "炎のような翼と尾を持つ成長した竜。"
+  },
+  {
+    "id": "flame-final",
+    "path": "adventure/flame-final.webp",
+    "bytes": 45642,
+    "sha256": "aee9c181a5afe7470c95086b48baba8cf5efa940d4f8c476e030ded063118bec",
+    "gitBlob": "f8f2c27ad792d10b1fda5fdce468a28cf109e0c6",
+    "alt": "燃えるような大きな翼を広げた炎の竜。"
+  },
+  {
+    "id": "water-egg",
+    "path": "adventure/water-egg.webp",
+    "bytes": 31352,
+    "sha256": "c09be362d7eb79cc97c6b7bd3900f2a4ad5aca49eb2bc19e898ba1c5663cee8b",
+    "gitBlob": "1448e669a28d96b49742a9e37105cad1c4257a70",
+    "alt": "波模様と金の星がある青いたまご。"
+  },
+  {
+    "id": "water-hatchling",
+    "path": "adventure/water-hatchling.webp",
+    "bytes": 27996,
+    "sha256": "f62799aadd914949b8540f5d3e463467cddad92aeeaa94dc6be0324eaa4ec009",
+    "gitBlob": "f93c86446493adbd7be6771d7cc561250ce666e2",
+    "alt": "水色のひれと尾を持つ小さな水の精霊。"
+  },
+  {
+    "id": "water-young",
+    "path": "adventure/water-young.webp",
+    "bytes": 33094,
+    "sha256": "408148aa91d504227a6b1b5db38168ee148f86456e601c6f532f537cbf71df22",
+    "gitBlob": "22450fe4510a767b32a954f3df263e491e033fe4",
+    "alt": "大きな水色のひれと翼を持つ成長した水の精霊。"
+  },
+  {
+    "id": "water-final",
+    "path": "adventure/water-final.webp",
+    "bytes": 43450,
+    "sha256": "85ba9e1814528580d8d79b56a02f1969c41edf2580644ac1bee86d40d7202e57",
+    "gitBlob": "41dc65c0ecc2a542915bdae8b90a4c5bd16241bc",
+    "alt": "水流のような尾と青い翼を持つ最終進化の水の精霊。"
   }
 ]

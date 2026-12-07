@@ -11,7 +11,7 @@ import {Games} from '../features/games/Games';
 import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit,detectiveCase,detectiveCasesList,detectiveQuestions,endlessBest,endlessQuestions,frames,frameOwned,currentFrame,unlockFrame,equipFrame,adventurerTitle} from './core';
 import type {TrainingKind} from './core';
 import {adventureAccess} from './access';
-import {adventureArt,lightArt,optionalArt,worldArt} from './art';
+import {adventureArt,spiritArt,completeSpiritArt,optionalArt,worldArt} from './art';
 import comics from '../data/comics.json';
 import storyArt from '../data/art.json';
 import {createWebEffects} from '../platform/effects';
@@ -48,7 +48,7 @@ function Art({picture,className=''}:{picture:Picture;className?:string}){
  return bad?<div className={'adv-art-fallback '+className}>{picture.alt}</div>:<img className={className} src={import.meta.env.BASE_URL+picture.path} alt={picture.alt} onError={()=>setBad(true)} />;
 }
 function SpiritPicture({id,stage,mark,className}:{id:string;stage:number;mark:string;className:string}){
- const picture=id==='light'?lightArt[stage]:undefined;
+ const picture=spiritArt(id)[stage];
  return picture?<Art key={picture.path} picture={picture} className={className}/>:<span className={className} aria-hidden="true">{stage===0?'🥚':mark}</span>;
 }
 function MenuCard({title,mark,detail,onClick,children}:{title:string;mark:string;detail:string;onClick:()=>void;children?:ReactNode}){
@@ -208,7 +208,11 @@ export function Adventure(){
     {companion.next?<div className="adv-spirit-goal"><strong>次の進化まで</strong><label>発見したことば {Math.min(companion.count,companion.next.words)}/{companion.next.words}<progress max={companion.next.words} value={Math.min(companion.count,companion.next.words)}/></label>{companion.next.reviewed>0&&<label>別の日にも正解した語 {Math.min(companion.reviewed,companion.next.reviewed)}/{companion.next.reviewed}<progress max={companion.next.reviewed} value={Math.min(companion.reviewed,companion.next.reviewed)}/></label>}{companion.next.diverse>0&&<label>別の日・別形式でも正解した語 {Math.min(companion.diverse,companion.next.diverse)}/{companion.next.diverse}<progress max={companion.next.diverse} value={Math.min(companion.diverse,companion.next.diverse)}/></label>}</div>:<p>最終進化に到達したよ！</p>}
    </div>
    <p className="adv-hint">塔、冒険、クイズの学習記録で育つよ。遊ばない日があっても弱くならない。結晶やお金を使う必要はないよ。</p>
-   <div className="adv-menu">{spirits.map(s=>{const p=spiritProgress(state,practiceBank,s.id,fullSpirits),selected=companion.rule.id===s.id;return <button className={'adv-menu-card adv-spirit-card '+(selected?'is-equipped':'')} key={s.id} disabled={busy||!p.unlocked||selected} onClick={()=>void change(old=>equipSpirit(old,practiceBank,s.id,fullSpirits))}><span className="adv-emblem" aria-hidden="true">{p.unlocked&&p.stage===0?'🥚':s.mark}</span><span><strong>{s.name}</strong><small>{selected?'冒険中 ・ '+spiritStages[p.stage]:p.unlocked?'仲間にする':!fullSpirits?'今後公開予定':p.count+' / '+s.minimum+'語で解放'}</small><small>{s.description}</small></span></button>})}</div>
+   <div className="adv-menu">{spirits.map(s=>{const p=spiritProgress(state,practiceBank,s.id,fullSpirits),selected=companion.rule.id===s.id;return <button className={'adv-menu-card adv-spirit-card '+(selected?'is-equipped':'')} key={s.id} disabled={busy||!p.unlocked||selected} onClick={()=>void change(old=>equipSpirit(old,practiceBank,s.id,fullSpirits))}><SpiritPicture id={s.id} stage={p.unlocked?p.stage:1} mark={s.mark} className="adv-emblem adv-spirit-roster-art"/><span><strong>{s.name}</strong><small>{selected?'冒険中 ・ '+spiritStages[p.stage]:p.unlocked?'仲間にする':!fullSpirits?'今後公開予定':p.count+' / '+s.minimum+'語で解放'}</small><small>{s.description}</small></span></button>})}</div>
+   <details className="adv-evolution-gallery"><summary>精霊の進化イラストを見る（{spirits.filter(s=>completeSpiritArt(s.id)).length}種類）</summary>
+    <p>たまごから最終進化まで。まだ仲間にできない精霊の姿も見ることができるよ。</p>
+    {spirits.filter(s=>completeSpiritArt(s.id)).map(s=><section key={s.id} className="adv-evolution-family" aria-label={s.name+'の進化イラスト'}><h3>{s.name}</h3><div className="adv-evolution-grid">{spiritStages.map((stage,i)=><figure key={stage}><SpiritPicture id={s.id} stage={i} mark={s.mark} className="adv-evolution-picture"/><figcaption>{stage}</figcaption></figure>)}</div></section>)}
+   </details>
    <button className="adv-main-button" onClick={()=>go('home')}>冒険へ戻る</button>
   </>}
   {view==='detective'&&<>
