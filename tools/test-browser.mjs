@@ -75,6 +75,27 @@ try{
   await page.getByRole('heading',{name:'記憶の図書館'}).waitFor();
   assert(await page.locator('.adv-card').count()===221);
   await page.getByRole('button',{name:'冒険ホーム'}).click();
+  await page.getByRole('button',{name:/装飾工房/}).click();
+  const copper=page.locator('.adv-frame-shop-card[data-frame="copper"]');
+  assert(await copper.getByRole('button',{name:'20結晶で解放'}).isDisabled(),'cannot spend during active floor');
+  await page.getByRole('button',{name:'冒険ホーム'}).click();
+  await page.getByRole('button',{name:'冒険をつづける'}).click();
+  page.once('dialog',d=>d.accept());
+  await page.getByRole('button',{name:'挑戦を終える'}).click();
+  await page.getByRole('heading',{name:'試練の塔',exact:true}).waitFor();
+  assert(await page.locator('.adv-endless-zone').getByText('公開準備中').isVisible());
+  await page.getByRole('button',{name:'冒険ホーム'}).click();
+  await page.getByRole('button',{name:/装飾工房/}).click();
+  await copper.getByRole('button',{name:'20結晶で解放'}).click();
+  await copper.getByRole('button',{name:'装備中'}).waitFor();
+  assert.equal(await page.locator('.adventure').getAttribute('data-frame'),'copper');
+  await page.reload();
+  await page.getByRole('button',{name:/装飾工房/}).click();
+  await copper.getByRole('button',{name:'装備中'}).waitFor();
+  await page.locator('.adv-frame-shop-card[data-frame="classic"]').getByRole('button',{name:'装備する'}).click();
+  await page.locator('.adv-frame-shop-card[data-frame="classic"]').getByRole('button',{name:'装備中'}).waitFor();
+  assert(await copper.getByRole('button',{name:'装備する'}).isEnabled(),'ownership survives reload');
+  await page.getByRole('button',{name:'冒険ホーム'}).click();
   await page.getByRole('button',{name:/いつものことば遊び/}).click();
   await page.getByText('暗記カード',{exact:true}).first().waitFor();
   // A fresh device opens the world without an active tower session.

@@ -4,9 +4,12 @@ export type WordProgress={attempts:number;correct:number;streak:number;last:stri
 export type RankResult={rank:number;score:number;total:number;at:string};
 export type FloorResult={best:number;attempts:number;total:number;cleared:boolean};
 export type DetectiveId='comic'|'scene'|'usage'|'fill';
-export type AdventureSession={id:string;kind:'tower'|'training'|'world'|'detective';floor:number|null;stage?:number;caseId?:DetectiveId;questions:Question[];answers:string[];cursor:number;startedAt:string;startXp?:number;startCrystals?:number};
+export type AdventureSession={id:string;kind:'tower'|'training'|'world'|'detective'|'endless';floor:number|null;stage?:number;caseId?:DetectiveId;questions:Question[];answers:string[];cursor:number;startedAt:string;startXp?:number;startCrystals?:number};
 export type SpiritId='light'|'flame'|'water'|'thunder'|'forest'|'ice';
-export type AdventureSave={schemaVersion:1;worldStages?:Record<string,FloorResult>;detectiveCases?:Partial<Record<DetectiveId,FloorResult>>;spiritId?:SpiritId;xp:number;crystals:number;floors:Record<string,FloorResult>;dailyXp:Record<string,string>;masteryRewards:string[];active:AdventureSession|null};
+export const ENDLESS_MAX_FLOOR=999999;
+export const frameIds=['classic','copper','azure','amethyst','emerald','starlight'] as const;
+export type FrameId=typeof frameIds[number];
+export type AdventureSave={schemaVersion:1;endlessBest?:number;ownedFrames?:FrameId[];equippedFrame?:FrameId;worldStages?:Record<string,FloorResult>;detectiveCases?:Partial<Record<DetectiveId,FloorResult>>;spiritId?:SpiritId;xp:number;crystals:number;floors:Record<string,FloorResult>;dailyXp:Record<string,string>;masteryRewards:string[];active:AdventureSession|null};
 export type Learning={version:1;words:Record<string,WordProgress>;ranks:RankResult[];sessions:number;adventure?:AdventureSave};
 export const intervals=[1,3,7,14,30];
 export const emptyLearning=():Learning=>({version:1,words:{},ranks:[],sessions:0});
@@ -76,6 +79,11 @@ export function validAdventure(x:unknown):x is AdventureSave{
  if(x.worldStages!==undefined&&(!record(x.worldStages)||Object.keys(x.worldStages).length>36||!Object.entries(x.worldStages).every(([k,f])=>{const n=Number(k);return Number.isInteger(n)&&String(n)===k&&n>=1&&n<=36&&record(f)&&f.total===5&&natural(f.best,5)&&natural(f.attempts)&&f.attempts>0&&f.cleared===(f.best>=4)})))return false;
  if(x.detectiveCases!==undefined&&(!record(x.detectiveCases)||!Object.entries(x.detectiveCases).every(([k,f])=>['comic','scene','usage','fill'].includes(k)&&record(f)&&f.total===(k==='comic'?6:5)&&natural(f.best,k==='comic'?6:5)&&natural(f.attempts)&&f.attempts>0&&f.cleared===(f.best>=(k==='comic'?5:4)))))return false;
  if(x.spiritId!==undefined&&!['light','flame','water','thunder','forest','ice'].includes(String(x.spiritId)))return false;
+ if(x.endlessBest!==undefined&&(!natural(x.endlessBest,ENDLESS_MAX_FLOOR)||x.endlessBest<100))return false;
+ if(typeof x.endlessBest==='number'&&x.endlessBest>100&&!Array.from({length:100},(_,i)=>String(i+1)).every(k=>record(x.floors)&&record(x.floors[k])&&x.floors[k].cleared===true))return false;
+ const owned=x.ownedFrames;
+ if(owned!==undefined&&(!Array.isArray(owned)||owned.length>frameIds.length-1||!owned.every(id=>id!=='classic'&&frameIds.includes(id))||new Set(owned).size!==owned.length))return false;
+ if(x.equippedFrame!==undefined&&(!frameIds.includes(x.equippedFrame as FrameId)||(x.equippedFrame!=='classic'&&(!Array.isArray(owned)||!owned.includes(x.equippedFrame)))))return false;
  const a=x.active;
  if(a===null)return true;
  if(!record(a)||!str(a.id,100)||!a.id||!dateString(a.startedAt)||!Array.isArray(a.questions)||a.questions.length<1||a.questions.length>10||!a.questions.every(validQuestion)||new Set(a.questions.map(q=>q.entryId)).size!==a.questions.length||!Array.isArray(a.answers)||!natural(a.cursor,a.questions.length)||a.answers.length<a.cursor||a.answers.length>a.cursor+1||a.answers.length>a.questions.length)return false;
@@ -87,6 +95,11 @@ export function validAdventure(x:unknown):x is AdventureSave{
  if(a.caseId!==undefined)return false;
  if(a.kind==='world')return a.floor===null&&natural(a.stage,36)&&a.stage>0&&a.questions.length===5;
  if(a.stage!==undefined)return false;
+ if(a.kind==='endless'){
+  const best=typeof x.endlessBest==='number'?x.endlessBest:100;
+  if(!natural(a.floor,ENDLESS_MAX_FLOOR)||a.floor<=100||a.questions.length!==(a.floor%10===0?10:5)||!Array.from({length:100},(_,i)=>String(i+1)).every(k=>record(x.floors)&&record(x.floors[k])&&x.floors[k].cleared===true))return false;
+  return a.floor===best+1||(a.floor===best&&a.answers.length===a.questions.length);
+ }
  if(a.kind==='tower')return natural(a.floor,100)&&a.floor>0&&a.questions.length===(a.floor%10===0?10:5);
  return a.kind==='training'&&a.floor===null&&a.questions.length<=5;
 }
