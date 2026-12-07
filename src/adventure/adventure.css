@@ -117,3 +117,66 @@
 .adv-endless-art .adv-tower-zone-hall,.adv-endless-art .adv-tower-zone-guardian{height:clamp(125px,25vw,210px);border-color:#cfb77d}
 .adv-scene-endless .adv-scene-shade{background:linear-gradient(180deg,#151c3988,#151c3922 42%,#101e39dd)}
 .adv-scene-endless .adv-magic-emblem{border-color:#e2c080;color:#ffeab6;background:radial-gradient(ellipse,#5769a3,#252b50);box-shadow:0 0 15px #d0bbf055}
+
+/* Release-candidate usability: preserve art, prioritize the question and stable controls. */
+.adv-media-settings[hidden]{display:none!important}
+.adv-battle-settings-toggle{justify-self:end;min-height:44px;padding:7px 12px;font-size:13px!important}
+.adv-battle-question-stack{display:grid;gap:14px;min-width:0;scroll-margin-top:12px}
+.adv-result{scroll-margin-top:12px}
+.adv-question-panel h2{font-family:inherit;letter-spacing:.01em;font-size:clamp(19px,4.2vw,25px);line-height:1.55;min-height:2.9em}
+.adv-question-panel h2:focus,.adv-result h2:focus{outline:none}
+.adv-question-panel .adv-question-text{line-height:1.65}
+.adv-question-panel .adv-option{display:grid;grid-template-columns:24px minmax(0,1fr) 22px;align-items:center;gap:8px}
+.adv-answer-mark{display:block;width:22px;text-align:center;font-size:21px;line-height:1;font-weight:800;color:#24354b}
+.adv-option.adv-correct .adv-answer-mark{color:#256344}
+.adv-option.adv-wrong .adv-answer-mark{color:#983d30}
+.adv-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.adv-question-panel .adv-image-options .adv-option{grid-template-columns:24px minmax(0,1fr) 22px}
+.adv-question-panel .adv-option-art{aspect-ratio:4/3;max-height:145px;object-fit:contain}
+.adv-comic-placeholder{display:grid;place-items:center;width:100%;aspect-ratio:2/1;background:#eee4ce;color:#806f50;font-size:26px;font-weight:700;border:1px dashed #aa997a;border-radius:6px}
+.adv-next-action{display:grid;gap:4px;text-align:center;min-width:0}
+.adv-next-action small{font-size:11px;line-height:1.4}
+.adventure[data-phase="question"] .adv-profile{padding:8px 10px}
+.adventure[data-phase="question"] .adv-profile-symbol{width:34px;height:34px;font-size:20px}
+.adventure[data-phase="question"] .adv-level{gap:2px}
+.adventure[data-phase="question"] .adv-level strong{font-size:14px}
+.adventure[data-phase="question"] .adv-level small,.adventure[data-phase="question"] .adv-crystals small{font-size:11px}
+@media(max-width:660px){
+ .adventure[data-phase="question"]{gap:8px}
+ .adventure[data-phase="question"] .adv-header{gap:6px;flex-wrap:wrap}
+ .adventure[data-phase="question"] .adv-header h1{font-size:clamp(19px,5vw,25px)}
+ .adventure[data-phase="question"] .adv-header .adv-sub-button{font-size:12px;padding:7px 10px}
+ .adv-battle-question-stack{gap:9px;scroll-margin-top:5px}
+ .adv-battle-question-stack .adv-scene{min-height:152px;padding:7px;gap:5px}
+ .adv-battle-question-stack .adv-scene-center{min-height:52px}
+ .adv-battle-question-stack .adv-scene .adv-guardian{width:116px;height:102px}
+ .adv-battle-question-stack .adv-magic-emblem{width:52px;height:52px;font-size:26px;box-shadow:0 0 0 4px #e1bf7826}
+ .adv-battle-question-stack .adv-scene-hud{padding:6px 8px;gap:2px}
+ .adv-battle-question-stack .adv-scene-hud>strong{font-size:14px}
+ .adv-battle-question-stack .adv-scene-hud small{font-size:11px}
+ .adv-battle-question-stack .adv-scene-label{font-size:11px;padding:4px 6px}
+ .adv-question-panel{padding:12px;gap:10px}
+ .adv-question-panel h2{min-height:2.85em}
+ .adv-question-panel .adv-question-text{font-size:18px}
+ .adv-question-panel .adv-option{padding:9px 8px;min-height:52px!important;gap:6px;font-size:16px}
+ .adv-question-panel .adv-image-options .adv-option{grid-template-columns:1fr;justify-items:center;gap:4px}
+ .adv-question-panel .adv-image-options .adv-answer-mark{height:21px}
+ .adv-question-panel .adv-image-options .adv-option-art{max-height:118px}
+ .adv-question-panel .adv-question-art{max-height:170px}
+ .adv-question-panel .adv-comic-clues{gap:6px}
+ .adv-question-panel .adv-comic-clues article{padding:5px}
+ .adv-question-panel .adv-comic-clues article p{font-size:12px}
+}
+@media(max-width:360px){
+ .adventure{padding:9px}
+ .adv-question-panel{padding:10px}
+ .adv-question-panel .adv-option{grid-template-columns:22px minmax(0,1fr) 20px;font-size:15px}
+ .adv-menu-card{padding:10px}
+ .adv-record-hero{flex-wrap:wrap}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .adv-battle-question-stack .adv-scene{min-height:145px}
+ .adv-battle-question-stack .adv-scene-center{min-height:50px}
+ .adv-battle-question-stack .adv-scene .adv-guardian{height:90px;width:108px}
+ .adv-battle-question-stack .adv-magic-emblem{width:50px;height:50px;font-size:25px}
+}
