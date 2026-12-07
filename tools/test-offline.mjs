@@ -27,7 +27,7 @@ try{
  const check=await page.evaluate(async()=>{
   const registration=await navigator.serviceWorker.ready;
   const scope=registration.scope,keys=await caches.keys();
-  const name=keys.find(k=>k.startsWith('kotoba-tatsujin-')&&k.endsWith('-v69'));
+  const name=keys.find(k=>k.startsWith('kotoba-tatsujin-')&&k.endsWith('-v70'));
   if(!name)throw Error('expected installed cache not found');
   const cache=await caches.open(name);
   const get=async path=>(await (await cache.match(new URL(path,scope).href)).json());
