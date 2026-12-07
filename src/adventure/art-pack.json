@@ -398,5 +398,21 @@
     "sha256": "45e74c115ad51d23d106e283b92c90aeb248145663f8a4c72a41c99e080ba94e",
     "gitBlob": "82660c8c92fa44b86d9dd7271659cf07f53d9a1d",
     "alt": "星空、銀河、光の水晶に囲まれた星界の神殿。"
+  },
+  {
+    "id": "tower-endless-guardian",
+    "path": "adventure/tower-endless-guardian.webp",
+    "bytes": 143508,
+    "sha256": "3ff7525bfac5eadb9c86c1e0c23bcce9d5fdf9be25f192a58d1ae21ed60a55be",
+    "gitBlob": "754e151716186a4ce1fbe916f381ed8c3dc709c7",
+    "alt": "金の天体儀と星の鎧、ふくろうの顔と獅子の体、大きな翼を持つ星巡りの守護者。"
+  },
+  {
+    "id": "tower-endless-hall",
+    "path": "adventure/tower-endless-hall.webp",
+    "bytes": 182308,
+    "sha256": "ee7525d0936ae3e2d76d0be72c4928226ba08465b2127219ba13405d5a30dbc0",
+    "gitBlob": "81a16b1b84c614cbcfa2b5c51345f17b82c9ce12",
+    "alt": "星雲と浮かぶ城を望み、金の星の床とアーチが遠くまで続く星巡りの回廊。"
   }
 ]

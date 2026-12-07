@@ -111,3 +111,9 @@
 .adv-medal[data-earned="yes"] .adv-medal-icon{background:#664e32;border-color:#f3cf81;color:#ffe7aa}
 .adv-medal strong{font-size:14px;line-height:1.45}.adv-medal small{font-size:11px;line-height:1.5}
 @media(max-width:600px){.adv-record-stats,.adv-medals{grid-template-columns:repeat(2,minmax(0,1fr))}.adv-media-settings{gap:5px}.adv-media-settings button{padding:8px 7px;font-size:12px}}
+
+/* A distinct palette for the post-game realm; text remains separate from artwork. */
+.adv-endless-zone{background:radial-gradient(ellipse at 50% 0%,#464778,#233149 78%);border-color:#c3ade0}
+.adv-endless-art .adv-tower-zone-hall,.adv-endless-art .adv-tower-zone-guardian{height:clamp(125px,25vw,210px);border-color:#cfb77d}
+.adv-scene-endless .adv-scene-shade{background:linear-gradient(180deg,#151c3988,#151c3922 42%,#101e39dd)}
+.adv-scene-endless .adv-magic-emblem{border-color:#e2c080;color:#ffeab6;background:radial-gradient(ellipse,#5769a3,#252b50);box-shadow:0 0 15px #d0bbf055}

@@ -11,7 +11,7 @@ import {Games} from '../features/games/Games';
 import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit,detectiveCase,detectiveCasesList,detectiveQuestions,endlessBest,endlessQuestions,frames,frameOwned,currentFrame,unlockFrame,equipFrame,adventurerTitle,pendingEvolution,acknowledgeEvolution,towerVictory,adventureProfile} from './core';
 import type {TrainingKind} from './core';
 import {adventureAccess} from './access';
-import {adventureArt,spiritArt,completeSpiritArt,optionalArt,worldArt,towerArtForFloor} from './art';
+import {adventureArt,spiritArt,completeSpiritArt,optionalArt,worldArt,towerArtForFloor,endlessArt} from './art';
 import comics from '../data/comics.json';
 import storyArt from '../data/art.json';
 import {createWebEffects} from '../platform/effects';
@@ -39,7 +39,7 @@ function BattleScene({session,spec,pulse}:{session:AdventureSession;spec:ReturnT
  const scenePicture=towerPictures?.hall||worldPicture||(caseSpec?optionalArt.detective:undefined);
  const guardianPicture=boss?towerPictures?.guardian:undefined;
  const effect=pulse?.key===session.id+':'+session.cursor?pulse:null;
- return <div className={'adv-scene '+(castle?'adv-scene-castle':'')} style={{borderColor:spec?.zone.color}} data-pulse={effect?(effect.correct?'hit':'retry'):'none'}>
+ return <div className={'adv-scene '+(castle?'adv-scene-castle':spec?.endless?'adv-scene-endless':'')} style={{borderColor:spec?.zone.color}} data-pulse={effect?(effect.correct?'hit':'retry'):'none'}>
   {scenePicture&&<img className="adv-scene-bg" src={import.meta.env.BASE_URL+scenePicture.path} alt="" aria-hidden="true"/>}
   <div className="adv-scene-shade"/>
   <div className="adv-scene-top"><span className="adv-scene-label">{boss?'BOSS ・ '+spec!.floor+'F':spec?spec.floor+'F ・ '+spec.zone.name:world?'QUEST '+session.stage:caseSpec?'CASE ・ '+caseSpec.name:'TRAINING'}</span><span className="adv-scene-label">第{session.cursor+1}問 / {session.questions.length}問</span></div>
@@ -240,7 +240,8 @@ export function Adventure(){
     })}</div>:<p className="adv-zone-preview">この先には、新しい試練と守護者が待っている。</p>}
    </div>})}
    <div className="adv-zone adv-endless-zone"><div className="adv-zone-header"><span className="adv-emblem" aria-hidden="true">∞</span><div><strong>無限の塔</strong><small>101階から ・ 苦手と復習を組み合わせた試練</small></div>{!canEndless&&<span className="adv-lock">{adventureAccess.hasAccess('tower.endless')?'100階で解放':'公開準備中'}</span>}</div>
-    <p>100階を越えた先へ。間違えたことばや復習が必要なことばを優先して、毎回異なる問題に挑戦するよ。</p>
+     {endlessArt.hall&&endlessArt.guardian&&<div className="adv-tower-zone-art adv-endless-art" aria-label="星巡りの回廊と守護者"><Art picture={endlessArt.hall} className="adv-tower-zone-hall"/><Art picture={endlessArt.guardian} className="adv-tower-zone-guardian"/></div>}
+    <p>100階を越えた先へ。間違えたことばや復習が必要なことばを優先して、毎回異なる問題に挑戦するよ。10階ごとに星巡りの守護者が待っている。</p>
     {canEndless&&<><div className="adv-summary"><div><small>最高到達階</small><strong>{endless}F</strong></div><div><small>次の試練</small><strong>{endless<ENDLESS_MAX_FLOOR?endless+1+'F':'最上限到達'}</strong></div></div><button className="adv-main-button" disabled={busy||!!active||endless>=ENDLESS_MAX_FLOOR} onClick={()=>begin(endless+1)}>無限の塔に挑戦　{endless+1}F</button></>}
    </div>
   </>}
