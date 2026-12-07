@@ -27,7 +27,7 @@ for(const c of cards){
  assert(c.usage&&c.usage.wrong.includes(e.word)&&c.usage.explanation.trim(),'usage missing '+e.id);
  const correctExample=c.usage.correct||e.example;
  assert(correctExample.trim());assert.notEqual(correctExample.normalize('NFKC'),c.usage.wrong.normalize('NFKC'),'duplicate usage '+e.id);
- if(c.usage.correct)assert(c.usage.correct.includes(e.word));
+ if(c.usage.correct){const ending='この場面・考え方に「'+e.word+'」を使う。';assert(c.usage.correct.endsWith(ending)&&c.usage.wrong.endsWith(ending),'matched option format '+e.id);assert(c.usage.explanation.includes('正しい例文：'));}
 }
 let seed=42;
 const rng=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
