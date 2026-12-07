@@ -62,3 +62,29 @@
 .adv-tower-zone-guardian{object-fit:contain}
 .adv-scene .adv-guardian{width:clamp(128px,27vw,188px);height:clamp(116px,24vw,168px);object-fit:contain;background:#f3e5c9}
 @media(max-width:600px){.adv-tower-zone-art{gap:7px}.adv-tower-zone-hall,.adv-tower-zone-guardian{height:110px}}
+
+/* Celebration scenes never block learning or grant rewards. */
+.adv-evolution-celebration,.adv-victory{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:12px;padding:clamp(14px,3vw,24px);border:1px solid #d9bc78;border-radius:18px;background:radial-gradient(ellipse at top,#4c566f,#20344c 75%);text-align:center;color:#fff5db}
+.adv-celebration-heading,.adv-victory-copy{display:grid;gap:7px;position:relative;z-index:1}
+.adv-evolution-celebration h2,.adv-victory h2{font-size:clamp(21px,5vw,30px);color:#ffdf92!important;line-height:1.35}
+.adv-evolution-celebration p,.adv-victory p{font-size:14px;line-height:1.65}
+.adv-evolution-reveal{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:9px;width:min(100%,440px);margin:auto}
+.adv-evolution-before,.adv-evolution-after{min-width:0;position:relative;z-index:1}
+.adv-evolution-reveal-art{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px;border:2px solid #bba578;background:#f6ead2}
+.adv-evolution-after{animation:adv-evolution-reveal 1.25s ease-out both}
+.adv-evolution-after .adv-evolution-reveal-art{border-color:#f0ce80;box-shadow:0 0 22px #ffe19e55}
+.adv-evolution-arrow{font-size:24px;font-weight:800;color:#ffe6a1}
+.adv-celebration-stars{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.adv-celebration-stars span{position:absolute;font-size:clamp(14px,3vw,24px);color:#f8df98;opacity:.75;animation:adv-celebration-star 1.1s ease-out both}
+.adv-victory{background:radial-gradient(ellipse at 50% 10%,#535477,#23324b 75%);padding:22px 14px}
+.adv-victory-final{background:radial-gradient(ellipse at 50% 10%,#68618c,#222c49 65%,#1a253b);border:2px solid #e4c57d}
+.adv-victory-guardian{position:relative;z-index:1;width:min(100%,220px);aspect-ratio:1;object-fit:contain;justify-self:center;border-radius:17px;border:2px solid #e2c485;background:#f4e8d3;animation:adv-evolution-reveal .8s ease-out both}
+.adv-victory-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;position:relative;z-index:1}
+.adv-victory-stats span{display:grid;gap:4px;background:#26364d;border:1px solid #9d906f;border-radius:10px;padding:9px 4px;font-size:12px}
+.adv-victory-stats strong{font-size:clamp(16px,4.5vw,23px);color:#ffe09a;overflow-wrap:anywhere}
+.adv-ending-line{position:relative;z-index:1;animation:adv-ending-appear 1.2s ease-out both}
+.adv-tower-complete{background:#354960;border:1px solid #e4c57d;border-radius:13px;padding:12px;text-align:center;font-weight:700;color:#ffe4a2!important}
+@keyframes adv-evolution-reveal{0%{opacity:.25;transform:scale(.91)}55%{opacity:1;transform:scale(1.035)}100%{opacity:1;transform:scale(1)}}
+@keyframes adv-celebration-star{0%{opacity:0;transform:translateY(9px) scale(.65)}100%{opacity:.75;transform:translateY(0) scale(1)}}
+@keyframes adv-ending-appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.adv-evolution-after,.adv-celebration-stars span,.adv-victory-guardian,.adv-ending-line{animation:none!important;transform:none!important;opacity:1!important}}

@@ -9,7 +9,7 @@ export type SpiritId='light'|'flame'|'water'|'thunder'|'forest'|'ice';
 export const ENDLESS_MAX_FLOOR=999999;
 export const frameIds=['classic','copper','azure','amethyst','emerald','starlight'] as const;
 export type FrameId=typeof frameIds[number];
-export type AdventureSave={schemaVersion:1;endlessBest?:number;ownedFrames?:FrameId[];equippedFrame?:FrameId;worldStages?:Record<string,FloorResult>;detectiveCases?:Partial<Record<DetectiveId,FloorResult>>;spiritId?:SpiritId;xp:number;crystals:number;floors:Record<string,FloorResult>;dailyXp:Record<string,string>;masteryRewards:string[];active:AdventureSession|null};
+export type AdventureSave={schemaVersion:1;celebratedSpirits?:Partial<Record<SpiritId,number>>;endlessBest?:number;ownedFrames?:FrameId[];equippedFrame?:FrameId;worldStages?:Record<string,FloorResult>;detectiveCases?:Partial<Record<DetectiveId,FloorResult>>;spiritId?:SpiritId;xp:number;crystals:number;floors:Record<string,FloorResult>;dailyXp:Record<string,string>;masteryRewards:string[];active:AdventureSession|null};
 export type Learning={version:1;words:Record<string,WordProgress>;ranks:RankResult[];sessions:number;adventure?:AdventureSave};
 export const intervals=[1,3,7,14,30];
 export const emptyLearning=():Learning=>({version:1,words:{},ranks:[],sessions:0});
@@ -84,6 +84,7 @@ export function validAdventure(x:unknown):x is AdventureSave{
  const owned=x.ownedFrames;
  if(owned!==undefined&&(!Array.isArray(owned)||owned.length>frameIds.length-1||!owned.every(id=>id!=='classic'&&frameIds.includes(id))||new Set(owned).size!==owned.length))return false;
  if(x.equippedFrame!==undefined&&(!frameIds.includes(x.equippedFrame as FrameId)||(x.equippedFrame!=='classic'&&(!Array.isArray(owned)||!owned.includes(x.equippedFrame)))))return false;
+ if(x.celebratedSpirits!==undefined&&(!record(x.celebratedSpirits)||!Object.entries(x.celebratedSpirits).every(([id,stage])=>['light','flame','water','thunder','forest','ice'].includes(id)&&natural(stage,3))))return false;
  const a=x.active;
  if(a===null)return true;
  if(!record(a)||!str(a.id,100)||!a.id||!dateString(a.startedAt)||!Array.isArray(a.questions)||a.questions.length<1||a.questions.length>10||!a.questions.every(validQuestion)||new Set(a.questions.map(q=>q.entryId)).size!==a.questions.length||!Array.isArray(a.answers)||!natural(a.cursor,a.questions.length)||a.answers.length<a.cursor||a.answers.length>a.cursor+1||a.answers.length>a.questions.length)return false;

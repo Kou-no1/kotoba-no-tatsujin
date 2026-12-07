@@ -74,6 +74,12 @@ try{
     }
     await page.getByRole('heading',{name:'ボス撃破！',exact:true}).waitFor();
     const completed=await readSave();assert.equal(completed.adventure.floors['100'].cleared,true);assert.equal(completed.adventure.crystals,50);
+    await page.getByRole('heading',{name:'100階制覇！',exact:true}).waitFor();
+    await waitImage('.adv-victory-final img.adv-victory-guardian','tower-star-guardian.webp');
+    assert.equal(await page.locator('.adv-victory[data-victory="final"]').count(),1);
+    await page.reload();await page.getByRole('button',{name:'冒険をつづける'}).click();
+    await page.getByRole('heading',{name:'100階制覇！',exact:true}).waitFor();
+    assert.equal((await readSave()).adventure.crystals,50,'ending reload cannot grant reward twice');
     await page.getByRole('button',{name:/次の階へ挑戦.*101F/}).click();
     await page.getByRole('heading',{name:'無限の塔 101階',exact:true}).waitFor();
     assert.equal((await readSave()).adventure.active.kind,'endless');
