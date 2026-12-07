@@ -42,7 +42,7 @@ function QuestionView({q,number,total,onAnswer,onNext,onQuit,exam=false}:{q:Ques
     <article className="quiz-paper">
       <h2 tabIndex={-1} ref={heading} className="quiz-prompt">{q.prompt}</h2>
       {q.picture&&<figure className="quiz-question-picture"><QuizPicture picture={q.picture}/></figure>}
-      {q.display&&<p className={'quiz-display '+(['meaning-word','context','order'].includes(q.type)?'is-sentence':'')}>{q.display}</p>}
+      {q.display&&<p className={'quiz-display '+(['meaning-word','context','order','image-word'].includes(q.type)?'is-sentence':'')}>{q.display}</p>}
       {q.mode==='choice'&&<div className={'quiz-options '+(q.type==='word-image'?'quiz-image-options':'')} role="group" aria-label="選択肢">
         {q.options.map((opt,i)=>{
           const good=!exam&&response&&opt.id===q.answer;
