@@ -227,8 +227,9 @@ try{
   assert.deepEqual(worldErrors,[]);
   await worldContext.close();
   // Clear a tower floor with one mistake and directly review just that word.
-  await page.goto(base+'#/games');
-  await page.getByRole('button',{name:'次の階へ挑戦',exact:true}).click();
+  // The same hash does not reset the Adventure component's internal view.
+  await page.getByRole('button',{name:'冒険ホーム',exact:true}).click();
+  await page.locator('.adv-hero').getByRole('button',{name:'次の階へ挑戦',exact:true}).click();
   await page.getByRole('heading',{name:'試練の塔 2階',exact:true}).waitFor();
   let missedId;
   for(let i=0;i<5;i++){
