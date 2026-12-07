@@ -206,11 +206,11 @@ export function buildQuestion(bank:Bank,entry:Entry,card:PracticeCard,type:QuizT
       if(!choose(wordChoice(entry),selectOthers(bank,entry,card,rng).map(wordChoice)))return null;
       break;
     case 'fill':
-      q.prompt='図鑑の表記を完成させよう。□に入る言葉を選んでね。';q.display=blankedWord(entry,card);q.answerText=card.blank;
+      q.prompt='次の意味になるように、□に入る言葉を選ぼう。 '+entry.easyMeaning;q.display=blankedWord(entry,card);q.answerText=card.blank;
       q.answer='fill-0';q.options=shuffle([card.blank,...card.wrongFill].map((label,i)=>({id:'fill-'+i,label})),rng);
       break;
     case 'writing':
-      q.prompt='図鑑の表記で、□に入る漢字を1字入力しよう。';q.display=blankedWord(entry,card);q.mode='input';q.answer=card.blank;q.answerText=card.blank;
+      q.prompt='次の意味になるように、□に入る漢字を1字入力しよう。 '+entry.easyMeaning;q.display=blankedWord(entry,card);q.mode='input';q.answer=card.blank;q.answerText=card.blank;
       break;
     case 'order':
       q.prompt='4つの漢字を選んで、正しい四字熟語を作ろう。';q.display=entry.meaning;q.mode='order';q.answer=entry.word;q.tiles=scrambledTiles(entry.word,rng);

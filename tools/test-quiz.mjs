@@ -15,7 +15,11 @@ assert.equal(cards.filter(c=>c.image).length,57);
 assert.equal(cards.filter(c=>c.usage).length,18);
 for(const c of cards){
  const e=index.get(c.entryId);assert(e);
- if(c.context)assert(!c.context.includes(e.word));
+ assert(c.context&&c.blank,'every word needs a scene and blank '+e.id);
+ assert(!c.context.includes(e.word),'context contains answer '+e.id);
+ const canonical=new Set(entries.map(x=>x.word.normalize('NFKC')));
+ for(const wrong of c.wrongFill)assert(!canonical.has(e.word.replace(c.blank,wrong).normalize('NFKC')),'fill yields another registered word '+e.id);
+ if(e.category==='yoji')assert(/^\p{Script=Han}$/u.test(c.blank),'single kanji blank '+e.id);
  if(c.blank){assert(e.word.includes(c.blank));assert.equal(c.wrongFill.length,3);assert.equal(new Set([c.blank,...c.wrongFill]).size,4)}else assert.equal(c.wrongFill.length,0);
  assert(c.distractors.length>=3);
  for(const id of c.distractors){const other=index.get(id);assert(other&&id!==c.entryId&&other.category===e.category);assert(!e.synonyms.includes(other.word)&&!other.synonyms.includes(e.word));}
@@ -37,6 +41,7 @@ for(const category of ['all','proverb','yoji','idiom'])for(const level of ['all'
   const e=index.get(q.entryId);
   assert(category==='all'||e.category===category);assert(level==='all'||e.level===level);
   assert(mode==='mixed'||mode===q.type);assert(q.prompt&&q.explanation&&q.answerText);
+  if(q.type==='fill'||q.type==='writing')assert(q.prompt.includes(e.easyMeaning),'meaning clue '+e.id);
   assert(isCorrect(q,q.answer));assert(!isCorrect(q,'___wrong___'));
   if(q.mode==='choice'){
    assert.equal(q.options.length,q.type==='usage'?2:4);
@@ -63,8 +68,8 @@ for(const category of ['all','proverb','yoji','idiom'])for(const level of ['all'
  sessions++;
 }
 assert.equal(counts.mixed,221);assert.equal(counts['image-word'],57);assert.equal(counts['word-image'],57);
-assert.equal(counts.order,70);assert.equal(counts.writing,20);assert.equal(counts.usage,18);
-assert.equal(counts.context,70);assert.equal(counts.fill,70);assert.equal(counts['meaning-word'],221);assert.equal(counts['word-meaning'],221);assert.equal(counts.reading,221);assert(counts.relation>=7);
+assert.equal(counts.order,70);assert.equal(counts.writing,70);assert.equal(counts.usage,18);
+assert.equal(counts.context,221);assert.equal(counts.fill,221);assert.equal(counts['meaning-word'],221);assert.equal(counts['word-meaning'],221);assert.equal(counts.reading,221);assert(counts.relation>=7);
 const one=buildSession(bank,{category:'all',level:'all',mode:'mixed',count:20},['idiom-0001'],rng);
 assert.equal(one.length,1);assert.equal(one[0].entryId,'idiom-0001');
 assert.equal(buildSession(bank,{category:'idiom',level:'all',mode:'order',count:10},undefined,rng).length,0);
