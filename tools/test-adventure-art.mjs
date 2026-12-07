@@ -30,8 +30,8 @@ assert.equal(new Set(pack.map(p=>p.path)).size,pack.length);
 for(const p of registered){const bytes=readFileSync(new URL('../public/'+p.path,import.meta.url));assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),p.gitBlob,'git blob '+p.path)}
 for(const id of ['world-grassland','world-wisdom-forest','world-ancient-desert','world-emotion-lake','world-snow-mountains','world-sky-islands','detective-guild'])assert(pack.some(p=>p.id===id),'missing region '+id);
 for(const species of ['light','flame','water','thunder','forest','ice'])for(const stage of ['egg','hatchling','young','final'])assert(pack.some(p=>p.id===species+'-'+stage),'missing spirit '+species+' '+stage);
-for(const chapter of ['garden','library','ruins','ice','flame','crystal'])for(const kind of ['hall','guardian'])assert(pack.some(p=>p.id==='tower-'+chapter+'-'+kind),'missing tower art '+chapter+' '+kind);
-assert.equal(catalog.length,48,'adventure art coverage at v0.9.10');
+for(const chapter of ['garden','library','ruins','ice','flame','crystal','thunder','sky','star'])for(const kind of ['hall','guardian'])assert(pack.some(p=>p.id==='tower-'+chapter+'-'+kind),'missing tower art '+chapter+' '+kind);
+assert.equal(catalog.length,54,'adventure art coverage at v0.9.11');
 for(const p of registered)expected[p.path]={bytes:p.bytes,sha256:p.sha256};
 assert.deepEqual(catalog,Object.keys(expected));
 const used=new Set();

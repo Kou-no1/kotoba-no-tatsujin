@@ -39,8 +39,8 @@ try{
    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('state'))req.result.createObjectStore('state')};
    req.onerror=()=>bad(req.error);
    req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readwrite');
-    const floors={};for(let n=1;n<=69;n++){const total=n%10===0?10:5;floors[String(n)]={best:total,total,attempts:1,cleared:true}}
-    tx.objectStore('state').put({version:1,words:{},ranks:[],sessions:69,adventure:{schemaVersion:1,xp:0,crystals:0,floors,dailyXp:{},masteryRewards:[],active:null}},'learning');
+    const floors={};for(let n=1;n<=99;n++){const total=n%10===0?10:5;floors[String(n)]={best:total,total,attempts:1,cleared:true}}
+    tx.objectStore('state').put({version:1,words:{},ranks:[],sessions:99,adventure:{schemaVersion:1,xp:0,crystals:0,floors,dailyXp:{},masteryRewards:[],active:null}},'learning');
     tx.oncomplete=()=>{db.close();ok()};tx.onerror=()=>{db.close();bad(tx.error)};tx.onabort=()=>{db.close();bad(tx.error)};
    };
   }));
@@ -48,18 +48,45 @@ try{
   await page.getByRole('heading',{name:'試練の塔',exact:true}).waitFor();
   assert.equal(await page.locator('.adv-floors .adv-floor').count(),100);
   const waitImage=async(selector,file)=>page.waitForFunction(({selector,file})=>{const img=document.querySelector(selector);return !!img&&img.complete&&img.naturalWidth>0&&img.getAttribute('src').endsWith(file)},{selector,file});
-  for(const [floor,chapter] of [[11,'garden'],[20,'garden'],[21,'library'],[30,'library'],[31,'ruins'],[40,'ruins'],[41,'ice'],[50,'ice'],[51,'flame'],[60,'flame'],[61,'crystal'],[70,'crystal']]){
-   await page.getByRole('button',{name:floor+'階 '+(floor===70?'挑戦':'クリア済み'),exact:true}).click();
+  for(const [floor,chapter] of [[1,'castle'],[10,'castle'],[11,'garden'],[20,'garden'],[21,'library'],[30,'library'],[31,'ruins'],[40,'ruins'],[41,'ice'],[50,'ice'],[51,'flame'],[60,'flame'],[61,'crystal'],[70,'crystal'],[71,'thunder'],[80,'thunder'],[81,'sky'],[90,'sky'],[91,'star'],[100,'star']]){
+   await page.getByRole('button',{name:floor+'階 '+(floor===100?'挑戦':'クリア済み'),exact:true}).click();
    await page.getByRole('heading',{name:'試練の塔 '+floor+'階',exact:true}).waitFor();
-   await waitImage('img.adv-scene-bg','tower-'+chapter+'-hall.webp');
-   if(floor%10===0)await waitImage('img.adv-guardian','tower-'+chapter+'-guardian.webp');
+   const artPrefix=chapter==='castle'?'castle':'tower-'+chapter;
+   await waitImage('img.adv-scene-bg',artPrefix+'-hall.webp');
+   if(floor%10===0)await waitImage('img.adv-guardian',artPrefix+'-guardian.webp');
    else assert.equal(await page.locator('img.adv-guardian').count(),0);
-   page.once('dialog',d=>d.accept());
-   await page.getByRole('button',{name:'挑戦を終える'}).click();
-   await page.getByRole('heading',{name:'試練の塔',exact:true}).waitFor();
+   if(floor===100){
+    const readSave=()=>page.evaluate(()=>new Promise((ok,bad)=>{
+     const req=indexedDB.open('manabitane-kotoba-no-tatsujin-learning-v1',1);req.onerror=()=>bad(req.error);
+     req.onsuccess=()=>{const db=req.result,g=db.transaction('state','readonly').objectStore('state').get('learning');g.onerror=()=>{db.close();bad(g.error)};g.onsuccess=()=>{db.close();ok(g.result)}};
+    }));
+    for(let i=0;i<10;i++){
+     await page.getByText('第'+(i+1)+'問 / 10問',{exact:true}).waitFor();
+     await page.locator('.adv-feedback').waitFor({state:'hidden'});
+     const session=(await readSave()).adventure.active;assert.equal(session.cursor,i);
+     const q=session.questions[i];
+     if(q.mode==='choice')await page.locator('.adv-option').nth(q.options.findIndex(o=>o.id===q.answer)).click();
+     else if(q.mode==='input'){await page.locator('.adv-input input').fill(q.answer);await page.getByRole('button',{name:'答え合わせ'}).click()}
+     else {const used=new Set();for(const char of Array.from(q.answer)){const index=q.tiles.findIndex((t,j)=>t.char===char&&!used.has(j));assert(index>=0);used.add(index);await page.locator('.adv-tiles').nth(1).getByRole('button').nth(index).click()}await page.getByRole('button',{name:'答え合わせ'}).click()}
+     await page.locator('.adv-feedback-good').waitFor();
+     assert.equal((await readSave()).adventure.active.answers[i],q.answer);
+     await page.getByRole('button',{name:i===9?'結果を見る':'次の問題へ'}).click();
+    }
+    await page.getByRole('heading',{name:'ボス撃破！',exact:true}).waitFor();
+    const completed=await readSave();assert.equal(completed.adventure.floors['100'].cleared,true);assert.equal(completed.adventure.crystals,50);
+    await page.getByRole('button',{name:/次の階へ挑戦.*101F/}).click();
+    await page.getByRole('heading',{name:'無限の塔 101階',exact:true}).waitFor();
+    assert.equal((await readSave()).adventure.active.kind,'endless');
+    assert.equal((await readSave()).adventure.active.floor,101);
+    assert.equal(await page.locator('img.adv-guardian').count(),0,'endless must not reuse regular boss');
+   }else{
+    page.once('dialog',d=>d.accept());
+    await page.getByRole('button',{name:'挑戦を終える'}).click();
+    await page.getByRole('heading',{name:'試練の塔',exact:true}).waitFor();
+   }
   }
   assert.deepEqual(errors,[],'full-preview browser errors');await context.close();
-  console.log('Tower full preview: chapter arenas and 20/30/40/50/60/70F guardians passed at '+viewport.width+'x'+viewport.height);
+  console.log('Tower full preview: all ten chapter arenas and guardians, 100F clear and 101F unlock passed at '+viewport.width+'x'+viewport.height);
  }
 }finally{
  await browser?.close();
