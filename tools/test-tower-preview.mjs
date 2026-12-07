@@ -84,7 +84,36 @@ try{
     await page.getByRole('heading',{name:'無限の塔 101階',exact:true}).waitFor();
     assert.equal((await readSave()).adventure.active.kind,'endless');
     assert.equal((await readSave()).adventure.active.floor,101);
-    assert.equal(await page.locator('img.adv-guardian').count(),0,'endless must not reuse regular boss');
+    await waitImage('img.adv-scene-bg','tower-endless-hall.webp');
+    assert.equal(await page.locator('img.adv-guardian').count(),0,'normal endless floor has no boss image');
+    // Prepare the next ten-floor milestone without changing any production saves.
+    const milestone=await readSave();milestone.adventure.active=null;milestone.adventure.endlessBest=109;
+    await page.evaluate(data=>new Promise((ok,bad)=>{
+     const req=indexedDB.open('manabitane-kotoba-no-tatsujin-learning-v1',1);req.onerror=()=>bad(req.error);
+     req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readwrite');tx.objectStore('state').put(data,'learning');tx.oncomplete=()=>{db.close();ok()};tx.onerror=()=>{db.close();bad(tx.error)};tx.onabort=()=>{db.close();bad(tx.error)}};
+    }),milestone);
+    await page.reload();await page.getByRole('button',{name:/試練の塔.*攻略/}).click();
+    await page.getByRole('button',{name:'無限の塔に挑戦　110F',exact:true}).click();
+    await page.getByRole('heading',{name:'無限の塔 110階',exact:true}).waitFor();
+    await waitImage('img.adv-scene-bg','tower-endless-hall.webp');
+    await waitImage('img.adv-guardian','tower-endless-guardian.webp');
+    for(let i=0;i<10;i++){
+     await page.getByText('第'+(i+1)+'問 / 10問',{exact:true}).waitFor();
+     await page.locator('.adv-feedback').waitFor({state:'hidden'});
+     const session=(await readSave()).adventure.active;assert.equal(session.cursor,i);
+     const q=session.questions[i];
+     if(q.mode==='choice')await page.locator('.adv-option').nth(q.options.findIndex(o=>o.id===q.answer)).click();
+     else if(q.mode==='input'){await page.locator('.adv-input input').fill(q.answer);await page.getByRole('button',{name:'答え合わせ'}).click()}
+     else {const used=new Set();for(const char of Array.from(q.answer)){const index=q.tiles.findIndex((t,j)=>t.char===char&&!used.has(j));assert(index>=0);used.add(index);await page.locator('.adv-tiles').nth(1).getByRole('button').nth(index).click()}await page.getByRole('button',{name:'答え合わせ'}).click()}
+     await page.locator('.adv-feedback-good').waitFor();
+     await page.getByRole('button',{name:i===9?'結果を見る':'次の問題へ'}).click();
+    }
+    await page.getByRole('heading',{name:'110階の試練を突破！',exact:true}).waitFor();
+    await waitImage('.adv-victory[data-victory="endless"] img.adv-victory-guardian','tower-endless-guardian.webp');
+    const endlessCleared=await readSave();assert.equal(endlessCleared.adventure.endlessBest,110);assert.equal(endlessCleared.adventure.crystals,80);
+    await page.getByRole('button',{name:/次の階へ挑戦.*111F/}).click();
+    await page.getByRole('heading',{name:'無限の塔 111階',exact:true}).waitFor();
+    await waitImage('img.adv-scene-bg','tower-endless-hall.webp');
    }else{
     page.once('dialog',d=>d.accept());
     await page.getByRole('button',{name:'挑戦を終える'}).click();
@@ -92,7 +121,7 @@ try{
    }
   }
   assert.deepEqual(errors,[],'full-preview browser errors');await context.close();
-  console.log('Tower full preview: all ten chapter arenas and guardians, 100F clear and 101F unlock passed at '+viewport.width+'x'+viewport.height);
+  console.log('Tower full preview: all ten chapter arenas and guardians, 100F clear, 101F entry, 110F boss clear and 111F unlock passed at '+viewport.width+'x'+viewport.height);
  }
 }finally{
  await browser?.close();

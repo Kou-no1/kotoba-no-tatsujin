@@ -1,6 +1,6 @@
 {
   "name": "kotoba-no-tatsujin",
-  "version": "0.9.13",
+  "version": "0.9.14",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "node tools/validate-data.mjs && node tools/test-quiz.mjs && node tools/test-learning.mjs && node tools/test-ehon.mjs && node tools/test-adventure.mjs && node tools/test-adventure-art.mjs && node tools/test-music.mjs",
     "test:dist": "node tools/test-dist.mjs",
-    "test:browser": "node tools/test-browser.mjs && node tools/test-tower-preview.mjs",
+    "test:browser": "node tools/test-browser.mjs && node tools/test-tower-preview.mjs && node tools/test-offline.mjs",
     "art:import": "node tools/import-art.mjs",
     "art:import-adventure": "node tools/import-adventure-art.mjs"
   },

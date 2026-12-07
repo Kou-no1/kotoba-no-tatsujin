@@ -94,7 +94,13 @@ try{
   await page.getByRole('button',{name:'挑戦を終える'}).click();
   await page.getByRole('heading',{name:'試練の塔',exact:true}).waitFor();
   assert(await page.locator('.adv-endless-zone').getByText('公開準備中').isVisible());
-  assert.equal(await page.locator('.adv-tower-zone-art').count(),10);
+  for(const kind of ['hall','guardian']){
+   const file='tower-endless-'+kind+'.webp';
+   await page.waitForFunction(file=>{const img=document.querySelector('.adv-endless-art img[src$="'+file+'"]');return img instanceof HTMLImageElement&&img.complete&&img.naturalWidth>0},file);
+  }
+  assert.equal(await page.locator('.adv-endless-zone button').count(),0,'public build cannot start endless tower');
+  assert.equal(await page.locator('.adv-tower-zone-art[data-chapter]').count(),10);
+  assert.equal(await page.locator('.adv-endless-art').count(),1);
   for(const [i,chapter] of ['castle','garden','library','ruins','ice','flame','crystal','thunder','sky','star'].entries()){
    const prefix=chapter==='castle'?'castle':'tower-'+chapter;
    const preview=page.locator('.adv-tower-zone-art[data-chapter="'+(i+1)+'"]');
