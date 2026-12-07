@@ -222,5 +222,37 @@
     "sha256": "90e900b55f2153f00cc7218741b30c794646fac971765711bacf92813d456cc2",
     "gitBlob": "757105e0c1ddff2fd9535a0238c9f029e40091b5",
     "alt": "花の咲く角と大きな葉の翼を広げた最終進化の森の妖精。"
+  },
+  {
+    "id": "ice-egg",
+    "path": "adventure/ice-egg.webp",
+    "sha256": "d492fdca31468294cd3412063d8a5feae6b1ff3cee6a0f28ec202e15c361c9ac",
+    "gitBlob": "1c284ff4e2e97140a2e4539732bddbead3e282b5",
+    "bytes": 55812,
+    "alt": "金の星と青い氷晶がある氷の鳥のたまご。"
+  },
+  {
+    "id": "ice-hatchling",
+    "path": "adventure/ice-hatchling.webp",
+    "sha256": "e3f6400986b517f275781f4771d30ea82e39ca9079be0f48529c051f5ff9a9c3",
+    "gitBlob": "a619f80a5474fc212bd42fa87ab37a6c8a6d8b14",
+    "bytes": 46176,
+    "alt": "青い瞳と小さな氷の翼を持つ幼い氷の鳥。"
+  },
+  {
+    "id": "ice-young",
+    "path": "adventure/ice-young.webp",
+    "sha256": "9bb399af60074d9f55bb932ac4a5421682eb2f5da2d37e7423a83e1e36f7084d",
+    "gitBlob": "660630b3f11a6cd1e0eac7c0eb50d169f75f5c4b",
+    "bytes": 58480,
+    "alt": "結晶のような羽と長い尾を持つ成長した氷の鳥。"
+  },
+  {
+    "id": "ice-final",
+    "path": "adventure/ice-final.webp",
+    "sha256": "f04d5673784d15e786b87c877092ebf5434cb55ba9cfad8780d140635dbae730",
+    "gitBlob": "3831125c3dd2c6be480852fa6820918e3c1d7ff4",
+    "bytes": 78674,
+    "alt": "大きな氷晶の翼を広げた最終進化の氷の鳥。"
   }
 ]
