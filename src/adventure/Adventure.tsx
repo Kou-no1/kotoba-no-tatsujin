@@ -91,23 +91,25 @@ function QuestionPanel({q,answer,onAnswer,busy}:{q:Question;answer:string|undefi
  const built=tiles.map(id=>q.tiles?.find(t=>t.id===id)?.char||'').join('');
  const disabled=busy||answered;
  function submit(e:FormEvent){e.preventDefault();if(input.trim())onAnswer(input)}
- return <div className="adv-paper">
+ return <div className="adv-paper adv-question-panel" aria-labelledby="adv-question-heading">
   <div className="adv-kicker">{word?categories[word.category]:''} ・ {quizLabels[q.type]}</div>
-  <h2>{q.prompt}</h2>
-  {comic&&<div className="adv-comic-clues">{comic.panels.map(([caption],i)=>{const path=i<3?storyArt.comicPanels[comic.entryId+':'+i as keyof typeof storyArt.comicPanels]:word?.images[word.imageKind];return <article key={i}><small>手がかり {i+1}</small>{path&&(i<3||answered)&&<Art picture={{path,alt:caption}} className="adv-comic-art"/>}<p>{caption}</p></article>})}</div>}
+  <h2 id="adv-question-heading" tabIndex={-1}>{q.prompt}</h2>
+  {comic&&<div className="adv-comic-clues">{comic.panels.map(([caption],i)=>{const path=i<3?storyArt.comicPanels[comic.entryId+':'+i as keyof typeof storyArt.comicPanels]:word?.images[word.imageKind];return <article key={i}><small>手がかり {i+1}</small>{path&&(i<3||answered)?<Art picture={{path,alt:caption}} className="adv-comic-art"/>:<div className="adv-comic-placeholder" aria-label="答え合わせで絵がひらく">？</div>}<p>{caption}</p></article>})}</div>}
   {q.picture&&<Art key={q.picture.path} picture={q.picture} className="adv-question-art"/>}
   {q.display&&<p className="adv-question-text">{q.display}</p>}
   {q.mode==='choice'&&<div className={'adv-options '+(q.type==='word-image'?'adv-image-options':'')} role="group" aria-label="選択肢">
-    {q.options.map((o,i)=><button type="button" key={o.id} disabled={disabled} data-answered={answered?'yes':'no'} className={'adv-option '+(answered&&q.answer===o.id?'adv-correct':answered&&answer===o.id?'adv-wrong':'')} onClick={()=>onAnswer(o.id)}><span className="adv-option-number">{i+1}</span>{o.picture?<Art picture={o.picture} className="adv-option-art"/>:<span>{o.label}</span>}{answered&&q.answer===o.id&&<span aria-label="正解">○</span>}{answered&&answer===o.id&&!correct&&<span aria-label="不正解">×</span>}</button>)}
+    {q.options.map((o,i)=><button type="button" key={o.id} disabled={disabled} data-answered={answered?'yes':'no'} className={'adv-option '+(answered&&q.answer===o.id?'adv-correct':answered&&answer===o.id?'adv-wrong':'')} onClick={()=>onAnswer(o.id)}><span className="adv-option-number">{i+1}</span>{o.picture?<Art picture={o.picture} className="adv-option-art"/>:<span>{o.label}</span>}<span className="adv-answer-mark" aria-hidden="true">{answered&&q.answer===o.id?'○':answered&&answer===o.id&&!correct?'×':''}</span><span className="adv-sr-only">{answered&&q.answer===o.id?'正解':answered&&answer===o.id&&!correct?'不正解':''}</span></button>)}
   </div>}
   {q.mode==='order'&&<><div className="adv-tiles" aria-label="選んだ漢字">{Array.from({length:4},(_,i)=><button key={i} disabled={disabled||i>=tiles.length} onClick={()=>setTiles(t=>t.filter((_,j)=>j!==i))}>{answered?Array.from(answer)[i]||'□':Array.from(built)[i]||'□'}</button>)}</div><div className="adv-tiles" aria-label="並べる漢字">{q.tiles?.map(t=><button key={t.id} disabled={disabled||tiles.includes(t.id)} onClick={()=>setTiles(v=>[...v,t.id])}>{t.char}</button>)}</div><button className="adv-main-button" disabled={disabled||tiles.length!==4} onClick={()=>onAnswer(built)}>答え合わせ</button></>}
-  {q.mode==='input'&&<form onSubmit={submit} className="adv-input"><label>漢字を入力<input maxLength={12} value={answered?answer:input} onChange={e=>setInput(e.target.value)} disabled={disabled} autoComplete="off"/></label><button className="adv-main-button" disabled={disabled||!input.trim()}>答え合わせ</button></form>}
+  {q.mode==='input'&&<form onSubmit={submit} className="adv-input"><label>漢字を入力<input maxLength={12} lang="ja" value={answered?answer:input} onChange={e=>setInput(e.target.value)} disabled={disabled} autoComplete="off"/></label><button className="adv-main-button" disabled={disabled||!input.trim()}>答え合わせ</button></form>}
   {answered&&<div className={'adv-feedback '+(correct?'adv-feedback-good':'')} role="status"><strong>{correct?'正解！ ことばの魔法が発動！':'おぼえて次へ！'}</strong><p>答え：{q.answerText}</p>{word&&<p><ruby>{word.word}<rt>{word.reading}</rt></ruby>　{word.easyMeaning}</p>}{q.explanation!==word?.easyMeaning&&q.explanation!==word?.meaning&&<p>{q.explanation}</p>}</div>}
  </div>
 }
 export function Adventure(){
  const [state,setState]=useState<Learning|null>(null),[view,setView]=useState<View>('home'),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[filter,setFilter]=useState<'all'|'proverb'|'yoji'|'idiom'>('all'),[onlyOwned,setOnlyOwned]=useState(false),[selectedCard,setSelectedCard]=useState<string|null>(null);
  const pending=useRef(false),mounted=useRef(true);
+ const battleAnchor=useRef<HTMLDivElement>(null),resultAnchor=useRef<HTMLDivElement>(null);
+ const [battleSettings,setBattleSettings]=useState(false);
  const [sound,setSound]=useState(initialSound),[pulse,setPulse]=useState<Pulse|null>(null);
  const [lesson,setLesson]=useState(1),[lessonIndex,setLessonIndex]=useState(0);
  const [music,setMusic]=useState(()=>initialPreference(musicKey)),[haptics,setHaptics]=useState(()=>initialPreference(hapticsKey));
@@ -139,7 +141,21 @@ export function Adventure(){
  function toggleSound(){const value=!sound;if(value){prepareSound();effects.current?.play('correct')}setSound(value);try{localStorage.setItem(soundKey,value?'on':'off')}catch{/* optional setting */}}
 
  useEffect(()=>{mounted.current=true;loadLearning().then(s=>{if(mounted.current)setState(s)}).catch(()=>{if(mounted.current)setNotice('学習記録を読み込めませんでした。再読み込みしてください。')});return()=>{mounted.current=false}},[]);
- useEffect(()=>{window.scrollTo(0,0)},[view]);
+ useEffect(()=>{if(view!=='battle')window.scrollTo({top:0,behavior:'instant'});else setBattleSettings(false)},[view]);
+ // Scroll and focus only when entering a new question/result, not on answer feedback.
+ const activeId=selectedSession?.id,activeCursor=selectedSession?.cursor;
+ useEffect(()=>{
+  if(view!=='battle'||!selectedSession)return;
+  const atEnd=selectedSession.cursor===selectedSession.questions.length;
+  const frame=requestAnimationFrame(()=>{
+   const anchor=atEnd?resultAnchor.current:battleAnchor.current;
+   const heading=atEnd?anchor?.querySelector<HTMLElement>('h2'):anchor?.querySelector<HTMLElement>('#adv-question-heading');
+   heading?.focus({preventScroll:true});
+   // The battle scene remains visible above the question when space permits.
+   anchor?.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  return()=>cancelAnimationFrame(frame);
+ },[view,activeId,activeCursor]);
  async function change(fn:(old:Learning)=>Learning){
   if(pending.current)return false;pending.current=true;setBusy(true);setNotice('');
   try{const next=await updateLearning(fn);if(mounted.current)setState(next);return true}
@@ -155,7 +171,7 @@ export function Adventure(){
    const questions=caseId?detectiveQuestions(practiceBank,comics,caseId):stage!==undefined?worldQuestions(practiceBank,stage):floor===null?trainingQuestions(practiceBank,base,kind):floor>100?endlessQuestions(practiceBank,base,floor):floorQuestions(practiceBank,floor);
    if(!questions.length)throw Error('今は対象のことばがありません。ほかの修練を選んでね。');
    return startSession(base,{id,kind:caseId?'detective':stage!==undefined?'world':floor===null?'training':floor>100?'endless':'tower',floor,stage,caseId,questions,answers:[],cursor:0,startedAt},adventureAccess.floorLimit,adventureAccess.worldLimit,adventureAccess.hasAccess('detective.full'),adventureAccess.hasAccess('tower.endless'));
-  })){setPulse(null);setView('battle');window.scrollTo(0,0)}
+  })){setPulse(null);setView('battle')}
  }
  async function respond(session:AdventureSession,value:string){
   if(pending.current)return;
@@ -195,10 +211,11 @@ export function Adventure(){
  const reward=active?sessionReward(save,active):null;
  const evolution=pendingEvolution(state,practiceBank,fullSpirits),victory=active?towerVictory(save,active):null;
  const showEvolution=!!evolution&&(view==='home'||view==='spirits'||(view==='battle'&&isResult));
- return <section className="adventure" data-frame={frame.id} aria-label="ことばの大冒険">
+ return <section className="adventure" data-frame={frame.id} data-view={view} data-phase={view==='battle'&&active?(isResult?'result':'question'):undefined} aria-label="ことばの大冒険">
   <header className="adv-header"><div><p className="adv-kicker">まなびたね ・ ADVENTURE</p><h1>{view==='home'?'ことば遊び':view==='tower'?'試練の塔':view==='battle'?(current?(current.endless?'無限の塔 ':'試練の塔 ')+current.floor+'階':currentWorld?'冒険の大地 ステージ'+currentWorld.number:currentCase?currentCase.name:'ことばの修練'):view==='training'?'修練場':view==='collection'?'記憶の図書館':view==='world'?'冒険の大地':view==='lesson'?'ことばを見つけよう':view==='spirits'?'精霊の森':view==='detective'?'探偵ギルド':view==='wardrobe'?'装飾工房':view==='profile'?'冒険者プロフィール':'ことば遊び'}</h1></div>{view!=='home'&&<button className="adv-sub-button" disabled={busy} onClick={()=>go('home')}>冒険ホーム</button>}</header>
   {notice&&<p role="alert" className="adv-notice">{notice}</p>}
-  <div className="adv-settings-line adv-media-settings" aria-label="音と振動の設定" data-music-track={music&&track?track:'off'}>
+  {view==='battle'&&!isResult&&<button type="button" className="adv-sub-button adv-battle-settings-toggle" aria-expanded={battleSettings} aria-controls="adv-media-settings" onClick={()=>setBattleSettings(v=>!v)}>音と振動の設定 {battleSettings?'−':'＋'}</button>}
+  <div id="adv-media-settings" className="adv-settings-line adv-media-settings" hidden={view==='battle'&&!isResult&&!battleSettings} aria-label="音と振動の設定" data-music-track={music&&track?track:'off'}>
    <button className="adv-sub-button adv-sound" aria-pressed={sound} onClick={toggleSound}>効果音 {sound?'ON':'OFF'}</button>
    <button className="adv-sub-button" aria-pressed={music} onClick={toggleMusic}>BGM {music?'ON':'OFF'}</button>
    <button className="adv-sub-button" aria-pressed={haptics&&supportsHaptics()} disabled={!supportsHaptics()} onClick={toggleHaptics}>{supportsHaptics()?'振動 '+(haptics?'ON':'OFF'):'振動 非対応'}</button>
@@ -316,7 +333,7 @@ export function Adventure(){
    </>}
   </>}
   {view==='battle'&&(!active?<button className="adv-main-button" onClick={()=>go('tower')}>塔へ戻る</button>:isResult?<>
-   <div className={'adv-result '+(pass?'adv-result-clear':'')}><p className="adv-kicker">{current?.boss?'BOSS RESULT':'QUEST RESULT'}</p><h2>{pass?(current?.boss?'ボス撃破！':'クリア！'):'もう少し！'}</h2><div className="adv-stars" aria-label={score(active)+'問正解'}>{score(active)===active.questions.length?'★★★':pass?'★★☆':'★☆☆'}</div><p>{score(active)} / {active.questions.length} 問 正解</p><p>{current?(pass?'学習の力で塔を進んだね！':'間違えたことばを修練場で練習しよう。'):currentWorld?(pass?'新しいことばを覚えて、世界が広がったね！':'もう一度学んで挑戦しよう。'):'学習記録に反映したよ。'}</p>
+   <div ref={resultAnchor} className={'adv-result '+(pass?'adv-result-clear':'')}><p className="adv-kicker">{current?.boss?'BOSS RESULT':'QUEST RESULT'}</p><h2 tabIndex={-1}>{pass?(current?.boss?'ボス撃破！':'クリア！'):'もう少し！'}</h2><div className="adv-stars" aria-label={score(active)+'問正解'}>{score(active)===active.questions.length?'★★★':pass?'★★☆':'★☆☆'}</div><p>{score(active)} / {active.questions.length} 問 正解</p><p>{current?(pass?'学習の力で塔を進んだね！':'間違えたことばを修練場で練習しよう。'):currentWorld?(pass?'新しいことばを覚えて、世界が広がったね！':'もう一度学んで挑戦しよう。'):'学習記録に反映したよ。'}</p>
     {reward&&reward.xp!==null&&<div className="adv-reward-panel">{(reward.crystals||0)>0&&<Art picture={adventureArt.chest} className="adv-chest"/>}<div className="adv-reward-stats"><span>獲得EXP <b>＋{reward.xp}</b></span>{reward.crystals!==null&&<span>ことばの結晶 <b>＋{reward.crystals}</b></span>}</div>{reward.gainedLevels>0&&<strong className="adv-level-up">LEVEL UP！　Lv.{reward.level}</strong>}<small>{(reward.crystals||0)>0?'初回クリアの宝箱を獲得！':'報酬・学習記録は保存済みだよ。'}</small></div>}
    </div>
    {victory&&<VictoryCelebration key={active.id} victory={victory} known={owned} level={level}/>}
@@ -331,10 +348,12 @@ export function Adventure(){
    {!pass&&<button className="adv-sub-button" disabled={busy} onClick={async()=>{if(await change(s=>closeSession(s,active.id)))go('training')}}>苦手特訓へ</button>}
    {active.answers.some((v,i)=>!isCorrect(active.questions[i],v))&&<div className="adv-paper"><h3>復習することば</h3>{active.questions.filter((q,i)=>!isCorrect(q,active.answers[i])).map(q=><p key={q.id}>{byId.get(q.entryId)?.word}：{q.explanation}</p>)}</div>}
   </>:<>
+   <div className="adv-battle-question-stack" ref={battleAnchor}>
    <BattleScene session={active} spec={current} pulse={pulse}/>
    {pulse?.key===active.id+':'+active.cursor&&pulse.levelUp&&<p className="adv-level-flash" role="status">レベルアップ！ Lv.{pulse.level}</p>}
    <QuestionPanel key={active.id+':'+active.cursor} q={active.questions[active.cursor]} answer={active.answers[active.cursor]} busy={busy} onAnswer={v=>{void respond(active,v)}}/>
-   {active.answers.length>active.cursor&&<button className="adv-main-button" disabled={busy} onClick={()=>void change(s=>advanceSession(s,active.id,active.cursor))}>{active.cursor+1===active.questions.length?'結果を見る':'次の問題へ'}</button>}
+   {active.answers.length>active.cursor&&<div className="adv-next-action"><button className="adv-main-button" disabled={busy} onClick={()=>void change(s=>advanceSession(s,active.id,active.cursor))}>{active.cursor+1===active.questions.length?'結果を見る':'次の問題へ'}</button><small>回答は保存済み</small></div>}
+   </div>
    <div className="adv-controls"><button className="adv-sub-button" disabled={busy} onClick={()=>go('home')}>途中で休む（保存済み）</button><button className="adv-sub-button" disabled={busy} onClick={async()=>{if(window.confirm('この挑戦を終了しますか？答えたことばの学習記録は残ります。')&&await change(s=>closeSession(s,active.id,true)))go(resultView)}}>挑戦を終える</button></div>
   </>)}
   {view==='classic'&&<div className="adv-classic"><Games/></div>}
