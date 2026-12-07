@@ -62,6 +62,31 @@ try{
  assert.equal(core.trainingQuestions(bank,learn.emptyLearning(),'wrong',rng).length,0);
  const wrong=core.trainingQuestions(bank,failed,'wrong',rng);
  assert(wrong.length>0&&wrong.every(q=>failed.words[q.entryId]&&!failed.words[q.entryId].lastCorrect));
+ // Targeted result review: do not include correctly answered words or alter tower rewards.
+ let result=core.startSession(learn.emptyLearning(),make(1),10);
+ const resultId=result.adventure.active.id,firstQuestions=result.adventure.active.questions;
+ assert.equal(core.missedReviewQuestions(bank,result.adventure.active,rng).length,0,'no unfinished result review');
+ for(let i=0;i<firstQuestions.length;i++){
+  const q=firstQuestions[i],answer=i===0?q.options.find(o=>o.id!==q.answer).id:q.answer;
+  result=core.answerSession(result,resultId,i,answer,at);
+  result=core.advanceSession(result,resultId,i);
+ }
+ assert.equal(core.highestFloor(result.adventure),1,'review available even after a clear');
+ const review=core.missedReviewQuestions(bank,result.adventure.active,rng);
+ assert.equal(review.length,1);assert.equal(review[0].entryId,firstQuestions[0].entryId);
+ assert.notEqual(review[0].type,firstQuestions[0].type);
+ const duplicateResult={...result.adventure.active,questions:[firstQuestions[0],firstQuestions[0]],answers:Array(2).fill(firstQuestions[0].options.find(o=>o.id!==firstQuestions[0].answer).id),cursor:2};
+ assert.equal(core.missedReviewQuestions(bank,duplicateResult,rng).length,1,'deduplicate missed words');
+ const allCorrect={...result.adventure.active,answers:firstQuestions.map(q=>q.answer)};
+ assert.equal(core.missedReviewQuestions(bank,allCorrect,rng).length,0);
+ const firstCrystals=result.adventure.crystals;
+ result=core.startSession(core.closeSession(result,resultId),{id:'review-result',kind:'training',floor:null,questions:review,answers:[],cursor:0,startedAt:at},10);
+ result=core.answerSession(result,'review-result',0,review[0].answer,at);
+ result=core.advanceSession(result,'review-result',0);
+ assert(learn.validLearning(JSON.parse(JSON.stringify(result))));
+ assert.equal(result.adventure.crystals,firstCrystals,'no extra floor clear reward');
+ assert.equal(core.highestFloor(result.adventure),1);
+ assert.equal(result.words[review[0].entryId].lastCorrect,true);
  const invalid=JSON.parse(JSON.stringify(state));invalid.adventure.xp=-1;assert(!learn.validLearning(invalid));
  const active=core.startSession(learn.emptyLearning(),make(1),10);
  const oldSession=JSON.parse(JSON.stringify(active));delete oldSession.adventure.active.startXp;delete oldSession.adventure.active.startCrystals;assert(learn.validLearning(oldSession));assert.equal(core.sessionReward(oldSession.adventure,oldSession.adventure.active).xp,null);
