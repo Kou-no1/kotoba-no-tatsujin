@@ -350,5 +350,53 @@
     "sha256": "b508f09bcdf3afed9f479668b94217b57ad4c8a404b0eb1145c5b3f78772c3f0",
     "gitBlob": "833c7c7c97843db66bdd4ef39016e11ade229530",
     "alt": "青紫の水晶と連なるアーチ、星の床がある水晶の迷宮。"
+  },
+  {
+    "id": "tower-thunder-guardian",
+    "path": "adventure/tower-thunder-guardian.webp",
+    "bytes": 82726,
+    "sha256": "1988e24bbe60bb125ab6bfe2f13247494de84b249309a77a8f49741db808ee3b",
+    "gitBlob": "25397eaa354a8a88633ef57dae5985ee61db6a3a",
+    "alt": "紫の水晶と稲妻、金の星の鎧をまとった雷の巨人。"
+  },
+  {
+    "id": "tower-sky-guardian",
+    "path": "adventure/tower-sky-guardian.webp",
+    "bytes": 75700,
+    "sha256": "53b458be5ac806f2a29bf1e3ab89f1e166d7c3798861beae7ea643cf0046a6fb",
+    "gitBlob": "14a6078c3bcbec70a3c70622bc080d0523dbbe51",
+    "alt": "白い翼と青金の鎧、星の盾を持つ天空の騎士。"
+  },
+  {
+    "id": "tower-star-guardian",
+    "path": "adventure/tower-star-guardian.webp",
+    "bytes": 90990,
+    "sha256": "7bbbc576e3329d0793776daaaf678bc79b44cd5f7ace5b1901b016981be16f93",
+    "gitBlob": "c81b0604db7bff582a9c658ff9b3e6ea83699e29",
+    "alt": "星空のような大きな翼と金の角を持つ星界の守護竜。"
+  },
+  {
+    "id": "tower-thunder-hall",
+    "path": "adventure/tower-thunder-hall.webp",
+    "bytes": 97366,
+    "sha256": "66972dd94914833837b010735103b9dc0535b81dd7930e68c933a6f2c389be92",
+    "gitBlob": "849a29528cc0d397cfeadbd8c0fc4f5e8f77dd14",
+    "alt": "紫の水晶と稲妻が輝く雷鳴の回廊。"
+  },
+  {
+    "id": "tower-sky-hall",
+    "path": "adventure/tower-sky-hall.webp",
+    "bytes": 84312,
+    "sha256": "602a9837933bdf5e4094cfd3c3a3b95e734f3eb662594b6d67d18aa9bd20154a",
+    "gitBlob": "c8d9dd0f78eca70aad63f8df5ea413b53b5925c6",
+    "alt": "雲海と浮かぶ城を望む白と金の天空の城。"
+  },
+  {
+    "id": "tower-star-hall",
+    "path": "adventure/tower-star-hall.webp",
+    "bytes": 110984,
+    "sha256": "45e74c115ad51d23d106e283b92c90aeb248145663f8a4c72a41c99e080ba94e",
+    "gitBlob": "82660c8c92fa44b86d9dd7271659cf07f53d9a1d",
+    "alt": "星空、銀河、光の水晶に囲まれた星界の神殿。"
   }
 ]
