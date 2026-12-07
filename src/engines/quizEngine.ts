@@ -10,7 +10,7 @@ export type PracticeCard={
   wrongFill:string[];
   distractors:string[];
   image:boolean;
-  usage?:{wrong:string;explanation:string};
+  usage?:{wrong:string;explanation:string;correct?:string};
 };
 export type QuizSettings={
   category:Category|'all';
@@ -217,8 +217,8 @@ export function buildQuestion(bank:Bank,entry:Entry,card:PracticeCard,type:QuizT
       break;
     case 'usage':
       if(!card.usage)return null;
-      q.prompt='正しい使い方・説明はどちら？';q.display=entry.word;q.answer='usage-correct';q.answerText=entry.example;q.explanation=card.usage.explanation;
-      q.options=shuffle([{id:'usage-correct',label:entry.example},{id:'usage-wrong',label:card.usage.wrong}],rng);
+      q.prompt='図鑑の意味に合う使い方・説明はどちら？';q.display=entry.word;q.answer='usage-correct';q.answerText=card.usage.correct||entry.example;q.explanation=card.usage.explanation;
+      q.options=shuffle([{id:'usage-correct',label:q.answerText},{id:'usage-wrong',label:card.usage.wrong}],rng);
       break;
     case 'relation':{
       const similar=shuffle(validRelationAnswers(bank,entry,card),rng)[0];

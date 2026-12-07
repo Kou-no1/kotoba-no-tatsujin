@@ -12,7 +12,7 @@ const index=new Map(entries.map(e=>[e.id,e]));
 assert.equal(cards.length,221);
 assert.equal(new Set(cards.map(c=>c.entryId)).size,221);
 assert.equal(cards.filter(c=>c.image).length,57);
-assert.equal(cards.filter(c=>c.usage).length,18);
+assert.equal(cards.filter(c=>c.usage).length,221);
 for(const c of cards){
  const e=index.get(c.entryId);assert(e);
  assert(c.context&&c.blank,'every word needs a scene and blank '+e.id);
@@ -24,7 +24,10 @@ for(const c of cards){
  assert(c.distractors.length>=3);
  for(const id of c.distractors){const other=index.get(id);assert(other&&id!==c.entryId&&other.category===e.category);assert(!e.synonyms.includes(other.word)&&!other.synonyms.includes(e.word));}
  assert.equal(e.reviewStatus,'draft');
- if(c.usage){assert(c.usage.wrong.includes(e.word));assert(c.usage.explanation);}
+ assert(c.usage&&c.usage.wrong.includes(e.word)&&c.usage.explanation.trim(),'usage missing '+e.id);
+ const correctExample=c.usage.correct||e.example;
+ assert(correctExample.trim());assert.notEqual(correctExample.normalize('NFKC'),c.usage.wrong.normalize('NFKC'),'duplicate usage '+e.id);
+ if(c.usage.correct){const ending='この場面・考え方に「'+e.word+'」を使う。';assert(c.usage.correct.endsWith(ending)&&c.usage.wrong.endsWith(ending),'matched option format '+e.id);assert(c.usage.explanation.includes('正しい例文：'));}
 }
 let seed=42;
 const rng=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
@@ -41,6 +44,7 @@ for(const category of ['all','proverb','yoji','idiom'])for(const level of ['all'
   const e=index.get(q.entryId);
   assert(category==='all'||e.category===category);assert(level==='all'||e.level===level);
   assert(mode==='mixed'||mode===q.type);assert(q.prompt&&q.explanation&&q.answerText);
+  if(q.type==='usage'){const u=cards.find(c=>c.entryId===e.id).usage;assert.equal(q.options.find(o=>o.id===q.answer).label,u.correct||e.example);assert.equal(q.options.find(o=>o.id!==q.answer).label,u.wrong);assert.equal(q.explanation,u.explanation);}
   if(q.type==='fill'||q.type==='writing')assert(q.prompt.includes(e.easyMeaning),'meaning clue '+e.id);
   assert(isCorrect(q,q.answer));assert(!isCorrect(q,'___wrong___'));
   if(q.mode==='choice'){
@@ -68,7 +72,7 @@ for(const category of ['all','proverb','yoji','idiom'])for(const level of ['all'
  sessions++;
 }
 assert.equal(counts.mixed,221);assert.equal(counts['image-word'],57);assert.equal(counts['word-image'],57);
-assert.equal(counts.order,70);assert.equal(counts.writing,70);assert.equal(counts.usage,18);
+assert.equal(counts.order,70);assert.equal(counts.writing,70);assert.equal(counts.usage,221);
 assert.equal(counts.context,221);assert.equal(counts.fill,221);assert.equal(counts['meaning-word'],221);assert.equal(counts['word-meaning'],221);assert.equal(counts.reading,221);assert(counts.relation>=7);
 const one=buildSession(bank,{category:'all',level:'all',mode:'mixed',count:20},['idiom-0001'],rng);
 assert.equal(one.length,1);assert.equal(one[0].entryId,'idiom-0001');
