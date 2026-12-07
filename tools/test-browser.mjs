@@ -35,6 +35,16 @@ try{
   }
   await page.goto(base+'#/games');
   await page.locator('.adv-hero img').waitFor();
+  assert.equal(await page.getByRole('button',{name:'BGM OFF',exact:true}).getAttribute('aria-pressed'),'false');
+  await page.getByRole('button',{name:'BGM OFF',exact:true}).click();
+  assert.equal(await page.locator('.adv-media-settings').getAttribute('data-music-track'),'home');
+  await page.getByRole('button',{name:/冒険者プロフィール/}).click();
+  await page.getByRole('heading',{name:'冒険者プロフィール',exact:true}).waitFor();
+  assert.equal(await page.locator('.adv-medal').count(),15);
+  assert.equal(await page.locator('.adv-medal[data-earned="yes"]').count(),0);
+  await page.getByRole('button',{name:'冒険ホーム'}).click();
+  await page.getByRole('button',{name:'BGM ON',exact:true}).click();
+  assert.equal(await page.locator('.adv-media-settings').getAttribute('data-music-track'),'off');
   assert(await page.locator('.adv-hero img').evaluate(img=>img.complete&&img.naturalWidth>0));
   const readActive=()=>page.evaluate(()=>new Promise((resolve,reject)=>{
    const req=indexedDB.open('manabitane-kotoba-no-tatsujin-learning-v1',1);
@@ -203,6 +213,11 @@ try{
   assert.equal((await readWorld()).adventure.detectiveCases.comic.cleared,true);
   await worldPage.getByRole('button',{name:'探偵ギルドへ戻る'}).click();
   await worldPage.getByRole('heading',{name:'探偵ギルド'}).waitFor();
+  await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
+  await worldPage.getByRole('button',{name:/冒険者プロフィール/}).click();
+  await worldPage.getByRole('heading',{name:'冒険者プロフィール',exact:true}).waitFor();
+  assert.equal(await worldPage.locator('.adv-medal[data-earned="yes"]').filter({hasText:'ことば探偵'}).count(),1);
+  assert.equal(await worldPage.locator('.adv-medal[data-earned="yes"]').filter({hasText:'最初のことば'}).count(),1);
   assert.deepEqual(worldErrors,[]);
   await worldContext.close();
   await page.goto(base+'#/quiz');

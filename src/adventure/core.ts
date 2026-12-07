@@ -751,3 +751,34 @@ export function towerVictory(save:AdventureSave,session:AdventureSession){
  const crystals=sessionReward(save,session).crystals;
  return {floor:spec.floor,boss:spec.zone.boss,final:spec.floor===100,endless:spec.endless,firstClear:crystals===null?null:crystals>0};
 }
+
+// All achievements are derived from the existing save, never a new reward currency.
+// Count lifetime discovery and successful multi-day practice, not transient streaks.
+export function adventureProfile(state:Learning,bank:Bank,full=false){
+ const save=adventure(state),known=bank.entries.filter(e=>!!state.words[e.id]?.correct);
+ const reviewed=known.filter(e=>state.words[e.id].days.length>=2).length;
+ const masteredCount=known.filter(e=>mastered(state.words[e.id])).length;
+ const highest=highestFloor(save),world=worldCleared(save),endless=highest===100?endlessBest(save):0;
+ const cases=detectiveCasesList.filter(c=>save.detectiveCases?.[c.id]?.cleared).length;
+ const companion=equippedSpirit(state,bank,full);
+ const evolved=spirits.filter(s=>{const p=spiritProgress(state,bank,s.id,full);return p.unlocked&&p.stage===3}).length;
+ const categories=(['proverb','yoji','idiom'] as const).map(id=>({id,total:bank.entries.filter(e=>e.category===id).length,known:known.filter(e=>e.category===id).length}));
+ const medals=[
+  {id:'first-word',name:'最初のことば',mark:'✦',value:known.length,target:1,unit:'語'},
+  {id:'word-25',name:'ことばの旅人',mark:'書',value:known.length,target:25,unit:'語'},
+  {id:'word-100',name:'知恵の収集家',mark:'冊',value:known.length,target:100,unit:'語'},
+  {id:'all-words',name:'図書館の達人',mark:'冠',value:known.length,target:bank.entries.length,unit:'語'},
+  {id:'review-5',name:'復習の名人',mark:'日',value:reviewed,target:5,unit:'語'},
+  {id:'review-25',name:'記憶の賢者',mark:'知',value:reviewed,target:25,unit:'語'},
+  {id:'tower-10',name:'城の守護者',mark:'城',value:highest,target:10,unit:'階'},
+  {id:'tower-50',name:'塔の探求者',mark:'氷',value:highest,target:50,unit:'階'},
+  {id:'tower-100',name:'星界の英雄',mark:'星',value:highest,target:100,unit:'階'},
+  {id:'world-6',name:'草原の冒険者',mark:'草',value:world,target:6,unit:'面'},
+  {id:'world-36',name:'世界の探検家',mark:'地',value:world,target:36,unit:'面'},
+  {id:'detective',name:'ことば探偵',mark:'謎',value:save.detectiveCases?.comic?.cleared?1:0,target:1,unit:'事件簿'},
+  {id:'spirit-final',name:'精霊の親友',mark:'竜',value:evolved,target:1,unit:'体'},
+  {id:'frame',name:'装飾の職人',mark:'飾',value:save.ownedFrames?.length||0,target:1,unit:'個'},
+  {id:'endless-110',name:'星巡りの勇者',mark:'∞',value:endless,target:110,unit:'階'}
+ ].map(m=>({...m,earned:m.value>=m.target}));
+ return {known:known.length,mastered:masteredCount,reviewed,highest,world,endless,cases,companion,categories,medals,earned:medals.filter(m=>m.earned).length,sessions:state.sessions};
+}

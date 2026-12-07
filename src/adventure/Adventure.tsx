@@ -8,7 +8,7 @@ import {dueIds,wrongIds,mastered,ENDLESS_MAX_FLOOR} from '../engines/learning';
 import type {Learning,AdventureSession,DetectiveId} from '../engines/learning';
 import {downloadLearning,loadLearning,updateLearning} from '../storage/learningStore';
 import {Games} from '../features/games/Games';
-import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit,detectiveCase,detectiveCasesList,detectiveQuestions,endlessBest,endlessQuestions,frames,frameOwned,currentFrame,unlockFrame,equipFrame,adventurerTitle,pendingEvolution,acknowledgeEvolution,towerVictory} from './core';
+import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit,detectiveCase,detectiveCasesList,detectiveQuestions,endlessBest,endlessQuestions,frames,frameOwned,currentFrame,unlockFrame,equipFrame,adventurerTitle,pendingEvolution,acknowledgeEvolution,towerVictory,adventureProfile} from './core';
 import type {TrainingKind} from './core';
 import {adventureAccess} from './access';
 import {adventureArt,spiritArt,completeSpiritArt,optionalArt,worldArt,towerArtForFloor} from './art';
@@ -16,12 +16,19 @@ import comics from '../data/comics.json';
 import storyArt from '../data/art.json';
 import {createWebEffects} from '../platform/effects';
 import type {EffectsPort} from '../platform/effects';
+import {createWebMusic,musicFor} from '../platform/music';
+import type {MusicPort} from '../platform/music';
+import {supportsHaptics,playHaptic,stopHaptics} from '../platform/haptics';
 import './adventure.css';
 
-type View='home'|'tower'|'battle'|'training'|'collection'|'classic'|'world'|'lesson'|'spirits'|'detective'|'wardrobe';
+type View='home'|'tower'|'battle'|'training'|'collection'|'classic'|'world'|'lesson'|'spirits'|'detective'|'wardrobe'|'profile';
 const byId=new Map(entries.map(e=>[e.id,e]));
 const soundKey='manabitane:kotoba-no-tatsujin:adventure-sound';
 function initialSound(){try{return localStorage.getItem(soundKey)==='on'}catch{return false}}
+const musicKey='manabitane:kotoba-no-tatsujin:adventure-music';
+const hapticsKey='manabitane:kotoba-no-tatsujin:adventure-haptics';
+function initialPreference(key:string){try{return localStorage.getItem(key)==='on'}catch{return false}}
+function savePreference(key:string,value:boolean){try{localStorage.setItem(key,value?'on':'off')}catch{/* optional */}}
 type Pulse={key:string;correct:boolean;xp:number;level:number;levelUp:boolean};
 function BattleScene({session,spec,pulse}:{session:AdventureSession;spec:ReturnType<typeof floorSpec>|null;pulse:Pulse|null}){
  const world=session.kind==='world'&&session.stage?worldRegions[worldStage(session.stage).region]:null;
@@ -103,7 +110,30 @@ export function Adventure(){
  const pending=useRef(false),mounted=useRef(true);
  const [sound,setSound]=useState(initialSound),[pulse,setPulse]=useState<Pulse|null>(null);
  const [lesson,setLesson]=useState(1),[lessonIndex,setLessonIndex]=useState(0);
- const effects=useRef<EffectsPort|null>(null);
+ const [music,setMusic]=useState(()=>initialPreference(musicKey)),[haptics,setHaptics]=useState(()=>initialPreference(hapticsKey));
+ const effects=useRef<EffectsPort|null>(null),musicPort=useRef<MusicPort|null>(null);
+ const selectedSession=state?.adventure?.active;
+ const finalClear=!!selectedSession&&selectedSession.kind==='tower'&&selectedSession.floor===100&&selectedSession.cursor===selectedSession.questions.length&&score(selectedSession)>=8;
+ const track=musicFor(view,selectedSession,finalClear);
+ useEffect(()=>{
+  if(!music){musicPort.current?.dispose();musicPort.current=null;return}
+  if(!musicPort.current)musicPort.current=createWebMusic();
+  musicPort.current.setTrack(track);
+ },[music,track]);
+ useEffect(()=>{
+  if(!music)return;
+  const prepare=()=>musicPort.current?.prepare();
+  document.addEventListener('pointerdown',prepare);document.addEventListener('keydown',prepare);
+  return()=>{document.removeEventListener('pointerdown',prepare);document.removeEventListener('keydown',prepare)};
+ },[music]);
+ useEffect(()=>()=>{musicPort.current?.dispose();musicPort.current=null;stopHaptics()},[]);
+ function toggleMusic(){
+  const value=!music;
+  if(value){if(!musicPort.current)musicPort.current=createWebMusic();musicPort.current.setTrack(track);musicPort.current.prepare()}
+  else{musicPort.current?.dispose();musicPort.current=null}
+  setMusic(value);savePreference(musicKey,value);
+ }
+ function toggleHaptics(){if(!supportsHaptics())return;const value=!haptics;setHaptics(value);savePreference(hapticsKey,value);if(value)playHaptic('correct');else stopHaptics()}
  useEffect(()=>()=>effects.current?.dispose(),[]);
  function prepareSound(){if(!effects.current)effects.current=createWebEffects();effects.current.prepare()}
  function toggleSound(){const value=!sound;if(value){prepareSound();effects.current?.play('correct')}setSound(value);try{localStorage.setItem(soundKey,value?'on':'off')}catch{/* optional setting */}}
@@ -145,7 +175,7 @@ export function Adventure(){
    }
    return next;
   });
-  if(ok&&earned){const event=earned as Pulse;setPulse(event);if(sound)effects.current?.play(bossCleared?'victory':evolved?'evolve':event.levelUp?'level':complete&&event.correct?'clear':event.correct?'correct':'retry')}
+  if(ok&&earned){const event=earned as Pulse;setPulse(event);if(sound)effects.current?.play(bossCleared?'victory':evolved?'evolve':event.levelUp?'level':complete&&event.correct?'clear':event.correct?'correct':'retry');if(haptics&&(event.correct||bossCleared))playHaptic(bossCleared?'victory':evolved?'evolve':complete?'clear':'correct')}
  }
 
  if(!state)return <section className="adventure"><h1>ことば遊び</h1><p role="status">{notice||'冒険の記録を読み込んでいます…'}</p>{notice&&<button onClick={()=>location.reload()}>再読み込み</button>}</section>;
@@ -166,18 +196,35 @@ export function Adventure(){
  const evolution=pendingEvolution(state,practiceBank,fullSpirits),victory=active?towerVictory(save,active):null;
  const showEvolution=!!evolution&&(view==='home'||view==='spirits'||(view==='battle'&&isResult));
  return <section className="adventure" data-frame={frame.id} aria-label="ことばの大冒険">
-  <header className="adv-header"><div><p className="adv-kicker">まなびたね ・ ADVENTURE</p><h1>{view==='home'?'ことば遊び':view==='tower'?'試練の塔':view==='battle'?(current?(current.endless?'無限の塔 ':'試練の塔 ')+current.floor+'階':currentWorld?'冒険の大地 ステージ'+currentWorld.number:currentCase?currentCase.name:'ことばの修練'):view==='training'?'修練場':view==='collection'?'記憶の図書館':view==='world'?'冒険の大地':view==='lesson'?'ことばを見つけよう':view==='spirits'?'精霊の森':view==='detective'?'探偵ギルド':view==='wardrobe'?'装飾工房':'ことば遊び'}</h1></div>{view!=='home'&&<button className="adv-sub-button" disabled={busy} onClick={()=>go('home')}>冒険ホーム</button>}</header>
+  <header className="adv-header"><div><p className="adv-kicker">まなびたね ・ ADVENTURE</p><h1>{view==='home'?'ことば遊び':view==='tower'?'試練の塔':view==='battle'?(current?(current.endless?'無限の塔 ':'試練の塔 ')+current.floor+'階':currentWorld?'冒険の大地 ステージ'+currentWorld.number:currentCase?currentCase.name:'ことばの修練'):view==='training'?'修練場':view==='collection'?'記憶の図書館':view==='world'?'冒険の大地':view==='lesson'?'ことばを見つけよう':view==='spirits'?'精霊の森':view==='detective'?'探偵ギルド':view==='wardrobe'?'装飾工房':view==='profile'?'冒険者プロフィール':'ことば遊び'}</h1></div>{view!=='home'&&<button className="adv-sub-button" disabled={busy} onClick={()=>go('home')}>冒険ホーム</button>}</header>
   {notice&&<p role="alert" className="adv-notice">{notice}</p>}
-  {view==='home'||view==='battle'?<div className="adv-settings-line"><button className="adv-sub-button adv-sound" aria-pressed={sound} onClick={toggleSound}>効果音 {sound?'ON':'OFF'}</button><small>音はいつでも切り替えられるよ</small></div>:null}
+  <div className="adv-settings-line adv-media-settings" aria-label="音と振動の設定" data-music-track={music&&track?track:'off'}>
+   <button className="adv-sub-button adv-sound" aria-pressed={sound} onClick={toggleSound}>効果音 {sound?'ON':'OFF'}</button>
+   <button className="adv-sub-button" aria-pressed={music} onClick={toggleMusic}>BGM {music?'ON':'OFF'}</button>
+   <button className="adv-sub-button" aria-pressed={haptics&&supportsHaptics()} disabled={!supportsHaptics()} onClick={toggleHaptics}>{supportsHaptics()?'振動 '+(haptics?'ON':'OFF'):'振動 非対応'}</button>
+   <small>音と振動は別々に切り替えられるよ。BGMは操作後に再生されます。</small>
+  </div>
   <div className="adv-profile"><div className="adv-profile-symbol" aria-hidden="true">詞</div><div className="adv-level"><strong>Lv.{level}　{title}</strong><progress max={1} value={levelProgress} aria-label="レベル経験値"/><small>{save.xp.toLocaleString()} EXP</small></div><div className="adv-crystals"><strong>◆ {save.crystals}</strong><small>結晶</small></div></div>
   {showEvolution&&evolution&&<EvolutionCelebration key={evolution.id+':'+evolution.to} event={evolution} busy={busy} onDismiss={()=>void change(old=>acknowledgeEvolution(old,practiceBank,evolution.id,evolution.to,fullSpirits))}/>}
   {view==='home'&&<>
    <button className="adv-companion" onClick={()=>go('spirits')}><SpiritPicture id={companion.rule.id} stage={companion.stage} mark={companion.rule.mark} className="adv-spirit-mark"/><span><strong>{companion.rule.name} ・ {spiritStages[companion.stage]}</strong><small>{companion.count}語発見 ・ {companion.reviewed}語を別の日に復習</small></span><span aria-hidden="true">›</span></button>
    <div className="adv-hero"><Art picture={adventureArt.tower} className="adv-world-art"/><div><p className="adv-kicker">THE WORD ADVENTURE</p><h2>ことばの大冒険</h2><p>ことばの力を集め、塔の頂上を目指そう。</p><button className="adv-main-button" onClick={()=>active?go('battle'):highest>=adventureAccess.floorLimit?go('tower'):begin(nextFloor)} disabled={busy}>{active?'冒険をつづける':highest>=adventureAccess.floorLimit?'試練の塔を見る':highest===0?'冒険をはじめる':'次の階へ挑戦'}</button></div></div>
-   <div className="adv-menu"><MenuCard title="試練の塔" mark="塔" detail={highest+' / 100階を攻略'} onClick={()=>go('tower')}/><MenuCard title="冒険の大地" mark="地" detail={worldDone+' / 36ステージ ・ 新しいことば'} onClick={()=>go('world')}/><MenuCard title="精霊の森" mark="竜" detail="学んだことばで仲間を育てよう" onClick={()=>go('spirits')}/><MenuCard title="探偵ギルド" mark="謎" detail="物語・会話からことばの謎を解く" onClick={()=>go('detective')}/><MenuCard title="修練場" mark="修" detail="苦手なことば・復習・5問練習" onClick={()=>go('training')}/><MenuCard title="記憶の図書館" mark="書" detail={owned+' / '+entries.length+'枚を発見'} onClick={()=>go('collection')}/><MenuCard title="装飾工房" mark="飾" detail="結晶でお気に入りの額縁を解放" onClick={()=>go('wardrobe')}/><MenuCard title="いつものことば遊び" mark="遊" detail="かるた・神経衰弱・4コマ・暗記カード・故事成語" onClick={()=>go('classic')}/></div>
+   <div className="adv-menu"><MenuCard title="試練の塔" mark="塔" detail={highest+' / 100階を攻略'} onClick={()=>go('tower')}/><MenuCard title="冒険の大地" mark="地" detail={worldDone+' / 36ステージ ・ 新しいことば'} onClick={()=>go('world')}/><MenuCard title="精霊の森" mark="竜" detail="学んだことばで仲間を育てよう" onClick={()=>go('spirits')}/><MenuCard title="探偵ギルド" mark="謎" detail="物語・会話からことばの謎を解く" onClick={()=>go('detective')}/><MenuCard title="修練場" mark="修" detail="苦手なことば・復習・5問練習" onClick={()=>go('training')}/><MenuCard title="記憶の図書館" mark="書" detail={owned+' / '+entries.length+'枚を発見'} onClick={()=>go('collection')}/><MenuCard title="冒険者プロフィール" mark="証" detail="勲章とこれまでの冒険の記録" onClick={()=>go('profile')}/><MenuCard title="装飾工房" mark="飾" detail="結晶でお気に入りの額縁を解放" onClick={()=>go('wardrobe')}/><MenuCard title="いつものことば遊び" mark="遊" detail="かるた・神経衰弱・4コマ・暗記カード・故事成語" onClick={()=>go('classic')}/></div>
    <div className="adv-roadmap"><strong>これから広がる世界</strong><p>100階の先には無限の塔が待っているよ。</p><p>今は無料で1〜{adventureAccess.floorLimit}階、冒険の大地の最初の{adventureAccess.worldLimit}ステージ、精霊育成と既存のゲームを楽しめます。購入や会員登録は不要です。</p></div>
    <button className="adv-sub-button" onClick={()=>downloadLearning(state)}>学習・冒険データをバックアップ</button>
   </>}
+  {view==='profile'&&(()=>{
+   const profile=adventureProfile(state,practiceBank,fullSpirits);
+   return <div className="adv-records">
+    <div className="adv-record-hero"><SpiritPicture id={companion.rule.id} stage={companion.stage} mark={companion.rule.mark} className="adv-record-spirit"/><div><p className="adv-kicker">ADVENTURER RECORD</p><h2>{title}</h2><p>Lv.{level} ・ {save.xp.toLocaleString()} EXP</p><p>仲間：{companion.rule.name}（{spiritStages[companion.stage]}）</p></div></div>
+    <div className="adv-record-stats">{[{label:'発見したことば',value:profile.known+' / '+entries.length+'語'},{label:'現在の習得',value:profile.mastered+'語'},{label:'別の日にも正解',value:profile.reviewed+'語'},{label:'試練の塔',value:profile.highest+' / 100階'},{label:'冒険の大地',value:profile.world+' / 36面'},{label:'解決した事件簿',value:profile.cases+' / 4'},{label:'無限の塔',value:profile.endless>100?profile.endless+'階':'未到達'},{label:'学習セッション',value:profile.sessions+'回'}].map(x=><div key={x.label}><small>{x.label}</small><strong>{x.value}</strong></div>)}</div>
+    <div className="adv-zone adv-category-progress"><h2>ことばの発見記録</h2>{profile.categories.map(c=><label key={c.id}><span>{categories[c.id]}　{c.known} / {c.total}語</span><progress max={c.total} value={c.known}/></label>)}</div>
+    <div className="adv-zone"><h2>冒険の勲章　{profile.earned} / {profile.medals.length}</h2><p className="adv-hint">学びの記録から自動で解放されるよ。これまでの学習も対象。結晶を消費したり、新たな報酬を受け取ったりすることはないよ。</p>
+     <div className="adv-medals">{profile.medals.map(m=><article className="adv-medal" key={m.id} data-earned={m.earned?'yes':'no'}><span className="adv-medal-icon" aria-hidden="true">{m.mark}</span><strong>{m.name}</strong><small>{m.earned?'獲得済み':'未獲得'} ・ {Math.min(m.value,m.target)} / {m.target}{m.unit}</small><progress max={m.target} value={Math.min(m.value,m.target)} aria-label={m.name+'の進捗'}/></article>)}</div>
+    </div>
+    <button className="adv-main-button" onClick={()=>go('home')}>冒険へ戻る</button>
+   </div>;
+  })()}
   {view==='tower'&&<>
    <div className="adv-tower-banner"><Art picture={adventureArt.tower} className="adv-world-art"/><div><p className="adv-kicker">TOWER OF WORDS</p><h2>空の果てまで、登ろう。</h2><progress max={100} value={highest} aria-label="100階までの到達度"/><small>{highest} / 100階</small></div></div>
    <div className="adv-summary"><div><small>最高到達階</small><strong>{highest} / 100階</strong></div><div><small>次の目標</small><strong>{highest>=adventureAccess.floorLimit?'公開範囲クリア':nextFloor+'階'}</strong></div></div>

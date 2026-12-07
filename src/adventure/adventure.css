@@ -88,3 +88,26 @@
 @keyframes adv-celebration-star{0%{opacity:0;transform:translateY(9px) scale(.65)}100%{opacity:.75;transform:translateY(0) scale(1)}}
 @keyframes adv-ending-appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.adv-evolution-after,.adv-celebration-stars span,.adv-victory-guardian,.adv-ending-line{animation:none!important;transform:none!important;opacity:1!important}}
+
+/* Settings and cumulative, non-competitive achievements. */
+.adv-media-settings{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.adv-media-settings button{flex:0 1 auto;font-size:13px;min-height:44px;padding:8px 11px}
+.adv-media-settings small{flex:1 1 100%;text-align:left;font-size:12px;line-height:1.5;color:#d2d9e8}
+.adv-records{display:grid;gap:14px;min-width:0}
+.adv-record-hero{display:flex;align-items:center;gap:14px;border:1px solid #b9a174;border-radius:16px;background:linear-gradient(135deg,#354e69,#22344e);padding:14px}
+.adv-record-hero>div{flex:1;min-width:0;display:grid;gap:6px}
+.adv-record-hero h2{color:#ffe2a0;font-size:clamp(19px,5vw,29px)}
+.adv-record-hero p{line-height:1.5;font-size:13px}
+.adv-record-spirit{display:block;width:clamp(82px,24vw,130px);aspect-ratio:1;object-fit:contain;border:1px solid #b9a174;border-radius:12px;background:#f3e7cf}
+.adv-record-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.adv-record-stats>div{display:grid;gap:6px;padding:12px 8px;border:1px solid #687d91;background:#2b4059;border-radius:11px;min-width:0}
+.adv-record-stats strong{color:#ffe2a0;font-size:clamp(15px,3.4vw,21px);overflow-wrap:anywhere}
+.adv-category-progress label{display:grid;gap:5px;padding:6px 0;font-size:14px}
+.adv-category-progress progress,.adv-medal progress{display:block;width:100%;accent-color:#d6b368;height:9px}
+.adv-medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.adv-medal{display:grid;gap:6px;justify-items:center;text-align:center;background:#293a50;border:1px solid #66768b;border-radius:12px;padding:10px 7px;min-width:0}
+.adv-medal-icon{display:grid;place-items:center;width:48px;height:48px;background:#35485e;border:2px solid #8995a5;border-radius:50%;color:#d3dbe6;font-size:23px;font-weight:800}
+.adv-medal[data-earned="yes"]{border-color:#cbb070;background:#3b4353}
+.adv-medal[data-earned="yes"] .adv-medal-icon{background:#664e32;border-color:#f3cf81;color:#ffe7aa}
+.adv-medal strong{font-size:14px;line-height:1.45}.adv-medal small{font-size:11px;line-height:1.5}
+@media(max-width:600px){.adv-record-stats,.adv-medals{grid-template-columns:repeat(2,minmax(0,1fr))}.adv-media-settings{gap:5px}.adv-media-settings button{padding:8px 7px;font-size:12px}}
