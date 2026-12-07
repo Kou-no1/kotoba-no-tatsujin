@@ -22,7 +22,7 @@ export const optionalArt={grassland:worldArt[0],forest:optional('spirit-forest')
 
 // One stable asset pair per ten-floor chapter; unproduced chapters retain the emblem.
 // Endless tower has a different identity and never accidentally uses a regular boss.
-const towerChapterIds=['castle','garden','library','ruins'] as const;
+const towerChapterIds=['castle','garden','library','ruins','ice','flame','crystal'] as const;
 export function towerArtForFloor(floor:number):{hall?:Picture;guardian?:Picture}|undefined{
  if(!Number.isInteger(floor)||floor<1||floor>100)return undefined;
  const chapter=towerChapterIds[Math.floor((floor-1)/10)];

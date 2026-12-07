@@ -302,5 +302,53 @@
     "sha256": "8ceb2677fd553036d1671aba2c382045b33423e0522a32776f97283c69475c9c",
     "gitBlob": "cc0a5a2ae6d2b0a99ee197d2de684d0bb8c638ad",
     "alt": "青い水晶と石の門、星の床がある古代の遺跡。"
+  },
+  {
+    "id": "tower-ice-guardian",
+    "path": "adventure/tower-ice-guardian.webp",
+    "bytes": 63694,
+    "sha256": "7927f9394979acfef741e4243735976a562deeebc769d0fdab96016dd8015425",
+    "gitBlob": "38e74fab66b389227e15b9b61f7295b3567bb89b",
+    "alt": "金の冠と星の胸飾り、大きな氷晶の翼を持つ氷の守護鳥。"
+  },
+  {
+    "id": "tower-flame-guardian",
+    "path": "adventure/tower-flame-guardian.webp",
+    "bytes": 63650,
+    "sha256": "f1c4de950cbda9671149a54f945777abbcba3efb85b59f49f87a4821e42bb38c",
+    "gitBlob": "0f8c6626d72af29c54fe16912ecca179cf8ffb36",
+    "alt": "炎のたてがみと金の鎧をまとった獅子。"
+  },
+  {
+    "id": "tower-crystal-guardian",
+    "path": "adventure/tower-crystal-guardian.webp",
+    "bytes": 66976,
+    "sha256": "b6cb8628a69ac3f231ad83c518a635be5a455b61c6e57cbef3448adcd73c3c65",
+    "gitBlob": "33306d1e565eddd4865c18dfa06eef7f3a103568",
+    "alt": "青い水晶の杖と星の紋章を持つ水晶の魔導士。"
+  },
+  {
+    "id": "tower-ice-hall",
+    "path": "adventure/tower-ice-hall.webp",
+    "bytes": 84518,
+    "sha256": "0af30629edb64ca413ef397380b35050406c0ee8bdefad98fe321b46b49b19da",
+    "gitBlob": "a698ae96f25bf8bd25b288774ad0fc9d2b9429b7",
+    "alt": "氷の柱と青い水晶、金の星の床がある氷雪の宮殿。"
+  },
+  {
+    "id": "tower-flame-hall",
+    "path": "adventure/tower-flame-hall.webp",
+    "bytes": 76208,
+    "sha256": "a6ade90ea6251468ca8f6732572aab734d9a09c1f6eb83f373598fa81c24f726",
+    "gitBlob": "fd122bce8f50c6482efb25ab1eda0d5dc376d033",
+    "alt": "炎のかがり火と赤い旗、金の星の床がある炎の鍛錬場。"
+  },
+  {
+    "id": "tower-crystal-hall",
+    "path": "adventure/tower-crystal-hall.webp",
+    "bytes": 90872,
+    "sha256": "b508f09bcdf3afed9f479668b94217b57ad4c8a404b0eb1145c5b3f78772c3f0",
+    "gitBlob": "833c7c7c97843db66bdd4ef39016e11ade229530",
+    "alt": "青紫の水晶と連なるアーチ、星の床がある水晶の迷宮。"
   }
 ]
