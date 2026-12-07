@@ -12,8 +12,10 @@ const bank={entries,cards};
 const index=new Map(entries.map(e=>[e.id,e]));
 assert.equal(cards.length,221);
 assert.equal(new Set(cards.map(c=>c.entryId)).size,221);
-assert.equal(cards.filter(c=>c.image).length,166);
-assert.equal(cards.filter(c=>c.imageReview).length,109);
+assert.equal(cards.filter(c=>c.image).length,220);
+assert.equal(cards.filter(c=>c.imageReview).length,163);
+assert.equal(cards.filter(c=>c.entryId.startsWith('idiom-')&&c.image).length,70);
+assert.equal(cards.filter(c=>c.entryId.startsWith('idiom-')&&c.imageReview).length,54);
 assert.equal(cards.filter(c=>c.entryId.startsWith('yoji-')&&c.image).length,70);
 assert.equal(cards.filter(c=>c.entryId.startsWith('yoji-')&&c.imageReview).length,53);
 assert.equal(cards.filter(c=>c.usage).length,221);
@@ -39,7 +41,7 @@ const reviewedIds=new Set(reviewed.map(c=>c.entryId));
 assert(!cards.find(c=>c.entryId==='proverb-0058').image,'hold turtle artwork for species review');
 for(const c of reviewed){
  const e=index.get(c.entryId),a=c.imageReview;
- assert(c.image&&['proverb','yoji'].includes(e.category));
+ assert(c.image&&['proverb','yoji','idiom'].includes(e.category));
  assert(!a.hint.includes(e.word),'hint must not expose answer '+e.id);
  assert.equal(new Set(a.distractors).size,a.distractors.length);
  const bytes=readFileSync(new URL('../public/'+e.images[e.imageKind],import.meta.url));
@@ -55,7 +57,7 @@ for(const c of reviewed){
   else{assert(q.options.every(o=>o.picture?.path===index.get(o.id).images[index.get(o.id).imageKind]));if(a.hint)assert(q.prompt.includes(a.hint))}
  }
 }
-console.log('Image quiz: 109 visually reviewed additions (56 proverbs, 53 four-character idioms), pinned image hashes, curated distractors, both directions and five option shuffles verified.');
+console.log('Image quiz: 163 visually reviewed additions (56 proverbs, 53 four-character idioms, 54 idioms), pinned image hashes, curated distractors, both directions and five option shuffles verified.');
 let seed=42;
 const rng=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
 let sessions=0,questions=0;
@@ -98,7 +100,7 @@ for(const category of ['all','proverb','yoji','idiom'])for(const level of ['all'
  assert.equal(retryQuestions(batch,rng).length,batch.length);
  sessions++;
 }
-assert.equal(counts.mixed,221);assert.equal(counts['image-word'],166);assert.equal(counts['word-image'],166);
+assert.equal(counts.mixed,221);assert.equal(counts['image-word'],220);assert.equal(counts['word-image'],220);
 assert.equal(counts.order,70);assert.equal(counts.writing,70);assert.equal(counts.usage,221);
 assert.equal(counts.context,221);assert.equal(counts.fill,221);assert.equal(counts['meaning-word'],221);assert.equal(counts['word-meaning'],221);assert.equal(counts.reading,221);assert(counts.relation>=7);
 const one=buildSession(bank,{category:'all',level:'all',mode:'mixed',count:20},['idiom-0001'],rng);
