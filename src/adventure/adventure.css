@@ -40,3 +40,17 @@
 .adv-detective-art{width:clamp(108px,31%,220px);aspect-ratio:1;object-fit:cover;border-radius:11px;flex-shrink:0}
 .adv-detective-banner>div:last-child{flex:1;min-width:0}
 @media(max-width:600px){.adv-detective-banner{gap:10px;padding:10px}.adv-detective-banner h2{font-size:clamp(17px,4.8vw,21px)}.adv-detective-banner p{font-size:13px}.adv-detective-art{width:104px}}
+
+/* Evolution art: same portrait proportions across all six species. */
+.adv-spirit-card img.adv-spirit-roster-art{width:66px;height:66px;object-fit:contain;padding:0;border-radius:11px;flex-shrink:0;background:#f8edda}
+.adv-evolution-gallery{background:#263950;border:1px solid #b29a70;border-radius:16px;padding:14px;line-height:1.65;min-width:0}
+.adv-evolution-gallery summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:10px 3px;color:#fff1cf}
+.adv-evolution-gallery summary:focus-visible{outline:3px solid #e5c27d;outline-offset:2px}
+.adv-evolution-gallery>p{font-size:14px;margin:6px 0 12px}
+.adv-evolution-family{display:grid;gap:8px;padding:12px 0;border-top:1px solid #66738a}
+.adv-evolution-family h3{font-size:19px}
+.adv-evolution-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.adv-evolution-grid figure{margin:0;display:grid;gap:4px;min-width:0}
+.adv-evolution-picture{width:100%;aspect-ratio:1;object-fit:contain;border-radius:9px;border:1px solid #bca16c;background:#f7ecd6}
+.adv-evolution-grid figcaption{font-size:clamp(10px,2.6vw,14px);text-align:center;line-height:1.4;color:#f9ebce}
+@media(max-width:600px){.adv-spirit-card img.adv-spirit-roster-art{width:56px;height:56px}.adv-evolution-gallery{padding:10px}.adv-evolution-grid{gap:5px}}

@@ -112,6 +112,17 @@ try{
   };
   await waitImage('.adv-spirit-feature img.adv-spirit-feature-mark','light-egg.webp');
   await waitImage('img.adv-region-art','spirit-forest.webp');
+  await waitImage('.adv-spirit-card img[src$="flame-hatchling.webp"]','flame-hatchling.webp');
+  await waitImage('.adv-spirit-card img[src$="water-hatchling.webp"]','water-hatchling.webp');
+  assert(await worldPage.getByRole('button',{name:/炎の竜/}).isDisabled(),'preview does not unlock paid spirit');
+  assert(await worldPage.getByRole('button',{name:/水の精霊/}).isDisabled(),'preview does not unlock paid spirit');
+  await worldPage.locator('.adv-evolution-gallery summary').click();
+  assert.equal(await worldPage.locator('.adv-evolution-gallery img').count(),12);
+  for(const species of ['light','flame','water'])for(const stage of ['egg','hatchling','young','final']){
+   const file=species+'-'+stage+'.webp';
+   await waitImage('.adv-evolution-gallery img[src$="'+file+'"]',file);
+  }
+  await worldPage.locator('.adv-evolution-gallery summary').click();
   await worldPage.getByRole('button',{name:'冒険ホーム'}).click();
   await worldPage.getByRole('button',{name:/冒険の大地/}).click();
   const regions=['world-grassland','world-wisdom-forest','world-ancient-desert','world-emotion-lake','world-snow-mountains','world-sky-islands'];

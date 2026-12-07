@@ -12,6 +12,10 @@ import catalog from '../../public/adventure/catalog.json';
 import pack from './art-pack.json';
 const registered=new Set(catalog);
 const optional=(id:string):Picture|undefined=>{const p=pack.find(x=>x.id===id);return p&&registered.has(p.path)?{path:p.path,alt:p.alt}:undefined};
-export const lightArt=['light-egg','light-hatchling','light-young','light-final'].map(optional);
+// Species and stage names are stable asset IDs. Unregistered species retain the fallback.
+const evolutionIds=['egg','hatchling','young','final'] as const;
+export const spiritArt=(id:string)=>evolutionIds.map(stage=>optional(id+'-'+stage));
+export const lightArt=spiritArt('light');
+export const completeSpiritArt=(id:string)=>spiritArt(id).every(p=>p!==undefined);
 export const worldArt=['world-grassland','world-wisdom-forest','world-ancient-desert','world-emotion-lake','world-snow-mountains','world-sky-islands'].map(optional);
 export const optionalArt={grassland:worldArt[0],forest:optional('spirit-forest'),detective:optional('detective-guild')};
