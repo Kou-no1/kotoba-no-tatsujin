@@ -84,6 +84,17 @@ try{
   await page.getByRole('button',{name:'挑戦を終える'}).click();
   await page.getByRole('heading',{name:'試練の塔',exact:true}).waitFor();
   assert(await page.locator('.adv-endless-zone').getByText('公開準備中').isVisible());
+  assert.equal(await page.locator('.adv-tower-zone-art').count(),4);
+  for(const [i,chapter] of ['castle','garden','library','ruins'].entries()){
+   const prefix=chapter==='castle'?'castle':'tower-'+chapter;
+   const preview=page.locator('.adv-tower-zone-art[data-chapter="'+(i+1)+'"]');
+   assert.equal(await preview.locator('img').count(),2);
+   for(const kind of ['hall','guardian']){
+    const file=prefix+'-'+kind+'.webp';
+    await page.waitForFunction(({i,file})=>{const img=document.querySelector('.adv-tower-zone-art[data-chapter="'+i+'"] img[src$="'+file+'"]');return !!img&&img.complete&&img.naturalWidth>0},{i:i+1,file});
+   }
+  }
+  assert.equal(await page.locator('.adv-floors .adv-floor').count(),10,'public preview does not unlock upper floors');
   await page.getByRole('button',{name:'冒険ホーム'}).click();
   await page.getByRole('button',{name:/装飾工房/}).click();
   await copper.getByRole('button',{name:'20結晶で解放'}).click();

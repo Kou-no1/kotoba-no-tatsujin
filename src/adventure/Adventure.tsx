@@ -11,7 +11,7 @@ import {Games} from '../features/games/Games';
 import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit,detectiveCase,detectiveCasesList,detectiveQuestions,endlessBest,endlessQuestions,frames,frameOwned,currentFrame,unlockFrame,equipFrame,adventurerTitle} from './core';
 import type {TrainingKind} from './core';
 import {adventureAccess} from './access';
-import {adventureArt,spiritArt,completeSpiritArt,optionalArt,worldArt} from './art';
+import {adventureArt,spiritArt,completeSpiritArt,optionalArt,worldArt,towerArtForFloor} from './art';
 import comics from '../data/comics.json';
 import storyArt from '../data/art.json';
 import {createWebEffects} from '../platform/effects';
@@ -28,14 +28,16 @@ function BattleScene({session,spec,pulse}:{session:AdventureSession;spec:ReturnT
  const caseSpec=session.kind==='detective'?detectiveCase(session.caseId!):null;
  const worldPicture=world&&session.stage?worldArt[worldStage(session.stage).region]:undefined;
  const castle=!!spec&&spec.floor<=10,boss=!!spec?.boss,needed=spec?.pass||(world?4:caseSpec?.pass||session.questions.length),hits=score(session),left=Math.max(0,needed-hits);
- const scenePicture=castle?adventureArt.hall:worldPicture||(caseSpec?optionalArt.detective:undefined);
+ const towerPictures=spec?towerArtForFloor(spec.floor):undefined;
+ const scenePicture=towerPictures?.hall||worldPicture||(caseSpec?optionalArt.detective:undefined);
+ const guardianPicture=boss?towerPictures?.guardian:undefined;
  const effect=pulse?.key===session.id+':'+session.cursor?pulse:null;
  return <div className={'adv-scene '+(castle?'adv-scene-castle':'')} style={{borderColor:spec?.zone.color}} data-pulse={effect?(effect.correct?'hit':'retry'):'none'}>
   {scenePicture&&<img className="adv-scene-bg" src={import.meta.env.BASE_URL+scenePicture.path} alt="" aria-hidden="true"/>}
   <div className="adv-scene-shade"/>
   <div className="adv-scene-top"><span className="adv-scene-label">{boss?'BOSS ・ '+spec!.floor+'F':spec?spec.floor+'F ・ '+spec.zone.name:world?'QUEST '+session.stage:caseSpec?'CASE ・ '+caseSpec.name:'TRAINING'}</span><span className="adv-scene-label">第{session.cursor+1}問 / {session.questions.length}問</span></div>
   <div className="adv-scene-center">
-   {castle&&boss?<Art picture={adventureArt.guardian} className="adv-guardian"/>:<div className="adv-magic-emblem" aria-hidden="true">{spec?.zone.mark||world?.mark||caseSpec?.mark||'詞'}</div>}
+   {guardianPicture?<Art key={guardianPicture.path} picture={guardianPicture} className="adv-guardian"/>:<div className="adv-magic-emblem" aria-hidden="true">{spec?.zone.mark||world?.mark||caseSpec?.mark||'詞'}</div>}
    {effect?.correct&&<div className="adv-spell" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>}
    {effect&&<div className="adv-hit-label" role="status">{effect.correct?(effect.xp>0?'＋'+effect.xp+' EXP':'正解！'):'次もチャレンジ！'}</div>}
   </div>
@@ -153,13 +155,14 @@ export function Adventure(){
    <div className="adv-summary"><div><small>最高到達階</small><strong>{highest} / 100階</strong></div><div><small>次の目標</small><strong>{highest>=adventureAccess.floorLimit?'公開範囲クリア':nextFloor+'階'}</strong></div></div>
    {active&&<button className="adv-main-button" onClick={()=>go('battle')}>進行中の冒険に戻る</button>}
    <p className="adv-hint">5問中4問でクリア。10階ごとのボスは10問中8問。時間制限なし、何度でも挑戦できるよ。</p>
-   {zones.map((z,i)=><div className="adv-zone" key={z.name} style={{borderColor:z.color}}>
+   {zones.map((z,i)=>{const chapterArt=towerArtForFloor(i*10+10);return <div className="adv-zone" key={z.name} style={{borderColor:z.color}}>
     <div className="adv-zone-header"><span className="adv-emblem" style={{color:z.color}} aria-hidden="true">{z.mark}</span><div><strong>{z.name}</strong><small>{i*10+1}〜{i*10+10}階 ・ 守護者：{z.boss}</small></div>{i*10+1>adventureAccess.floorLimit&&<span className="adv-lock">公開準備中</span>}</div>
+    {chapterArt?.hall&&chapterArt.guardian&&<div className="adv-tower-zone-art" data-chapter={i+1}><Art picture={chapterArt.hall} className="adv-tower-zone-hall"/><Art picture={chapterArt.guardian} className="adv-tower-zone-guardian"/></div>}
     {i*10+1<=adventureAccess.floorLimit?<div className="adv-floors">{Array.from({length:10},(_,j)=>i*10+j+1).map(n=>{
      const result=save.floors[String(n)],locked=n>unlocked;
      return <button key={n} className={'adv-floor '+(result?.cleared?'adv-cleared':'')+(n%10===0?' adv-boss':'')+(n===unlocked&&!locked&&!result?.cleared?' adv-next-floor':'')} disabled={busy||!!active||locked} aria-label={n+'階'+(locked?' 未解放':result?.cleared?' クリア済み':' 挑戦')} onClick={()=>begin(n)}><strong>{n%10===0?'⚑ ':''}{n}F</strong><small>{result?.cleared?(result.best===result.total?'★★★':'★★'):locked?'未解放':'挑戦'}</small></button>
     })}</div>:<p className="adv-zone-preview">この先には、新しい試練と守護者が待っている。</p>}
-   </div>)}
+   </div>})}
    <div className="adv-zone adv-endless-zone"><div className="adv-zone-header"><span className="adv-emblem" aria-hidden="true">∞</span><div><strong>無限の塔</strong><small>101階から ・ 苦手と復習を組み合わせた試練</small></div>{!canEndless&&<span className="adv-lock">{adventureAccess.hasAccess('tower.endless')?'100階で解放':'公開準備中'}</span>}</div>
     <p>100階を越えた先へ。間違えたことばや復習が必要なことばを優先して、毎回異なる問題に挑戦するよ。</p>
     {canEndless&&<><div className="adv-summary"><div><small>最高到達階</small><strong>{endless}F</strong></div><div><small>次の試練</small><strong>{endless<ENDLESS_MAX_FLOOR?endless+1+'F':'最上限到達'}</strong></div></div><button className="adv-main-button" disabled={busy||!!active||endless>=ENDLESS_MAX_FLOOR} onClick={()=>begin(endless+1)}>無限の塔に挑戦　{endless+1}F</button></>}

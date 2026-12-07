@@ -54,3 +54,11 @@
 .adv-evolution-picture{width:100%;aspect-ratio:1;object-fit:contain;border-radius:9px;border:1px solid #bca16c;background:#f7ecd6}
 .adv-evolution-grid figcaption{font-size:clamp(10px,2.6vw,14px);text-align:center;line-height:1.4;color:#f9ebce}
 @media(max-width:600px){.adv-spirit-card img.adv-spirit-roster-art{width:56px;height:56px}.adv-evolution-gallery{padding:10px}.adv-evolution-grid{gap:5px}}
+
+/* Shared chapter previews and battle art. The guardian is contained, not clipped. */
+.adv-tower-zone-art{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:9px;align-items:stretch;min-width:0}
+.adv-tower-zone-hall,.adv-tower-zone-guardian{display:block;width:100%;height:clamp(104px,22vw,172px);border-radius:11px;border:1px solid #a49473;background:#eee2cc;min-width:0}
+.adv-tower-zone-hall{object-fit:cover;object-position:center 55%}
+.adv-tower-zone-guardian{object-fit:contain}
+.adv-scene .adv-guardian{width:clamp(128px,27vw,188px);height:clamp(116px,24vw,168px);object-fit:contain;background:#f3e5c9}
+@media(max-width:600px){.adv-tower-zone-art{gap:7px}.adv-tower-zone-hall,.adv-tower-zone-guardian{height:110px}}

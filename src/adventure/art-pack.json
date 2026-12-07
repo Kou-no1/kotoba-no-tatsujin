@@ -254,5 +254,53 @@
     "gitBlob": "3831125c3dd2c6be480852fa6820918e3c1d7ff4",
     "bytes": 78674,
     "alt": "大きな氷晶の翼を広げた最終進化の氷の鳥。"
+  },
+  {
+    "id": "tower-garden-guardian",
+    "path": "adventure/tower-garden-guardian.webp",
+    "bytes": 54996,
+    "sha256": "de9ec9a1b52e577d2fd3595581e54135f754da2ab091cfd2cb19ff74a498c9a2",
+    "gitBlob": "1ef1cbf60c6be41e5084adcd72523539cc367da7",
+    "alt": "花びらの翼と金の星の紋章を持つ庭園の精霊。"
+  },
+  {
+    "id": "tower-library-guardian",
+    "path": "adventure/tower-library-guardian.webp",
+    "bytes": 65732,
+    "sha256": "2357b57a3e3c46dd201a0076e8bd7dd51887e46705f5d49ee9f2cc7968ff4b74",
+    "gitBlob": "ae63f822011d89e36914867f656b950e1d06a341",
+    "alt": "紫の帽子、星の杖、魔法の本を持つフクロウの賢者。"
+  },
+  {
+    "id": "tower-ruins-guardian",
+    "path": "adventure/tower-ruins-guardian.webp",
+    "bytes": 67098,
+    "sha256": "a764e6820c6c032eea381079ec0d7564e4cc137af717f5d9cb9909d6841a6f31",
+    "gitBlob": "8f16f006d03fcd72e16a0b09161ba964ff116ec4",
+    "alt": "青い水晶と苔をまとった石造りの遺跡の番人。"
+  },
+  {
+    "id": "tower-garden-hall",
+    "path": "adventure/tower-garden-hall.webp",
+    "bytes": 77312,
+    "sha256": "c4119d3d904b0fb267c24bf0c6ea1a28a0b246e4402823641a33022bc869d7b8",
+    "gitBlob": "d6a44d32287a4bf98f8f009e6fc8e880af272a6c",
+    "alt": "花の咲く石造りの回廊と星の紋章がある庭園。"
+  },
+  {
+    "id": "tower-library-hall",
+    "path": "adventure/tower-library-hall.webp",
+    "bytes": 78624,
+    "sha256": "95970cd60bece6299513131f72cfeda2fc3a9972b38b0330f53865ece73e1956",
+    "gitBlob": "3fbdee08150b401ea1dcad3b12f8782163f99ad9",
+    "alt": "紫と金の装飾、書棚、星の窓がある魔法の書庫。"
+  },
+  {
+    "id": "tower-ruins-hall",
+    "path": "adventure/tower-ruins-hall.webp",
+    "bytes": 76460,
+    "sha256": "8ceb2677fd553036d1671aba2c382045b33423e0522a32776f97283c69475c9c",
+    "gitBlob": "cc0a5a2ae6d2b0a99ee197d2de684d0bb8c638ad",
+    "alt": "青い水晶と石の門、星の床がある古代の遺跡。"
   }
 ]

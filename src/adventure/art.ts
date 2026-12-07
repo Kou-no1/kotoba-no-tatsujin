@@ -19,3 +19,13 @@ export const lightArt=spiritArt('light');
 export const completeSpiritArt=(id:string)=>spiritArt(id).every(p=>p!==undefined);
 export const worldArt=['world-grassland','world-wisdom-forest','world-ancient-desert','world-emotion-lake','world-snow-mountains','world-sky-islands'].map(optional);
 export const optionalArt={grassland:worldArt[0],forest:optional('spirit-forest'),detective:optional('detective-guild')};
+
+// One stable asset pair per ten-floor chapter; unproduced chapters retain the emblem.
+// Endless tower has a different identity and never accidentally uses a regular boss.
+const towerChapterIds=['castle','garden','library','ruins'] as const;
+export function towerArtForFloor(floor:number):{hall?:Picture;guardian?:Picture}|undefined{
+ if(!Number.isInteger(floor)||floor<1||floor>100)return undefined;
+ const chapter=towerChapterIds[Math.floor((floor-1)/10)];
+ if(chapter==='castle')return {hall:adventureArt.hall,guardian:adventureArt.guardian};
+ return chapter?{hall:optional('tower-'+chapter+'-hall'),guardian:optional('tower-'+chapter+'-guardian')}:undefined;
+}
