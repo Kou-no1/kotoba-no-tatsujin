@@ -46,5 +46,53 @@
     "sha256": "ca691cbecf6f18881f5c7de90ccf96956b5660603e0f6e1372696aee89b87107",
     "gitBlob": "4d7f26d110e561dd25d132f79d8956831fb05454",
     "alt": "木漏れ日と小さな滝、青い花の精霊の森。"
+  },
+  {
+    "id": "world-wisdom-forest",
+    "path": "adventure/world-wisdom-forest.webp",
+    "bytes": 110988,
+    "sha256": "16e9df779e10edc5524918b29b9a83c34e2e0a4a3e9c047f8802d83574968a25",
+    "gitBlob": "54fa808cbe3f6f7c2449ee31f489f9c7be8f65f4",
+    "alt": "木漏れ日の森にある星の書と古い石の門。"
+  },
+  {
+    "id": "world-ancient-desert",
+    "path": "adventure/world-ancient-desert.webp",
+    "bytes": 85552,
+    "sha256": "78247c9bfbcee71bf241c1b0c356a44d78d48e547a292f3f400e4c95afb74f02",
+    "gitBlob": "c8b664f04a278133e87dab0b15fe71567189d24f",
+    "alt": "砂丘とオアシスに囲まれた古代の石造神殿。"
+  },
+  {
+    "id": "world-emotion-lake",
+    "path": "adventure/world-emotion-lake.webp",
+    "bytes": 101896,
+    "sha256": "0186054da2811cd9122376c2c40446111afa4ee47912bbc5cfcfc6aef06a1aba",
+    "gitBlob": "b013b3913d355f527aed913c2720398fb1347430",
+    "alt": "花の咲く青い湖と橋、小さな街。"
+  },
+  {
+    "id": "world-snow-mountains",
+    "path": "adventure/world-snow-mountains.webp",
+    "bytes": 97220,
+    "sha256": "54f29bb58ee307ab85aef93f29ba447f49530fcd509b15c6dbf2f4519905b301",
+    "gitBlob": "87430cb3c02d3ead8a17676c7247a46961e9d0d3",
+    "alt": "青い氷の滝と雪山、暖かな山小屋。"
+  },
+  {
+    "id": "world-sky-islands",
+    "path": "adventure/world-sky-islands.webp",
+    "bytes": 83122,
+    "sha256": "3bcac863925ef1a6e91dcd3ecf8ae271ce38a9a83f51e8f7d654e5ba7d8d4e42",
+    "gitBlob": "87d437414f842a4d78fcc2a3edb576bdf4670f83",
+    "alt": "雲の上に浮かぶ白い城と空の島々。"
+  },
+  {
+    "id": "detective-guild",
+    "path": "adventure/detective-guild.webp",
+    "bytes": 95174,
+    "sha256": "10196b7241f0c213a22ff4a5cbf36e23b0a0e3e61f3243d557cbf67f606b2172",
+    "gitBlob": "774f19ee3d0dec9e84b2b4d3c2d335d268a9518d",
+    "alt": "虫眼鏡、古書、星の旗がある探偵ギルドの書斎。"
   }
 ]

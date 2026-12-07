@@ -52,5 +52,5 @@ console.log('Four adventure artworks copied to the deployment artifact with matc
 const optionalPack=JSON.parse(readFileSync(new URL('../src/adventure/art-pack.json',import.meta.url),'utf8'));
 const advCatalog=JSON.parse(readFileSync(resolve(dist,'adventure/catalog.json'),'utf8'));
 const extra=optionalPack.filter(p=>advCatalog.includes(p.path));
-assert(extra.length===0||extra.length===optionalPack.length);
+assert.equal(extra.length,optionalPack.length);
 for(const p of extra){const b=readFileSync(resolve(dist,p.path));assert.equal(b.length,p.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),p.sha256);}
