@@ -32,7 +32,7 @@ for(const id of ['world-grassland','world-wisdom-forest','world-ancient-desert',
 for(const species of ['light','flame','water','thunder','forest','ice'])for(const stage of ['egg','hatchling','young','final'])assert(pack.some(p=>p.id===species+'-'+stage),'missing spirit '+species+' '+stage);
 for(const chapter of ['garden','library','ruins','ice','flame','crystal','thunder','sky','star'])for(const kind of ['hall','guardian'])assert(pack.some(p=>p.id==='tower-'+chapter+'-'+kind),'missing tower art '+chapter+' '+kind);
 for(const kind of ['hall','guardian'])assert(pack.some(p=>p.id==='tower-endless-'+kind),'missing endless tower art '+kind);
-assert.equal(catalog.length,56,'adventure art coverage at v0.9.17');
+assert.equal(catalog.length,56,'adventure art coverage at v0.9.18');
 for(const p of registered)expected[p.path]={bytes:p.bytes,sha256:p.sha256};
 assert.deepEqual(catalog,Object.keys(expected));
 const used=new Set();
