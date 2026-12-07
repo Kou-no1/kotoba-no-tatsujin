@@ -165,6 +165,17 @@ try{
   }
   await worldPage.getByRole('heading',{name:'クリア！',exact:true}).waitFor();
   assert.equal((await readWorld()).adventure.worldStages['1'].cleared,true);
+  await worldPage.getByRole('heading',{name:'たまごがかえったよ！',exact:true}).waitFor();
+  await waitImage('.adv-evolution-before img','light-egg.webp');
+  await waitImage('.adv-evolution-after img','light-hatchling.webp');
+  const beforeCelebrate=await readWorld();
+  await worldPage.getByRole('button',{name:'進化のお祝いを閉じる'}).click();
+  await worldPage.locator('.adv-evolution-celebration').waitFor({state:'hidden'});
+  const afterCelebrate=await readWorld();assert.equal(afterCelebrate.adventure.celebratedSpirits.light,1);
+  assert.equal(afterCelebrate.adventure.xp,beforeCelebrate.adventure.xp);assert.equal(afterCelebrate.adventure.crystals,beforeCelebrate.adventure.crystals);
+  await worldPage.reload();await worldPage.getByRole('button',{name:'冒険をつづける'}).click();
+  await worldPage.getByRole('heading',{name:'クリア！',exact:true}).waitFor();
+  assert.equal(await worldPage.locator('.adv-evolution-celebration').count(),0,'dismissed evolution does not repeat after reload');
   await worldPage.getByRole('button',{name:'次のステージで学ぶ →'}).click();
   await worldPage.getByRole('heading',{name:'ことばを見つけよう'}).waitFor();
   await worldPage.getByRole('button',{name:'冒険ホーム'}).click();

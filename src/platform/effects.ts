@@ -1,8 +1,8 @@
 // Platform adapter: no network, no external sound assets, and no autoplay.
-export type Effect='correct'|'retry'|'clear'|'level';
+export type Effect='correct'|'retry'|'clear'|'level'|'evolve'|'victory';
 export interface EffectsPort {prepare():void;play(effect:Effect):void;dispose():void}
 const sequences:Record<Effect,readonly number[]>={
- correct:[523.25,659.25,783.99],retry:[392,329.63],clear:[523.25,659.25,783.99,1046.5],level:[659.25,783.99,987.77,1046.5]
+ correct:[523.25,659.25,783.99],retry:[392,329.63],clear:[523.25,659.25,783.99,1046.5],level:[659.25,783.99,987.77,1046.5],evolve:[523.25,659.25,880,1046.5,1318.51],victory:[392,523.25,659.25,783.99,1046.5,1318.51]
 };
 export function createWebEffects():EffectsPort{
  let ctx:AudioContext|null=null;

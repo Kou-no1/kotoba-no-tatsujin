@@ -732,3 +732,22 @@ export function adventurerTitle(save:AdventureSave){
  const n=highestFloor(save),endless=endlessBest(save);
  return endless>100?'星巡りの達人':n===100?'ことばの達人':n>=80?'天空の英雄':n>=60?'ことばの賢者':n>=40?'黄金の騎士':n>=20?'白銀の騎士':n>=10?'青銅の騎士':n>=5?'ことばの旅人':'見習い冒険者';
 }
+
+// Presentation-only: never grants rewards or changes mastery.
+export function pendingEvolution(state:Learning,bank:Bank,full=false){
+ const companion=equippedSpirit(state,bank,full),id=companion.rule.id;
+ const previous=adventure(state).celebratedSpirits?.[id]??0;
+ return companion.stage>previous?{id,name:companion.rule.name,mark:companion.rule.mark,from:previous,to:companion.stage}:null;
+}
+export function acknowledgeEvolution(state:Learning,bank:Bank,id:SpiritId,stage:number,full=false):Learning{
+ const p=spiritProgress(state,bank,id,full),s=adventure(state);
+ if(!p.unlocked||!Number.isInteger(stage)||stage<1||stage>p.stage)throw Error('まだ到達していない進化段階です。');
+ if((s.celebratedSpirits?.[id]??0)>=stage)return state;
+ return {...state,adventure:{...s,celebratedSpirits:{...s.celebratedSpirits,[id]:stage}}};
+}
+export function towerVictory(save:AdventureSave,session:AdventureSession){
+ if((session.kind!=='tower'&&session.kind!=='endless')||session.floor===null||session.cursor!==session.questions.length||session.answers.length!==session.questions.length)return null;
+ const spec=floorSpec(session.floor);if(!spec.boss||score(session)<spec.pass)return null;
+ const crystals=sessionReward(save,session).crystals;
+ return {floor:spec.floor,boss:spec.zone.boss,final:spec.floor===100,endless:spec.endless,firstClear:crystals===null?null:crystals>0};
+}
