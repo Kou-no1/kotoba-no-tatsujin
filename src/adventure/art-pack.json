@@ -158,5 +158,69 @@
     "sha256": "85ba9e1814528580d8d79b56a02f1969c41edf2580644ac1bee86d40d7202e57",
     "gitBlob": "41dc65c0ecc2a542915bdae8b90a4c5bd16241bc",
     "alt": "水流のような尾と青い翼を持つ最終進化の水の精霊。"
+  },
+  {
+    "id": "thunder-egg",
+    "path": "adventure/thunder-egg.webp",
+    "bytes": 49030,
+    "sha256": "dbbb068a56f8db2aa2ec1d71d26decaddb06cbff56851cdf8127a370eef50899",
+    "gitBlob": "a0662061f940c2ce2b6fca453a8760b61def5b29",
+    "alt": "金色の星と紫の稲妻模様がある雷の獣のたまご。"
+  },
+  {
+    "id": "thunder-hatchling",
+    "path": "adventure/thunder-hatchling.webp",
+    "bytes": 51760,
+    "sha256": "808b45b53fb277ae1b677a5d3b56471c95aa60d1ae2528717cf627f6b45a1887",
+    "gitBlob": "7ba273608afb721ae9b073db713cdf1b71756efc",
+    "alt": "金色と紫の毛並み、紫の瞳を持つ幼い雷の獣。"
+  },
+  {
+    "id": "thunder-young",
+    "path": "adventure/thunder-young.webp",
+    "bytes": 57348,
+    "sha256": "58c53be1f9f9c31c8ac48903461df57a020b9d89d2e5cdd01fddb2bf520466d7",
+    "gitBlob": "356e778f0e884315695dfebc6fdc18aa07f18689",
+    "alt": "雷のような尾とたてがみを持つ成長した雷の獣。"
+  },
+  {
+    "id": "thunder-final",
+    "path": "adventure/thunder-final.webp",
+    "bytes": 67854,
+    "sha256": "ec23b416acb945d43d15de453fba586e262a633e551a7dcd8c9aa03c7b6c12c0",
+    "gitBlob": "697169fee28ab9bdb44a9f7d010ca3738be4d961",
+    "alt": "大きなたてがみと金の星の紋章を持つ最終進化の雷の獣。"
+  },
+  {
+    "id": "forest-egg",
+    "path": "adventure/forest-egg.webp",
+    "bytes": 51946,
+    "sha256": "212014df27118c475e40038ddab1afba0d268ca5a69af0b91e91847dfd7e8cc6",
+    "gitBlob": "eedfa2b6419b1d8ef83df4f344438b246b35f6de",
+    "alt": "葉と白い花、金の星の模様がある森の妖精のたまご。"
+  },
+  {
+    "id": "forest-hatchling",
+    "path": "adventure/forest-hatchling.webp",
+    "bytes": 50010,
+    "sha256": "20ddb63498443b479aebe824c2ef8c6d2a78b13c58d86593be96965ab205d54f",
+    "gitBlob": "645f072ffbcf2a5d24eb38814c81ab2bbdec252e",
+    "alt": "大きな緑の瞳と葉の翼、白い花を持つ幼い森の妖精。"
+  },
+  {
+    "id": "forest-young",
+    "path": "adventure/forest-young.webp",
+    "bytes": 56152,
+    "sha256": "8e3ac7d708577ae69c0c100d261bbf2da549517e92aaf51502523bf7cc98b16f",
+    "gitBlob": "677272bf14c26eae370ede08937f5387ef30e292",
+    "alt": "枝の角と葉の翼を持つ鹿のような森の妖精。"
+  },
+  {
+    "id": "forest-final",
+    "path": "adventure/forest-final.webp",
+    "bytes": 73512,
+    "sha256": "90e900b55f2153f00cc7218741b30c794646fac971765711bacf92813d456cc2",
+    "gitBlob": "757105e0c1ddff2fd9535a0238c9f029e40091b5",
+    "alt": "花の咲く角と大きな葉の翼を広げた最終進化の森の妖精。"
   }
 ]
