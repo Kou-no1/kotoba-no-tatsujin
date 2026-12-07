@@ -10,12 +10,12 @@ export const zones=[
  {name:'精霊の庭園',boss:'庭園の精霊',mark:'花',color:'#b18caa',levels:[1,2],types:['meaning-word','reading','word-meaning']},
  {name:'魔法の書庫',boss:'書庫の賢者',mark:'書',color:'#8f7ab7',levels:[2],types:['fill','order','meaning-word']},
  {name:'古代の遺跡',boss:'遺跡の番人',mark:'石',color:'#b19b76',levels:[2],types:['context','fill','word-meaning']},
- {name:'氷雪の宮殿',boss:'氷の守護鳥',mark:'氷',color:'#81a9c3',levels:[1,2],types:['context','reading','order','meaning-word']},
+ {name:'氷雪の宮殿',boss:'氷の守護鳥',mark:'氷',color:'#81a9c3',levels:[2,3],types:['context','reading','order','meaning-word']},
  {name:'炎の鍛錬場',boss:'炎の獅子',mark:'炎',color:'#d48b6f',levels:[2,3],types:['usage','relation','context','fill']},
  {name:'水晶の迷宮',boss:'水晶の魔導士',mark:'晶',color:'#71b3bb',levels:[3],types:['relation','context','usage','order']},
  {name:'雷鳴の回廊',boss:'雷の巨人',mark:'雷',color:'#a6a0cd',levels:[3],types:['context','fill','reading','order']},
  {name:'天空の城',boss:'天空の騎士',mark:'空',color:'#85a9d0',levels:[4],types:['context','relation','usage','word-meaning']},
- {name:'星界の神殿',boss:'星界の守護竜',mark:'星',color:'#ba9be0',levels:[2,3,4],types:['context','fill','order','relation','usage','meaning-word']}
+ {name:'星界の神殿',boss:'星界の守護竜',mark:'星',color:'#ba9be0',levels:[4],types:['context','fill','order','relation','usage','meaning-word']}
 ] as {name:string;boss:string;mark:string;color:string;levels:Level[];types:QuizType[]}[];
 export function floorSpec(floor:number){
  if(!Number.isSafeInteger(floor)||floor<1||floor>ENDLESS_MAX_FLOOR)throw Error('unknown floor');
@@ -31,7 +31,7 @@ export function highestFloor(save:AdventureSave):number{
 }
 export function xpThreshold(level:number){return 100*(level-1)+25*(level-1)*(level-2)}
 export function adventurerLevel(xp:number){let n=1;while(n<100&&xp>=xpThreshold(n+1))n++;return n}
-export function floorQuestions(bank:Bank,floor:number,rng:()=>number=Math.random):Question[]{
+export function floorQuestions(bank:Bank,floor:number,rng:()=>number=Math.random,state?:Learning):Question[]{
  const spec=floorSpec(floor);if(spec.endless)throw Error('use endlessQuestions');const pool=shuffle(bank.entries.filter(e=>spec.zone.levels.includes(e.level)),rng);
  const cards=new Map(bank.cards.map(c=>[c.entryId,c]));
  const used=new Set<string>(),out:Question[]=[];
@@ -41,9 +41,16 @@ export function floorQuestions(bank:Bank,floor:number,rng:()=>number=Math.random
   const primary=preferred[(i+floor-1)%preferred.length];
   const modes=[...new Set<QuizType>([primary,...preferred,'meaning-word','word-meaning','reading'])];
   let q:Question|null=null;
-  for(const mode of modes){
-   for(const e of pool){const c=cards.get(e.id);if(!c||used.has(e.id))continue;
-    q=buildQuestion(bank,e,c,mode,rng);if(q)break;
+  // First balance lifetime exposure, then favor the chapter's question format.
+  // With no previous state supplied, the old randomized format-first behavior remains.
+  const remaining=pool.filter(e=>cards.has(e.id)&&!used.has(e.id));
+  const count=(id:string)=>state?.words[id]?.attempts||0;
+  const groups=[...new Set(remaining.map(e=>count(e.id)))].sort((a,b)=>a-b);
+  for(const exposure of groups){
+   const candidates=remaining.filter(e=>count(e.id)===exposure);
+   for(const mode of modes){
+    for(const e of candidates){q=buildQuestion(bank,e,cards.get(e.id)!,mode,rng);if(q)break}
+    if(q)break;
    }
    if(q)break;
   }
@@ -621,9 +628,14 @@ export function worldStage(number:number){
  const stage=worldStages[number-1];if(!Number.isInteger(number)||!stage||stage.number!==number)throw Error('unknown stage');return stage;
 }
 export function worldCleared(save:AdventureSave){let n=0;while(n<worldStages.length&&save.worldStages?.[String(n+1)]?.cleared)n++;return n}
-export function worldQuestions(bank:Bank,number:number,rng:()=>number=Math.random){
+export function worldQuestions(bank:Bank,number:number,rng:()=>number=Math.random,state?:Learning){
  const stage=worldStage(number);
- const questions=buildSession(bank,{category:'all',level:'all',mode:'mixed',count:5},stage.entryIds,rng);
+ const count=(id:string)=>state?.words[id]?.attempts||0;
+ const questions:Question[]=[];
+ for(const exposure of [...new Set(stage.entryIds.map(count))].sort((a,b)=>a-b)){
+  if(questions.length===5)break;
+  questions.push(...buildSession(bank,{category:'all',level:'all',mode:'mixed',count:5-questions.length},stage.entryIds.filter(id=>count(id)===exposure),rng));
+ }
  if(questions.length!==5)throw Error('このステージの出題に必要なことばが足りません。');
  return questions;
 }

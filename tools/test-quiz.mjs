@@ -6,7 +6,7 @@ const entries=JSON.parse(read('../src/data/entries.json'));
 const cards=JSON.parse(read('../src/data/practice.json'));
 const compiled=ts.transpileModule(read('../src/engines/quizEngine.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
 const engine=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
-const {quizTypes,availableCount,buildSession,isCorrect,retryQuestions,buildQuestion}=engine;
+const {quizTypes,availableCount,buildSession,isCorrect,retryQuestions,buildQuestion,confusable}=engine;
 const bank={entries,cards};
 const index=new Map(entries.map(e=>[e.id,e]));
 assert.equal(cards.length,221);
@@ -45,6 +45,13 @@ for(const category of ['all','proverb','yoji','idiom'])for(const level of ['all'
    const labels=q.options.map(o=>o.picture?o.picture.path:o.label);
    assert.equal(new Set(labels).size,labels.length);
    assert(q.options.every(o=>o.label||o.picture));
+   if(['meaning-word','word-meaning','image-word','word-image','context','reading','relation'].includes(q.type)){
+    const answer=index.get(q.answer);assert(answer);
+    for(const o of q.options.filter(o=>o.id!==q.answer)){
+     const other=index.get(o.id);assert(other);assert(!confusable(e,other),'ambiguous target distractor '+e.id+' '+other.id);
+     assert(!confusable(answer,other),'ambiguous answer distractor '+answer.id+' '+other.id);
+    }
+   }
   }else if(q.mode==='order'){
    assert.equal(q.tiles.length,4);assert.equal(new Set(q.tiles.map(t=>t.id)).size,4);
    assert.notEqual(q.tiles.map(t=>t.char).join(''),q.answer);
@@ -63,4 +70,10 @@ assert.equal(one.length,1);assert.equal(one[0].entryId,'idiom-0001');
 assert.equal(buildSession(bank,{category:'idiom',level:'all',mode:'order',count:10},undefined,rng).length,0);
 assert.equal(buildSession(bank,{category:'all',level:'all',mode:'mixed',count:0}).length,0);
 for(const c of cards){const e=index.get(c.entryId);for(const type of quizTypes){const q=buildQuestion(bank,e,c,type,()=>.99999);if(q?.mode==='order')assert.notEqual(q.tiles.map(t=>t.char).join(''),q.answer)}}
+// Synthetic fixtures verify symmetric and shared-alias exclusions independently.
+const a={...entries[0],id:'proverb-9001',word:'語句甲',meaning:'意味甲',synonyms:['共通の表現']};
+const b={...entries[1],id:'proverb-9002',word:'語句乙',meaning:'意味乙',synonyms:['共通の表現']};
+assert(confusable(a,b)&&confusable(b,a));
+assert(confusable({...a,synonyms:[]},{...b,synonyms:[a.word]}));
+for(const [a,b] of [['proverb-0005','proverb-0006'],['idiom-0049','idiom-0050']])assert(confusable(index.get(a),index.get(b)));
 console.log('Quiz engine: '+sessions+' filter combinations, '+questions+' generated questions; '+JSON.stringify(counts));

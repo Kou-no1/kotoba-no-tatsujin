@@ -1,7 +1,7 @@
 [
   {
     "entryId": "proverb-0001",
-    "context": "木登りが得意な猿でも、時には枝から落ちる。",
+    "context": "工作が得意な友達でも、今日は寸法を間違えて作り直すことになった。",
     "blank": "落ちる",
     "wrongFill": [
       "のぼる",
@@ -81,7 +81,7 @@
   },
   {
     "entryId": "proverb-0005",
-    "context": "なかなか上達しなくても、毎日練習を続けることで力がついた。",
+    "context": "何か月も練習してなかなか上達せずにつらかったが、あきらめず続けて、ようやく演奏できるようになった。",
     "blank": "三年",
     "wrongFill": [
       "三日",
@@ -90,7 +90,6 @@
     ],
     "distractors": [
       "proverb-0002",
-      "proverb-0006",
       "proverb-0015",
       "proverb-0017",
       "proverb-0021"
@@ -108,7 +107,6 @@
     ],
     "distractors": [
       "proverb-0002",
-      "proverb-0005",
       "proverb-0015",
       "proverb-0017",
       "proverb-0021"
@@ -157,7 +155,7 @@
   },
   {
     "entryId": "proverb-0009",
-    "context": "同時に二つの獲物を捕まえようとして、どちらも逃してしまった。",
+    "context": "二つの係の仕事を同時に引き受けたが、どちらも中途半端になり、結局どちらも終わらなかった。",
     "blank": "一兎",
     "wrongFill": [
       "一羽",
@@ -3405,7 +3403,6 @@
     "wrongFill": [],
     "distractors": [
       "idiom-0047",
-      "idiom-0050",
       "idiom-0051",
       "idiom-0053",
       "idiom-0054"
@@ -3419,7 +3416,6 @@
     "wrongFill": [],
     "distractors": [
       "idiom-0047",
-      "idiom-0049",
       "idiom-0051",
       "idiom-0053",
       "idiom-0054"

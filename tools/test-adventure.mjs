@@ -195,6 +195,28 @@ assert.throws(()=>core.closeSession(active,active.adventure.active.id));
  assert(core.adventureProfile(infinity,bank,true).medals.find(m=>m.id==='endless-110').earned);
  assert.deepEqual(core.adventureProfile(JSON.parse(JSON.stringify(state)),bank,true),progressProfile);
  assert.equal(progressProfile.categories.reduce((n,c)=>n+c.total,0),221);
+ // Measure coverage under sequential study without touching the user's stored data.
+ const levelOne=bank.entries.filter(e=>e.level===1).map(e=>e.id);
+ let coverage=learn.emptyLearning(),firstChapter=new Set(),firstChapterQuestions=0;
+ for(let floor=1;floor<=10;floor++){
+  const qs=core.floorQuestions(bank,floor,rng,coverage);
+  assert(qs.every(q=>levelOne.includes(q.entryId)));
+  for(const q of qs){firstChapter.add(q.entryId);coverage=learn.applyAttempt(coverage,{entryId:q.entryId,type:q.type,correct:true,at});firstChapterQuestions++}
+ }
+ assert.equal(firstChapterQuestions,55);
+ assert.equal(firstChapter.size,levelOne.length,'first chapter covers all 44 starter words before repeat');
+ for(let n=1;n<=36;n++){
+  let rehearsal=learn.emptyLearning();const encountered=new Set();
+  for(let attempt=0;attempt<2;attempt++){
+   const qs=core.worldQuestions(bank,n,rng,rehearsal);assert.equal(qs.length,5);
+   for(const q of qs){encountered.add(q.entryId);rehearsal=learn.applyAttempt(rehearsal,{entryId:q.entryId,type:q.type,correct:true,at})}
+  }
+  assert.deepEqual(encountered,new Set(core.worldStage(n).entryIds),'two passes cover stage '+n);
+ }
+ let minLevel=1;
+ for(let n=1;n<=100;n+=10){const spec=core.floorSpec(n),min=Math.min(...spec.zone.levels);assert(min>=minLevel,'chapter must not drop difficulty');minLevel=min}
+ assert.deepEqual(core.floorSpec(100).zone.levels,[4]);
+ console.log('Coverage: 55 starter questions cover 44 words; 36 stages cover every assigned word within two passes; chapter level minima monotonic.');
  console.log('Profile: 15 derived medals, previous saves and all category totals validated.');
  console.log('Endless: 101–150F, adaptive review, access gates, bounded history and first-clear rewards; wardrobe: fixed prices, ownership, replay and legacy saves validated.');
  console.log('Detective: four case formats, 21 questions per full run, saved attempts and first-clear reward validated.');

@@ -154,7 +154,7 @@ export function Adventure(){
   if(await change(old=>{
    if(finishedId&&adventure(old).active?.id!==finishedId)throw Error('冒険の記録が更新されています。もう一度開いてね。');
    const base=finishedId?closeSession(old,finishedId):old;
-   const questions=caseId?detectiveQuestions(practiceBank,comics,caseId):stage!==undefined?worldQuestions(practiceBank,stage):floor===null?trainingQuestions(practiceBank,base,kind):floor>100?endlessQuestions(practiceBank,base,floor):floorQuestions(practiceBank,floor);
+   const questions=caseId?detectiveQuestions(practiceBank,comics,caseId):stage!==undefined?worldQuestions(practiceBank,stage,Math.random,base):floor===null?trainingQuestions(practiceBank,base,kind):floor>100?endlessQuestions(practiceBank,base,floor):floorQuestions(practiceBank,floor,Math.random,base);
    if(!questions.length)throw Error('今は対象のことばがありません。ほかの修練を選んでね。');
    return startSession(base,{id,kind:caseId?'detective':stage!==undefined?'world':floor===null?'training':floor>100?'endless':'tower',floor,stage,caseId,questions,answers:[],cursor:0,startedAt},adventureAccess.floorLimit,adventureAccess.worldLimit,adventureAccess.hasAccess('detective.full'),adventureAccess.hasAccess('tower.endless'));
   })){setPulse(null);setView('battle');window.scrollTo(0,0)}
@@ -263,7 +263,7 @@ export function Adventure(){
   </>}
   {view==='world'&&<>
    <div className="adv-summary"><div><small>攻略したステージ</small><strong>{worldDone} / 36</strong></div><div><small>新しいことば</small><strong>221語</strong></div></div>
-   <p className="adv-hint">まず絵と意味で6〜7語を学び、5問中4問正解で次のステージへ。各エリアの最後には特別な初回クリア報酬があるよ。</p>
+   <p className="adv-hint">まず絵と意味で6〜7語を学び、5問中4問正解で次のステージへ。再挑戦では、まだ出題されていないことばを優先するよ。各エリアの最後には特別な初回クリア報酬があるよ。</p>
    {active&&<button className="adv-main-button" onClick={()=>go('battle')}>進行中の冒険に戻る</button>}
    {worldRegions.map((region,i)=><div className="adv-zone" key={region.name} style={{borderColor:region.color}}>
     {worldArt[i]&&<Art picture={worldArt[i]!} className="adv-region-art"/>}

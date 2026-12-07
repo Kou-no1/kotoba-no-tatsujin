@@ -61,15 +61,54 @@ function getPicture(e:Entry):Picture|undefined{
   const path=e.images[e.imageKind];
   return path?{path,alt:e.imageAlt}:undefined;
 }
+// Conservative exclusions: not a claim that all expressions in a group are synonyms.
+// Similar lessons or overlapping usage can make two choices defensible for a learner.
+const confusionGroups=[
+ ['proverb-0005','proverb-0006','proverb-0078'],
+ ['idiom-0006','idiom-0013','idiom-0049','idiom-0050'],
+ ['proverb-0002','proverb-0036','proverb-0068'],
+ ['proverb-0012','proverb-0036'],
+ ['proverb-0024','proverb-0025'],
+ ['yoji-0022','yoji-0040','yoji-0062'],
+ ['yoji-0028','yoji-0029'],
+ ['yoji-0005','yoji-0027','yoji-0055'],
+ ['yoji-0006','yoji-0035','yoji-0052','yoji-0066'],
+ ['yoji-0012','yoji-0038'],
+ ['yoji-0020','yoji-0044','yoji-0064'],
+ ['yoji-0002','yoji-0013','yoji-0018'],
+ ['yoji-0026','yoji-0031'],
+ ['idiom-0001','idiom-0005'],
+ ['idiom-0002','idiom-0039'],
+ ['idiom-0007','idiom-0030'],
+ ['idiom-0010','idiom-0028'],
+ ['idiom-0029','idiom-0042'],
+ ['idiom-0031','idiom-0069'],
+ ['idiom-0004','idiom-0046'],
+ ['idiom-0038','idiom-0058'],
+ ['idiom-0054','idiom-0059'],
+ ['idiom-0039','idiom-0069'],
+ ['idiom-0055','idiom-0070']
+] as const;
+export function confusable(a:Entry,b:Entry):boolean{
+ return a.id===b.id||normalizeAnswer(a.word)===normalizeAnswer(b.word)||normalizeAnswer(a.meaning)===normalizeAnswer(b.meaning)||
+ a.synonyms.includes(b.word)||b.synonyms.includes(a.word)||a.synonyms.some(s=>b.synonyms.includes(s))||
+ confusionGroups.some(g=>g.some(id=>id===a.id)&&g.some(id=>id===b.id));
+}
 function distractorEntries(bank:Bank,entry:Entry,card:PracticeCard):Entry[]{
   const byId=new Map(bank.entries.map(e=>[e.id,e]));
   return [...new Set(card.distractors)].flatMap(id=>{
     const e=byId.get(id);
-    return e&&e.id!==entry.id&&e.category===entry.category&&!entry.synonyms.includes(e.word)&&!e.synonyms.includes(entry.word)?[e]:[];
+    return e&&e.category===entry.category&&!confusable(entry,e)?[e]:[];
   });
 }
 function similarEntries(bank:Bank,entry:Entry):Entry[]{
   return bank.entries.filter(e=>e.id!==entry.id&&entry.synonyms.includes(e.word));
+}
+function relationOthers(bank:Bank,entry:Entry,card:PracticeCard,similar:Entry):Entry[]{
+ return distractorEntries(bank,entry,card).filter(e=>!confusable(similar,e));
+}
+function validRelationAnswers(bank:Bank,entry:Entry,card:PracticeCard):Entry[]{
+ return similarEntries(bank,entry).filter(s=>new Set(relationOthers(bank,entry,card,s).map(e=>e.word)).size>=3);
 }
 function blankedWord(entry:Entry,card:PracticeCard):string{
   if(!card.blank)return '';
@@ -78,14 +117,15 @@ function blankedWord(entry:Entry,card:PracticeCard):string{
 }
 function availableTypes(bank:Bank,entry:Entry,card:PracticeCard):QuizType[]{
   const others=distractorEntries(bank,entry,card);
-  const enough=others.length>=3;
+  const enough=new Set(others.map(e=>e.word)).size>=3;
+  const distinct=(key:(e:Entry)=>string|undefined)=>new Set(others.map(key).filter(v=>v&&v!==key(entry))).size>=3;
   const types:QuizType[]=[];
   if(enough){
-    if(card.image&&getPicture(entry)){types.push('image-word');if(others.filter(e=>getPicture(e)).length>=3)types.push('word-image')}
-    if(others.filter(e=>e.meaning!==entry.meaning).length>=3)types.push('meaning-word','word-meaning');
+    if(card.image&&getPicture(entry)){types.push('image-word');if(distinct(e=>getPicture(e)?.path))types.push('word-image')}
+    types.push('meaning-word');if(distinct(e=>e.meaning))types.push('word-meaning');
     if(new Set(others.map(e=>e.reading).filter(r=>r!==entry.reading)).size>=3)types.push('reading');
     if(card.context&&!card.context.includes(entry.word))types.push('context');
-    if(similarEntries(bank,entry).length>0)types.push('relation');
+    if(validRelationAnswers(bank,entry,card).length>0)types.push('relation');
   }
   if(blankedWord(entry,card)&&card.wrongFill.length===3&&new Set([card.blank,...card.wrongFill]).size===4)types.push('fill');
   if(entry.category==='yoji'&&Array.from(entry.word).length===4&&new Set(entry.word).size>1)types.push('order');
@@ -181,11 +221,11 @@ export function buildQuestion(bank:Bank,entry:Entry,card:PracticeCard,type:QuizT
       q.options=shuffle([{id:'usage-correct',label:entry.example},{id:'usage-wrong',label:card.usage.wrong}],rng);
       break;
     case 'relation':{
-      const similar=shuffle(similarEntries(bank,entry),rng)[0];
+      const similar=shuffle(validRelationAnswers(bank,entry,card),rng)[0];
       if(!similar)return null;
       q.prompt='意味や考え方が近い言葉を選ぼう。';q.display=entry.word;q.answerText=similar.word;
       q.explanation=entry.word+'：'+entry.meaning+' ／ '+similar.word+'：'+similar.meaning;
-      if(!choose(wordChoice(similar),selectOthers(bank,entry,card,rng).map(wordChoice)))return null;
+      if(!choose(wordChoice(similar),shuffle(relationOthers(bank,entry,card,similar),rng).filter((e,i,a)=>a.findIndex(x=>x.word===e.word)===i).slice(0,3).map(wordChoice)))return null;
       break;
     }
   }
@@ -197,9 +237,8 @@ export function buildSession(bank:Bank,settings:QuizSettings,scope?:readonly str
   const questions:Question[]=[];
   const used=new Map<QuizType,number>();
   for(const candidate of candidates){
-    const type=shuffle(candidate.types,rng).sort((a,b)=>(used.get(a)||0)-(used.get(b)||0))[0];
-    const q=buildQuestion(bank,candidate.entry,candidate.card,type,rng);
-    if(q){questions.push(q);used.set(type,(used.get(type)||0)+1)}
+    const modes=shuffle(candidate.types,rng).sort((a,b)=>(used.get(a)||0)-(used.get(b)||0));
+    for(const type of modes){const q=buildQuestion(bank,candidate.entry,candidate.card,type,rng);if(q){questions.push(q);used.set(type,(used.get(type)||0)+1);break}}
     if(questions.length>=settings.count)break;
   }
   return questions;
