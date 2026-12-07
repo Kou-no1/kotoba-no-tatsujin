@@ -117,3 +117,13 @@
 .adv-endless-art .adv-tower-zone-hall,.adv-endless-art .adv-tower-zone-guardian{height:clamp(125px,25vw,210px);border-color:#cfb77d}
 .adv-scene-endless .adv-scene-shade{background:linear-gradient(180deg,#151c3988,#151c3922 42%,#101e39dd)}
 .adv-scene-endless .adv-magic-emblem{border-color:#e2c080;color:#ffeab6;background:radial-gradient(ellipse,#5769a3,#252b50);box-shadow:0 0 15px #d0bbf055}
+
+/* Readable and reachable at narrow phone widths; disabled cards state their reason. */
+.adv-menu-card:disabled{opacity:.68;cursor:default}
+.adv-question-heading{scroll-margin-top:12px;overflow-wrap:anywhere}
+.adv-question-heading:focus{outline:none}
+.adv-recovery-link{display:block;padding:12px;color:#ffe1a0;text-align:center;min-height:44px;text-decoration:underline}
+.adv-level progress{min-width:0;max-width:100%}
+.adv-profile,.adv-media-settings,.adv-zone,.adv-record-hero{min-width:0}
+.adv-controls>*{min-width:0}
+@media(max-width:360px){.adventure{padding:9px;gap:10px}.adv-profile{padding:9px;gap:8px}.adv-profile-symbol{width:34px;height:34px;font-size:20px}.adv-crystals strong{font-size:14px}.adv-level strong{font-size:14px}.adv-zone-header{gap:7px}.adv-zone-header .adv-emblem{width:34px;height:34px}.adv-floor strong{font-size:12px}.adv-floor small{font-size:10px}.adv-menu-card{padding:11px;gap:8px}.adv-menu-card strong{font-size:16px}.adv-controls{flex-direction:column;align-items:stretch}.adv-media-settings button{font-size:12px;padding:8px 6px}}

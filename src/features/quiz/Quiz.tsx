@@ -81,7 +81,8 @@ export function Quiz({focusId,reviewScope,rankIndex,onExit}:{focusId:string|null
   const scope=focus?[focus.id]:reviewScope;
   const rank=rankIndex===undefined?undefined:ranks[rankIndex];
   const exam=!!rank;
-  const [saveStatus,setSaveStatus]=useState('');
+  const [saveStatus,setSaveStatus]=useState<'idle'|'saving'|'saved'|'failed'>('idle');
+  const saving=useRef(false),saveTask=useRef<(()=>Promise<unknown>)|null>(null);
   const [settings,setSettings]=useState<QuizSettings>(()=>rank?{...defaults,level:rank.level as QuizSettings['level'],mode:'meaning-word',count:10}:focus?{...defaults,category:focus.category,level:focus.level,count:1}:defaults);
   const [step,setStep]=useState(focus||reviewScope?2:0);
   const [questions,setQuestions]=useState<Question[]>([]);
@@ -98,23 +99,28 @@ export function Quiz({focusId,reviewScope,rankIndex,onExit}:{focusId:string|null
   const count=countFor(settings.mode);
   function start(batch:Question[]){
     if(!batch.length){setError('この条件で出題できる問題がありません。条件を選び直そう。');return}
-    setSaveStatus('');setQuestions(batch);setResponses([]);setPosition(0);setError('');setRun(v=>v+1);nextLock.current=false;setScreen('playing');
+    setSaveStatus('idle');saveTask.current=null;setQuestions(batch);setResponses([]);setPosition(0);setError('');setRun(v=>v+1);nextLock.current=false;setScreen('playing');
   }
   function begin(requested:number){
     const config={...settings,count:requested};setSettings(config);
     start(buildSession(practiceBank,config,scope));
   }
+  function retrySave(){
+    if(saving.current||!saveTask.current)return;
+    saving.current=true;setSaveStatus('saving');
+    void saveTask.current().then(()=>{saveTask.current=null;setSaveStatus('saved')}).catch(()=>setSaveStatus('failed')).finally(()=>{saving.current=false});
+  }
   function next(){
     if(nextLock.current)return;
     nextLock.current=true;
     if(position+1>=questions.length){
-      setScreen('result');window.scrollTo(0,0);setSaveStatus('保存中…');
+      setScreen('result');window.scrollTo(0,0);
       const at=new Date().toISOString();
-      updateLearning(old=>{
+      saveTask.current=()=>updateLearning(old=>{
         const next=completeSession(old,responses,at);
         if(rank&&responses.length===10)return {...next,ranks:[...next.ranks,{rank:rank.index,score:responses.filter(r=>r.correct).length,total:10,at}]};
         return next;
-      }).then(()=>setSaveStatus('この端末に保存しました')).catch(()=>setSaveStatus('保存できませんでした。結果を確認してください。'));
+      });retrySave();
     }
     else setPosition(p=>p+1);
   }
@@ -149,13 +155,14 @@ export function Quiz({focusId,reviewScope,rankIndex,onExit}:{focusId:string|null
     {screen==='playing'&&questions[position]&&<QuestionView key={run+':'+position} q={questions[position]} exam={exam} number={position+1} total={questions.length} onAnswer={r=>setResponses(prev=>[...prev,r])} onNext={next} onQuit={()=>{if(window.confirm('練習を中止しますか？ この回の結果は残りません。'))changeSettings()}}/>}
     {screen==='result'&&<div className="quiz-results">
       <div className="quiz-result-hero"><p className="quiz-kicker">{exam?rank!.label+' 練習検定終了':'練習終了'}</p><h2>{exam?(correct>=9&&responses.length===10?'合格！':'もう一度挑戦しよう'):rate===100?'全問正解！':rate>=80?'よくできました！':'おつかれさま！'}</h2><div className="quiz-score"><strong>{correct}</strong><span> / {responses.length} 問正解</span></div><p>正答率 {rate}%</p><progress className="quiz-progress" max={100} value={rate} aria-label={'正答率 '+rate+'%'} /></div>
-      <div className="quiz-result-actions">{!exam&&wrong.length>0&&<button className="primary" onClick={()=>start(retryQuestions(wrong.map(r=>r.question)))}>間違えた {wrong.length} 問をもう一度</button>}<button className="secondary" onClick={()=>begin(settings.count)}>同じ条件で再挑戦</button><button className="secondary" onClick={changeSettings}>条件を選び直す</button></div>
+      {saveStatus==='failed'&&<div className="notice" role="alert"><p>保存できませんでした。結果はこの画面に残っています。記録を消さずに、もう一度保存を試してください。</p><button className="primary" onClick={retrySave}>もう一度保存する</button></div>}
+      <div className="quiz-result-actions">{!exam&&wrong.length>0&&<button className="primary" disabled={saveStatus!=='saved'} onClick={()=>start(retryQuestions(wrong.map(r=>r.question)))}>間違えた {wrong.length} 問をもう一度</button>}<button className="secondary" disabled={saveStatus!=='saved'} onClick={()=>begin(settings.count)}>同じ条件で再挑戦</button><button className="secondary" disabled={saveStatus!=='saved'} onClick={changeSettings}>条件を選び直す</button>{saveStatus==='failed'&&<button className="secondary" onClick={()=>{if(window.confirm('今回の結果を保存せず終了しますか？'))changeSettings()}}>保存せず終了する</button>}</div>
       <h3>答え合わせ</h3>
       <div className="quiz-review-list">{responses.map(r=>{
         const e=entries.find(x=>x.id===r.question.entryId)!;
         return <article className="quiz-review" key={r.question.id}><div className="quiz-review-title"><span className={r.correct?'review-good':'review-bad'}>{r.correct?'○':'×'}</span><div><small>{quizLabels[r.question.type]}</small><strong>{e.word}</strong></div><a href={'#/dictionary/'+e.id}>図鑑 →</a></div>{!r.correct&&<p>あなたの答え：{responseLabel(r.question,r.value)}</p>}<p><strong>答え：</strong>{r.question.answerText}</p><p>{r.question.explanation}</p></article>
       })}</div>
-      <p className="quiz-caption" role="status">{saveStatus}</p>{exam&&<a className="secondary" href="#/records">記録・認定証を見る →</a>}
+      <p className="quiz-caption" role="status">{saveStatus==='saving'?'保存中…':saveStatus==='saved'?'この端末に保存しました':saveStatus==='failed'?'保存の再試行が必要です。':''}</p>{exam&&saveStatus==='saved'&&<a className="secondary" href="#/records">記録・認定証を見る →</a>}
     </div>}
   </section>
 }
