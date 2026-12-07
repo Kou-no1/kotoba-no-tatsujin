@@ -1291,9 +1291,13 @@
   },
   {
     "entryId": "proverb-0031",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "散歩に出かけたら急な雨に降られたが、帰り道で久しぶりの友達に会えた。",
+    "blank": "棒",
+    "wrongFill": [
+      "石",
+      "枝",
+      "壁"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1308,9 +1312,13 @@
   },
   {
     "entryId": "proverb-0032",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "いつもより早く起きたので、静かな時間に宿題を終え、朝ごはんもゆっくり食べられた。",
+    "blank": "三文",
+    "wrongFill": [
+      "一文",
+      "五文",
+      "十文"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1325,9 +1333,13 @@
   },
   {
     "entryId": "proverb-0033",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "きれいな包装のお菓子より、見た目は地味でもおいしくて量の多いものを選んだ。",
+    "blank": "団子",
+    "wrongFill": [
+      "桜",
+      "月",
+      "雪"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1342,9 +1354,13 @@
   },
   {
     "entryId": "proverb-0034",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "普段は優しい先生も、同じ約束を何度も破られて、とうとう厳しく注意した。",
+    "blank": "三度",
+    "wrongFill": [
+      "一度",
+      "五度",
+      "十度"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1359,9 +1375,13 @@
   },
   {
     "entryId": "proverb-0035",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "新しい提案をして周りより目立った人が、内容とは関係なく批判されてしまった。",
+    "blank": "杭",
+    "wrongFill": [
+      "柱",
+      "枝",
+      "旗"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1376,9 +1396,13 @@
   },
   {
     "entryId": "proverb-0036",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "初めて使う道具は安全だと聞いていたが、説明書を読み、動作を一つずつ確かめてから使った。",
+    "blank": "石橋",
+    "wrongFill": [
+      "丸木橋",
+      "鉄橋",
+      "吊り橋"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0003",
@@ -1393,9 +1417,13 @@
   },
   {
     "entryId": "proverb-0037",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "発表会で舞台に立つ人の陰で、照明や道具の準備をしてみんなを支えた人がいた。",
+    "blank": "縁",
+    "wrongFill": [
+      "屋根",
+      "机",
+      "床板"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1410,9 +1438,13 @@
   },
   {
     "entryId": "proverb-0038",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "大きな池の水が減っているときに、コップ一杯の水を足しても水位はほとんど変わらなかった。",
+    "blank": "水",
+    "wrongFill": [
+      "雪",
+      "土",
+      "砂"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1427,9 +1459,13 @@
   },
   {
     "entryId": "proverb-0039",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "展示会に立派な作品が少なかったが、小さな飾りも並べると、何もないよりにぎやかになった。",
+    "blank": "枯れ木",
+    "wrongFill": [
+      "若木",
+      "苗木",
+      "大木"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1444,9 +1480,13 @@
   },
   {
     "entryId": "proverb-0040",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "山からの景色を見たいが、悪天候で登るのは危険だと思い、どうするか迷っている。",
+    "blank": "命",
+    "wrongFill": [
+      "時間",
+      "お金",
+      "荷物"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0003",
@@ -1461,9 +1501,13 @@
   },
   {
     "entryId": "proverb-0041",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "楽しみにしていた行事が中止になり、さらに帰り道で大切な持ち物をなくした。",
+    "blank": "蜂",
+    "wrongFill": [
+      "雨",
+      "風",
+      "雪"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1478,9 +1522,13 @@
   },
   {
     "entryId": "proverb-0042",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "分からない問題を質問するのは少し恥ずかしいが、聞かないままではずっと理解できずに困る。",
+    "blank": "一生",
+    "wrongFill": [
+      "一日",
+      "一年",
+      "一月"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1495,9 +1543,13 @@
   },
   {
     "entryId": "proverb-0043",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "大きな失敗をして対策を立てたのに、しばらくたって困った気持ちを忘れ、また対策を怠った。",
+    "blank": "喉元",
+    "wrongFill": [
+      "足元",
+      "手元",
+      "耳元"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1512,9 +1564,13 @@
   },
   {
     "entryId": "proverb-0044",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "値段だけで安いかばんを買ったが、すぐに壊れて買い直し、結局余計にお金がかかった。",
+    "blank": "銭",
+    "wrongFill": [
+      "時",
+      "品",
+      "服"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1529,9 +1585,13 @@
   },
   {
     "entryId": "proverb-0045",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "人との約束を何度も破ったため、次からは約束を守ると言っても信じてもらえなくなった。",
+    "blank": "錆",
+    "wrongFill": [
+      "傷",
+      "泥",
+      "砂"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1546,9 +1606,13 @@
   },
   {
     "entryId": "proverb-0046",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "虫が大好きな子が自分から毎日観察を続け、いつの間にか詳しい知識を身につけていた。",
+    "blank": "上手",
+    "wrongFill": [
+      "名人",
+      "達人",
+      "先生"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1563,9 +1627,13 @@
   },
   {
     "entryId": "proverb-0047",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "実験が失敗した理由を調べて方法を改めたところ、次の実験ではうまくいった。",
+    "blank": "成功",
+    "wrongFill": [
+      "後悔",
+      "心配",
+      "休息"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1580,9 +1648,13 @@
   },
   {
     "entryId": "proverb-0048",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "友達が自分の知らないところで悪口を言っていたことを知らず、心を乱されることなく過ごしていた。",
+    "blank": "仏",
+    "wrongFill": [
+      "鬼",
+      "神様",
+      "仙人"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1597,9 +1669,13 @@
   },
   {
     "entryId": "proverb-0049",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "野外活動から帰る前に、ごみを拾い、借りた場所を来たときと同じようにきれいにした。",
+    "blank": "跡",
+    "wrongFill": [
+      "道",
+      "空",
+      "池"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1614,9 +1690,13 @@
   },
   {
     "entryId": "proverb-0050",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "初めての発表を難しそうだと心配していたが、実際に話し始めたら落ち着いて最後までできた。",
+    "blank": "産む",
+    "wrongFill": [
+      "寝る",
+      "待つ",
+      "走る"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1631,9 +1711,13 @@
   },
   {
     "entryId": "proverb-0051",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "自転車の乗り方を説明で覚えるだけではうまく乗れず、実際に何度も練習して乗れるようになった。",
+    "blank": "慣れろ",
+    "wrongFill": [
+      "休め",
+      "急げ",
+      "考えろ"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1648,9 +1732,13 @@
   },
   {
     "entryId": "proverb-0052",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "一人では解決できない問題を友達二人と考えたら、三人の意見を合わせてよい方法が見つかった。",
+    "blank": "文殊",
+    "wrongFill": [
+      "大仏",
+      "天狗",
+      "地蔵"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1665,9 +1753,13 @@
   },
   {
     "entryId": "proverb-0053",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "何度意見を伝えても相手の反応がなく、話し合いが少しも進まなかった。",
+    "blank": "暖簾",
+    "wrongFill": [
+      "障子",
+      "柱",
+      "雨戸"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1682,9 +1774,13 @@
   },
   {
     "entryId": "proverb-0054",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "ある人が不正をしたという知らせが、短い間に遠くの町にまで伝わった。",
+    "blank": "千里",
+    "wrongFill": [
+      "十里",
+      "百里",
+      "一里"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1699,9 +1795,13 @@
   },
   {
     "entryId": "proverb-0055",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "とても仲のよい友達の家でも、勝手に物を借りず、使う前にきちんと許可を得た。",
+    "blank": "礼儀",
+    "wrongFill": [
+      "秘密",
+      "競争",
+      "遠慮"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1716,9 +1816,13 @@
   },
   {
     "entryId": "proverb-0056",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "逆上がりに何度も失敗したが、落ち込んでもまた立ち上がり、練習をやめなかった。",
+    "blank": "八起き",
+    "wrongFill": [
+      "七起き",
+      "六起き",
+      "五起き"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1733,9 +1837,13 @@
   },
   {
     "entryId": "proverb-0057",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "安全対策を十分にしたうえで、失敗するかもしれない難しい研究に挑んだからこそ、大きな発見ができた。",
+    "blank": "虎子",
+    "wrongFill": [
+      "鹿の子",
+      "小鳥",
+      "子犬"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1750,9 +1858,13 @@
   },
   {
     "entryId": "proverb-0058",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "同じ種類の絵でも、技術や仕上がりを比べると、二つの作品には大きな差があった。",
+    "blank": "すっぽん",
+    "wrongFill": [
+      "かめ",
+      "かえる",
+      "かに"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1767,9 +1879,13 @@
   },
   {
     "entryId": "proverb-0059",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "大きな団体の一員になるより、小さな団体で責任を持ってみんなをまとめる役を選びたいと思った。",
+    "blank": "鰯",
+    "wrongFill": [
+      "鯉",
+      "鯖",
+      "鮭"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1784,9 +1900,13 @@
   },
   {
     "entryId": "proverb-0060",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "初めての土地で旅の仲間と助け合い、現地の人の親切にも支えられて無事に旅を終えた。",
+    "blank": "道連れ",
+    "wrongFill": [
+      "寄り道",
+      "近道",
+      "遠回り"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1801,9 +1921,13 @@
   },
   {
     "entryId": "proverb-0061",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "限られた時間はお金と同じように大切だと考え、何をするか計画して過ごした。",
+    "blank": "金",
+    "wrongFill": [
+      "銀",
+      "石",
+      "水"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1818,9 +1942,13 @@
   },
   {
     "entryId": "proverb-0062",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "畑の作業で困ったとき、長年農業をしてきた祖父の経験からよい方法を教えてもらった。",
+    "blank": "年の功",
+    "wrongFill": [
+      "若さ",
+      "力",
+      "速さ"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1835,9 +1963,13 @@
   },
   {
     "entryId": "proverb-0063",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "小さな設備の不具合をそのままにしていたため、後になって大きな故障につながった。",
+    "blank": "蟻",
+    "wrongFill": [
+      "蜂",
+      "蚊",
+      "蝶"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0003",
@@ -1852,9 +1984,13 @@
   },
   {
     "entryId": "proverb-0064",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "普段は作業着の人が式典に合わせて身なりを整えると、とても立派な印象になった。",
+    "blank": "衣装",
+    "wrongFill": [
+      "道具",
+      "帽子",
+      "食事"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1869,9 +2005,13 @@
   },
   {
     "entryId": "proverb-0065",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "小さな荷物にも使えるので、入れ物を一つ買うなら容量の大きなものにしようと考えた。",
+    "blank": "兼ねる",
+    "wrongFill": [
+      "超える",
+      "分ける",
+      "隠す"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1886,9 +2026,13 @@
   },
   {
     "entryId": "proverb-0066",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "長い道のりの九割を終えたが、最後の難所が残っているので、まだ半分だと思うくらい気を引き締めた。",
+    "blank": "九十",
+    "wrongFill": [
+      "十",
+      "二十",
+      "五十"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1903,9 +2047,13 @@
   },
   {
     "entryId": "proverb-0067",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "発表者は質問を受けると、少しも言葉につまらず、次々に説明した。",
+    "blank": "立て板",
+    "wrongFill": [
+      "横板",
+      "窓",
+      "机"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1920,9 +2068,13 @@
   },
   {
     "entryId": "proverb-0068",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "早く提出しようと焦って計算の確認を省いたため、間違いが多くなった。",
+    "blank": "仕損じる",
+    "wrongFill": [
+      "成し遂げる",
+      "仕上げる",
+      "整える"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0003",
@@ -1937,9 +2089,13 @@
   },
   {
     "entryId": "proverb-0069",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "別の部屋にいる人へ何人もの人を通して指示を伝えるので、思いどおりに伝わらずもどかしい。",
+    "blank": "目薬",
+    "wrongFill": [
+      "薬箱",
+      "手紙",
+      "雨水"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1954,9 +2110,13 @@
   },
   {
     "entryId": "proverb-0070",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "自分の家の庭も十分きれいなのに、隣の家の庭だけが特によく見える。",
+    "blank": "芝生",
+    "wrongFill": [
+      "屋根",
+      "花壇",
+      "庭木"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1971,9 +2131,13 @@
   },
   {
     "entryId": "proverb-0071",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "応募の準備をしっかり済ませたので、焦らず落ち着いて結果の知らせを待つことにした。",
+    "blank": "果報",
+    "wrongFill": [
+      "朗報",
+      "予報",
+      "報告"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -1988,9 +2152,13 @@
   },
   {
     "entryId": "proverb-0072",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "荷物が多くて運べず困っていたとき、ちょうど車を出してくれる人が現れた。",
+    "blank": "船",
+    "wrongFill": [
+      "橋",
+      "車",
+      "道"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -2005,9 +2173,13 @@
   },
   {
     "entryId": "proverb-0073",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "計画を実現するために、まず協力してくれそうな関係者に説明し、理解を得てから責任者に提案した。",
+    "blank": "馬",
+    "wrongFill": [
+      "弓",
+      "的",
+      "矢"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -2022,9 +2194,13 @@
   },
   {
     "entryId": "proverb-0074",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "生活が苦しくても、誇りを失わないようにと、空腹を表に出さずに振る舞った。",
+    "blank": "高楊枝",
+    "wrongFill": [
+      "竹箸",
+      "扇子",
+      "茶碗"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -2039,9 +2215,13 @@
   },
   {
     "entryId": "proverb-0075",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "長年身につけた楽器の技術を生かして演奏の仕事ができ、生活を支える助けになった。",
+    "blank": "芸",
+    "wrongFill": [
+      "金",
+      "力",
+      "運"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -2056,9 +2236,13 @@
   },
   {
     "entryId": "proverb-0076",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "子どもが星に強い興味を持ったので、その意欲が高いうちに観察の仕方を教えた。",
+    "blank": "鉄",
+    "wrongFill": [
+      "石",
+      "木",
+      "紙"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -2073,9 +2257,13 @@
   },
   {
     "entryId": "proverb-0077",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "表では親切そうにほめていた人が、実は相手を困らせようと考えていた。",
+    "blank": "剣",
+    "wrongFill": [
+      "盾",
+      "鏡",
+      "花"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -2090,9 +2278,13 @@
   },
   {
     "entryId": "proverb-0078",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "小さな工夫でも長い年月をかけて続けたことで、硬い石に水滴が穴を開けるように、難しい課題を解決できた。",
+    "blank": "穿つ",
+    "wrongFill": [
+      "割る",
+      "磨く",
+      "運ぶ"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -2107,9 +2299,13 @@
   },
   {
     "entryId": "proverb-0079",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "大会に出られず残念だったが、そのおかげで別の活動に出会えた。何が幸せにつながるかはすぐには分からない。",
+    "blank": "塞翁",
+    "wrongFill": [
+      "老人",
+      "旅人",
+      "仙人"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -2124,9 +2320,13 @@
   },
   {
     "entryId": "proverb-0080",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "すでに解決していたもめ事をわざわざ持ち出したため、新たな争いが起きてしまった。",
+    "blank": "蛇",
+    "wrongFill": [
+      "狐",
+      "狸",
+      "猿"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0003",
@@ -2141,9 +2341,13 @@
   },
   {
     "entryId": "proverb-0081",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "圧倒的に不利なチームが負けそうになったとき、最後に力を振り絞って強い相手に反撃した。",
+    "blank": "猫",
+    "wrongFill": [
+      "犬",
+      "虎",
+      "狐"
+    ],
     "distractors": [
       "proverb-0001",
       "proverb-0002",
@@ -2158,9 +2362,13 @@
   },
   {
     "entryId": "yoji-0021",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "毎日一つ、落ちているごみを拾うなど、誰かの役に立つことをしようと決めた。",
+    "blank": "善",
+    "wrongFill": [
+      "悪",
+      "得",
+      "徳"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2175,9 +2383,13 @@
   },
   {
     "entryId": "yoji-0022",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "審判は自分の好きなチームにも特別扱いをせず、全員に同じ規則を適用した。",
+    "blank": "明",
+    "wrongFill": [
+      "名",
+      "面",
+      "目"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2192,9 +2404,13 @@
   },
   {
     "entryId": "yoji-0023",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "説明の話題が次々に飛び、前に言ったことと後で言ったことがつながらず、筋道が分からなかった。",
+    "blank": "裂",
+    "wrongFill": [
+      "列",
+      "烈",
+      "劣"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2209,9 +2425,13 @@
   },
   {
     "entryId": "yoji-0024",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "長年さまざまな交渉を経験した商人は、相手の言葉の裏まで読み取るほどしたたかだった。",
+    "blank": "海",
+    "wrongFill": [
+      "川",
+      "池",
+      "湖"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2226,9 +2446,13 @@
   },
   {
     "entryId": "yoji-0025",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "試合で得点するたびに喜び、相手が追いつくたびに心配になり、気持ちが何度も変わった。",
+    "blank": "憂",
+    "wrongFill": [
+      "優",
+      "友",
+      "勇"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2243,9 +2467,13 @@
   },
   {
     "entryId": "yoji-0026",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "毎日十ページ読むとみんなに宣言し、その約束を本当に実行した。",
+    "blank": "言",
+    "wrongFill": [
+      "音",
+      "文",
+      "心"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2260,9 +2488,13 @@
   },
   {
     "entryId": "yoji-0027",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "工作に熱中しすぎて、時間が過ぎたことにも気づかなかった。",
+    "blank": "夢",
+    "wrongFill": [
+      "霧",
+      "眠",
+      "幻"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0004",
@@ -2277,9 +2509,13 @@
   },
   {
     "entryId": "yoji-0028",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "学校の記録を見ても、これまで一度も例のない出来事が起きた。",
+    "blank": "聞",
+    "wrongFill": [
+      "問",
+      "間",
+      "門"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2294,9 +2530,13 @@
   },
   {
     "entryId": "yoji-0029",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "過去にも例がなく、今後も同じことはまず起こらないと思えるほど特別な出来事だった。",
+    "blank": "絶",
+    "wrongFill": [
+      "節",
+      "接",
+      "切"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2311,9 +2551,13 @@
   },
   {
     "entryId": "yoji-0030",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "集合場所が急に変わり、どこへ行けばよいか分からず、みんながあちこち行き来して混乱した。",
+    "blank": "往",
+    "wrongFill": [
+      "住",
+      "王",
+      "走"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2328,9 +2572,13 @@
   },
   {
     "entryId": "yoji-0031",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "途中で別の目標に変えたくなっても、初めに立てた目標を最後まで守り抜いた。",
+    "blank": "徹",
+    "wrongFill": [
+      "鉄",
+      "撤",
+      "達"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0004",
@@ -2345,9 +2593,13 @@
   },
   {
     "entryId": "yoji-0032",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "強い風で設営が何度も失敗したが、仲間と苦労しながら必死に会場を作り上げた。",
+    "blank": "闘",
+    "wrongFill": [
+      "投",
+      "頭",
+      "当"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2362,9 +2614,13 @@
   },
   {
     "entryId": "yoji-0033",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "同じテーマで絵を描いても、色や形や表現の仕方には人によってさまざまな違いがあった。",
+    "blank": "別",
+    "wrongFill": [
+      "物",
+      "文",
+      "名"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2379,9 +2635,13 @@
   },
   {
     "entryId": "yoji-0034",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "自然科学の本には、星や生き物、物質や光など、この世界のあらゆるものや現象が取り上げられている。",
+    "blank": "羅",
+    "wrongFill": [
+      "良",
+      "来",
+      "裸"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2396,9 +2656,13 @@
   },
   {
     "entryId": "yoji-0035",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "初めて会った二人だったが、趣味や考え方がぴったり合い、すぐに話が弾んだ。",
+    "blank": "投",
+    "wrongFill": [
+      "到",
+      "答",
+      "当"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2413,9 +2677,13 @@
   },
   {
     "entryId": "yoji-0036",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "話し合いの場ではみんなが笑顔で、安心して意見を伝え合える穏やかな雰囲気だった。",
+    "blank": "気",
+    "wrongFill": [
+      "心",
+      "日",
+      "風"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2430,9 +2698,13 @@
   },
   {
     "entryId": "yoji-0037",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "新しい学校で学びたいことがたくさんあり、これからの生活に大きな希望を感じた。",
+    "blank": "途",
+    "wrongFill": [
+      "道",
+      "路",
+      "都"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2447,9 +2719,13 @@
   },
   {
     "entryId": "yoji-0038",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "資料も手掛かりもほとんどない状態で、どうすればよいかを探りながら解決方法を考えた。",
+    "blank": "索",
+    "wrongFill": [
+      "作",
+      "策",
+      "冊"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0004",
@@ -2464,9 +2740,13 @@
   },
   {
     "entryId": "yoji-0039",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "人に親切にしたことがよい結果につながり、悪い行いが悪い結果として返るという考え方を学んだ。",
+    "blank": "報",
+    "wrongFill": [
+      "法",
+      "方",
+      "訪"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2481,9 +2761,13 @@
   },
   {
     "entryId": "yoji-0040",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "係を決めるとき、担当者は自分に得になるかどうかを考えず、誰に対しても偏らない判断をした。",
+    "blank": "私",
+    "wrongFill": [
+      "思",
+      "志",
+      "四"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2498,9 +2782,13 @@
   },
   {
     "entryId": "yoji-0041",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "朝から笑顔で走り回り、声も大きく、いきいきと活動している子がいた。",
+    "blank": "剌",
+    "wrongFill": [
+      "刺",
+      "立",
+      "力"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2515,9 +2803,13 @@
   },
   {
     "entryId": "yoji-0042",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "十回投げたボールが十回とも的に当たった。",
+    "blank": "中",
+    "wrongFill": [
+      "点",
+      "勝",
+      "得"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2532,9 +2824,13 @@
   },
   {
     "entryId": "yoji-0043",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "勉強するための机の飾り付けばかりに時間を使い、肝心の勉強をしなくなってしまった。",
+    "blank": "末",
+    "wrongFill": [
+      "未",
+      "木",
+      "先"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2549,9 +2845,13 @@
   },
   {
     "entryId": "yoji-0044",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "自分の考えにこだわらず、先入観やわだかまりを捨てて相手の意見を素直に聞いた。",
+    "blank": "懐",
+    "wrongFill": [
+      "壊",
+      "怪",
+      "快"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2566,9 +2866,13 @@
   },
   {
     "entryId": "yoji-0045",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "晴れた日には畑仕事をし、雨の日には家で本を読む、ゆったりとした生活を送っている。",
+    "blank": "耕",
+    "wrongFill": [
+      "校",
+      "講",
+      "工"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2583,9 +2887,13 @@
   },
   {
     "entryId": "yoji-0046",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "行事の準備のため、担当者は学校中の教室を回り、店や会場にも何度も足を運んだ。",
+    "blank": "奔",
+    "wrongFill": [
+      "本",
+      "走",
+      "反"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2600,9 +2908,13 @@
   },
   {
     "entryId": "yoji-0047",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "軽いかばんは持ち運びやすいが荷物が少ししか入らず、大きなかばんは重いが収納力がある。",
+    "blank": "短",
+    "wrongFill": [
+      "弱",
+      "欠",
+      "小"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2617,9 +2929,13 @@
   },
   {
     "entryId": "yoji-0048",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "朝決められた予定が夕方には変わり、翌日もまた別の指示が出るので、方針が定まらない。",
+    "blank": "暮",
+    "wrongFill": [
+      "幕",
+      "墓",
+      "募"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2634,9 +2950,13 @@
   },
   {
     "entryId": "yoji-0049",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "難しい楽器の技術は、たった一日や二日という短い期間では身につかない。",
+    "blank": "夕",
+    "wrongFill": [
+      "夜",
+      "昼",
+      "月"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2651,9 +2971,13 @@
   },
   {
     "entryId": "yoji-0050",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "発表会では、個性豊かで優れた作品が次々に登場し、会場を華やかに彩った。",
+    "blank": "繚",
+    "wrongFill": [
+      "料",
+      "両",
+      "良"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2668,9 +2992,13 @@
   },
   {
     "entryId": "yoji-0051",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "うまくいかなかった前のやり方にこだわらず、新しい気持ちで学習を始めることにした。",
+    "blank": "機",
+    "wrongFill": [
+      "期",
+      "記",
+      "基"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2685,9 +3013,13 @@
   },
   {
     "entryId": "yoji-0052",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "二人はまるで一人のように呼吸を合わせ、心も動きも一つになって演技をした。",
+    "blank": "体",
+    "wrongFill": [
+      "本",
+      "身",
+      "休"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2702,9 +3034,13 @@
   },
   {
     "entryId": "yoji-0053",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "話し合いで自分の班だけが得をするように、資料の都合のよい部分だけを説明した。",
+    "blank": "水",
+    "wrongFill": [
+      "米",
+      "土",
+      "風"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2719,9 +3055,13 @@
   },
   {
     "entryId": "yoji-0054",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "友達を疑い始めたら、何でもない小さな声まで自分の悪口ではないかと怖くなった。",
+    "blank": "鬼",
+    "wrongFill": [
+      "心",
+      "神",
+      "夢"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2736,9 +3076,13 @@
   },
   {
     "entryId": "yoji-0055",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "周りの誘いに気を取られず、決めた一つの研究テーマだけに心を集中させた。",
+    "blank": "専",
+    "wrongFill": [
+      "全",
+      "先",
+      "善"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0004",
@@ -2753,9 +3097,13 @@
   },
   {
     "entryId": "yoji-0056",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "複雑なパズルを解くため、何度も考え直しながら大変な苦労をした。",
+    "blank": "苦",
+    "wrongFill": [
+      "九",
+      "空",
+      "区"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2770,9 +3118,13 @@
   },
   {
     "entryId": "yoji-0057",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "研究が進むにつれて、毎日新しい工夫が生まれ、技術が少しずつ向上し続けた。",
+    "blank": "歩",
+    "wrongFill": [
+      "進",
+      "方",
+      "保"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0004",
@@ -2787,9 +3139,13 @@
   },
   {
     "entryId": "yoji-0058",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "たくさんの資料から必要なものだけを残し、今回使わないものを取り除いた。",
+    "blank": "捨",
+    "wrongFill": [
+      "拾",
+      "社",
+      "舎"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2804,9 +3160,13 @@
   },
   {
     "entryId": "yoji-0059",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "穏やかな人柄で、誰に対しても誠実に接する人なので、周囲から信頼されている。",
+    "blank": "篤",
+    "wrongFill": [
+      "得",
+      "徳",
+      "読"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2821,9 +3181,13 @@
   },
   {
     "entryId": "yoji-0060",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "聞いた話を本当かもしれないと思う一方で、まだ信じ切れず疑う気持ちも残っている。",
+    "blank": "疑",
+    "wrongFill": [
+      "議",
+      "義",
+      "技"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2838,9 +3202,13 @@
   },
   {
     "entryId": "yoji-0061",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "不安よりも勇気があふれ、胸を張って新しい挑戦に向かう気持ちになった。",
+    "blank": "勇",
+    "wrongFill": [
+      "用",
+      "友",
+      "有"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0004",
@@ -2855,9 +3223,13 @@
   },
   {
     "entryId": "yoji-0062",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "勝つために反則を使おうとはせず、ルールを守って正面から競技に挑んだ。",
+    "blank": "堂",
+    "wrongFill": [
+      "同",
+      "道",
+      "動"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2872,9 +3244,13 @@
   },
   {
     "entryId": "yoji-0063",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "人をわざと傷つける行為は、言葉では言い表せないほどひどく、決して許されるものではないと思った。",
+    "blank": "断",
+    "wrongFill": [
+      "段",
+      "談",
+      "団"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2889,9 +3265,13 @@
   },
   {
     "entryId": "yoji-0064",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "心に曇りや余計な考えがなく、水面のように澄み切った穏やかな気持ちで座っていた。",
+    "blank": "鏡",
+    "wrongFill": [
+      "境",
+      "競",
+      "橋"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2906,9 +3286,13 @@
   },
   {
     "entryId": "yoji-0065",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "二つの案には少し違う部分があるが、全体の考え方はほとんど同じだった。",
+    "blank": "異",
+    "wrongFill": [
+      "意",
+      "以",
+      "位"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2923,9 +3307,13 @@
   },
   {
     "entryId": "yoji-0066",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "クラスのみんなが同じ目標に向かい、それぞれの役割を協力して果たした。",
+    "blank": "結",
+    "wrongFill": [
+      "決",
+      "血",
+      "潔"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2940,9 +3328,13 @@
   },
   {
     "entryId": "yoji-0067",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "逃げ道がふさがれ、どの方向にも進めず、どうしようもない危機に陥った。",
+    "blank": "命",
+    "wrongFill": [
+      "名",
+      "明",
+      "迷"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2957,9 +3349,13 @@
   },
   {
     "entryId": "yoji-0068",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "人に迷惑をかけていると指摘されても、恥じる様子もなく自分勝手な態度を取り続けた。",
+    "blank": "恥",
+    "wrongFill": [
+      "知",
+      "地",
+      "値"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2974,9 +3370,13 @@
   },
   {
     "entryId": "yoji-0069",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "昔の物語の構成を生かしつつ、新しい時代の設定と登場人物で独自の作品に作り変えた。",
+    "blank": "胎",
+    "wrongFill": [
+      "台",
+      "体",
+      "待"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -2991,9 +3391,13 @@
   },
   {
     "entryId": "yoji-0070",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "旅行前に持ち物や交通手段、雨天の場合の予定まで細かく確認し、準備を整えた。",
+    "blank": "周",
+    "wrongFill": [
+      "週",
+      "集",
+      "修"
+    ],
     "distractors": [
       "yoji-0001",
       "yoji-0002",
@@ -3008,9 +3412,13 @@
   },
   {
     "entryId": "idiom-0021",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "友達が重い荷物を運べず困っていたので、一緒に持って運んだ。",
+    "blank": "貸す",
+    "wrongFill": [
+      "洗う",
+      "振る",
+      "閉じる"
+    ],
     "distractors": [
       "idiom-0022",
       "idiom-0023",
@@ -3022,9 +3430,13 @@
   },
   {
     "entryId": "idiom-0022",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "会議の前に配られた資料を最初から最後までざっと読んで、内容を確認した。",
+    "blank": "通す",
+    "wrongFill": [
+      "閉じる",
+      "そらす",
+      "こする"
+    ],
     "distractors": [
       "idiom-0021",
       "idiom-0023",
@@ -3036,9 +3448,13 @@
   },
   {
     "entryId": "idiom-0023",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "事情を聞かれたが、これ以上話すことをやめ、何も言わずに黙り込んだ。",
+    "blank": "つぐむ",
+    "wrongFill": [
+      "開く",
+      "すすぐ",
+      "曲げる"
+    ],
     "distractors": [
       "idiom-0021",
       "idiom-0022",
@@ -3050,9 +3466,13 @@
   },
   {
     "entryId": "idiom-0024",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "代表者として参加したのに不正をしてしまい、応援してくれた先生の名誉まで傷つけた。",
+    "blank": "泥",
+    "wrongFill": [
+      "水",
+      "油",
+      "砂"
+    ],
     "distractors": [
       "idiom-0021",
       "idiom-0022",
@@ -3064,9 +3484,13 @@
   },
   {
     "entryId": "idiom-0025",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "みんなが作品を完成させようとしているのに、必要な作業をわざと止めて、班の進み具合を悪くした。",
+    "blank": "引っ張る",
+    "wrongFill": [
+      "伸ばす",
+      "そろえる",
+      "曲げる"
+    ],
     "distractors": [
       "idiom-0026",
       "idiom-0028",
@@ -3078,9 +3502,13 @@
   },
   {
     "entryId": "idiom-0026",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "相手が何を伝えたいのか分かるように、話を遮らず真剣に聞いた。",
+    "blank": "耳",
+    "wrongFill": [
+      "手",
+      "鼻",
+      "足"
+    ],
     "distractors": [
       "idiom-0025",
       "idiom-0028",
@@ -3092,9 +3520,13 @@
   },
   {
     "entryId": "idiom-0027",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "すぐに結果が出なくても落ち着いて、長い時間をかけて研究に取り組むと決めた。",
+    "blank": "腰",
+    "wrongFill": [
+      "首",
+      "腕",
+      "膝"
+    ],
     "distractors": [
       "idiom-0021",
       "idiom-0022",
@@ -3106,9 +3538,13 @@
   },
   {
     "entryId": "idiom-0028",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "なくしたと思った大切な鍵が見つかり、心配が消えてほっとした。",
+    "blank": "胸",
+    "wrongFill": [
+      "顔",
+      "足",
+      "手"
+    ],
     "distractors": [
       "idiom-0025",
       "idiom-0026",
@@ -3120,9 +3556,13 @@
   },
   {
     "entryId": "idiom-0029",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "何度も理不尽なことを言われ、とうとう怒りを抑えきれなくなった。",
+    "blank": "腹",
+    "wrongFill": [
+      "胸",
+      "腰",
+      "腕"
+    ],
     "distractors": [
       "idiom-0025",
       "idiom-0026",
@@ -3134,9 +3574,13 @@
   },
   {
     "entryId": "idiom-0030",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "予定していた方法が全部うまくいかず、どうすればよいのか分からず悩んでしまった。",
+    "blank": "頭",
+    "wrongFill": [
+      "腕",
+      "足",
+      "肩"
+    ],
     "distractors": [
       "idiom-0031",
       "idiom-0032",
@@ -3148,9 +3592,13 @@
   },
   {
     "entryId": "idiom-0031",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "思いがけない大きなプレゼントを見て、驚きのあまり目を大きく見開いた。",
+    "blank": "丸く",
+    "wrongFill": [
+      "細く",
+      "暗く",
+      "長く"
+    ],
     "distractors": [
       "idiom-0030",
       "idiom-0032",
@@ -3162,9 +3610,13 @@
   },
   {
     "entryId": "idiom-0032",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "友達がまだ話している途中なのに、自分の意見を割り込ませてしまった。",
+    "blank": "挟む",
+    "wrongFill": [
+      "閉じる",
+      "すすぐ",
+      "結ぶ"
+    ],
     "distractors": [
       "idiom-0030",
       "idiom-0031",
@@ -3176,9 +3628,13 @@
   },
   {
     "entryId": "idiom-0033",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "みんなの前で相手の立場を傷つけないように、相手の努力や功績を尊重して話した。",
+    "blank": "立てる",
+    "wrongFill": [
+      "洗う",
+      "伏せる",
+      "描く"
+    ],
     "distractors": [
       "idiom-0030",
       "idiom-0031",
@@ -3190,9 +3646,13 @@
   },
   {
     "entryId": "idiom-0034",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "相手のチームがあまりに強く、どれだけ努力しても全く勝負にならなかった。",
+    "blank": "歯",
+    "wrongFill": [
+      "目",
+      "鼻",
+      "耳"
+    ],
     "distractors": [
       "idiom-0035",
       "idiom-0038",
@@ -3204,9 +3664,13 @@
   },
   {
     "entryId": "idiom-0035",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "楽しみにしていた試合で負けてしまい、がっかりして元気をなくした。",
+    "blank": "肩",
+    "wrongFill": [
+      "指",
+      "耳",
+      "足"
+    ],
     "distractors": [
       "idiom-0034",
       "idiom-0038",
@@ -3218,9 +3682,13 @@
   },
   {
     "entryId": "idiom-0036",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "本当は丁寧に仕上げる必要があるのに、面倒だからと作業をいいかげんに済ませた。",
+    "blank": "抜く",
+    "wrongFill": [
+      "握る",
+      "振る",
+      "洗う"
+    ],
     "distractors": [
       "idiom-0030",
       "idiom-0031",
@@ -3232,9 +3700,13 @@
   },
   {
     "entryId": "idiom-0037",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "いちごのお菓子が大好きで、見かけるとつい買いたくなってしまう。",
+    "blank": "目",
+    "wrongFill": [
+      "口",
+      "耳",
+      "鼻"
+    ],
     "distractors": [
       "idiom-0025",
       "idiom-0026",
@@ -3246,9 +3718,13 @@
   },
   {
     "entryId": "idiom-0038",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "同じ注意を何度も何度も聞かされて、もう聞きたくないと思うほどになった。",
+    "blank": "たこ",
+    "wrongFill": [
+      "いぼ",
+      "しみ",
+      "きず"
+    ],
     "distractors": [
       "idiom-0034",
       "idiom-0035",
@@ -3260,9 +3736,13 @@
   },
   {
     "entryId": "idiom-0039",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "とても難しい曲を見事に演奏する友達の技術に、驚きと感心を覚えた。",
+    "blank": "舌",
+    "wrongFill": [
+      "鼻",
+      "歯",
+      "耳"
+    ],
     "distractors": [
       "idiom-0034",
       "idiom-0035",
@@ -3274,9 +3754,13 @@
   },
   {
     "entryId": "idiom-0040",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "以前の好ましくない活動との関係をきっぱり断ち、別の仕事を始めた。",
+    "blank": "足",
+    "wrongFill": [
+      "手",
+      "指",
+      "肩"
+    ],
     "distractors": [
       "idiom-0030",
       "idiom-0031",
@@ -3288,9 +3772,13 @@
   },
   {
     "entryId": "idiom-0041",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "好きな遊びや考え方が似ているので、話が弾み、すぐ仲よくなった。",
+    "blank": "合う",
+    "wrongFill": [
+      "切れる",
+      "落ちる",
+      "立つ"
+    ],
     "distractors": [
       "idiom-0042",
       "idiom-0044",
@@ -3301,9 +3789,13 @@
   },
   {
     "entryId": "idiom-0042",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "大切にしていた物をわざと壊され、とても怒った。",
+    "blank": "腹",
+    "wrongFill": [
+      "首",
+      "膝",
+      "肩"
+    ],
     "distractors": [
       "idiom-0041",
       "idiom-0044",
@@ -3315,9 +3807,13 @@
   },
   {
     "entryId": "idiom-0043",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "人に話してはいけない約束を守り、どんなに聞かれても秘密を漏らさなかった。",
+    "blank": "堅い",
+    "wrongFill": [
+      "細い",
+      "広い",
+      "長い"
+    ],
     "distractors": [
       "idiom-0034",
       "idiom-0035",
@@ -3329,9 +3825,13 @@
   },
   {
     "entryId": "idiom-0044",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "家から公園まで歩いてすぐで、ほとんど目の前と言えるほど近い場所にある。",
+    "blank": "鼻",
+    "wrongFill": [
+      "耳",
+      "口",
+      "歯"
+    ],
     "distractors": [
       "idiom-0041",
       "idiom-0042",
@@ -3343,9 +3843,13 @@
   },
   {
     "entryId": "idiom-0045",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "やらなければならない仕事があるのに、なかなか取りかかる気にならず、動き出せない。",
+    "blank": "腰",
+    "wrongFill": [
+      "指",
+      "膝",
+      "首"
+    ],
     "distractors": [
       "idiom-0041",
       "idiom-0042",
@@ -3357,9 +3861,13 @@
   },
   {
     "entryId": "idiom-0046",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "初めは人を警戒していたが、安心できる相手だと分かり、少しずつ本当の気持ちを話せるようになった。",
+    "blank": "心",
+    "wrongFill": [
+      "腕",
+      "目",
+      "足"
+    ],
     "distractors": [
       "idiom-0042",
       "idiom-0044",
@@ -3370,9 +3878,13 @@
   },
   {
     "entryId": "idiom-0047",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "難しい問題を前にして、知っている方法を全部試しても解決することができなかった。",
+    "blank": "手",
+    "wrongFill": [
+      "耳",
+      "口",
+      "目"
+    ],
     "distractors": [
       "idiom-0049",
       "idiom-0050",
@@ -3384,9 +3896,13 @@
   },
   {
     "entryId": "idiom-0048",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "昨日まで営業していた店が突然閉店したと聞き、その知らせを本当とは思えないほど驚いた。",
+    "blank": "耳",
+    "wrongFill": [
+      "鼻",
+      "指",
+      "足"
+    ],
     "distractors": [
       "idiom-0021",
       "idiom-0022",
@@ -3398,9 +3914,13 @@
   },
   {
     "entryId": "idiom-0049",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "試合で大活躍した選手が、得意そうに胸をそらし、威勢よく歩いていた。",
+    "blank": "風",
+    "wrongFill": [
+      "雨",
+      "空",
+      "雲"
+    ],
     "distractors": [
       "idiom-0047",
       "idiom-0051",
@@ -3411,9 +3931,13 @@
   },
   {
     "entryId": "idiom-0050",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "自分が持っている高価な物のことを、みんなの前で何度も得意そうに自慢した。",
+    "blank": "鼻",
+    "wrongFill": [
+      "肩",
+      "耳",
+      "腰"
+    ],
     "distractors": [
       "idiom-0047",
       "idiom-0051",
@@ -3424,9 +3948,13 @@
   },
   {
     "entryId": "idiom-0051",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "近くを通ると、大好きな本屋につい立ち寄りたくなり、自然とそちらへ歩いてしまう。",
+    "blank": "足",
+    "wrongFill": [
+      "首",
+      "指",
+      "耳"
+    ],
     "distractors": [
       "idiom-0047",
       "idiom-0049",
@@ -3438,9 +3966,13 @@
   },
   {
     "entryId": "idiom-0052",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "授業を妨げる行動があまりにひどくなり、これ以上見過ごすわけにはいかないと思った。",
+    "blank": "余る",
+    "wrongFill": [
+      "映る",
+      "合う",
+      "届く"
+    ],
     "distractors": [
       "idiom-0041",
       "idiom-0042",
@@ -3452,9 +3984,13 @@
   },
   {
     "entryId": "idiom-0053",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "相手が何を考えているのか知りたくて、言葉や表情から本当の意図を探ろうとした。",
+    "blank": "腹",
+    "wrongFill": [
+      "首",
+      "膝",
+      "足"
+    ],
     "distractors": [
       "idiom-0047",
       "idiom-0049",
@@ -3466,9 +4002,13 @@
   },
   {
     "entryId": "idiom-0054",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "発表会を成功させるため、何度も調整を行い、大変な苦労をして準備した。",
+    "blank": "骨",
+    "wrongFill": [
+      "指",
+      "枝",
+      "柱"
+    ],
     "distractors": [
       "idiom-0047",
       "idiom-0049",
@@ -3480,9 +4020,13 @@
   },
   {
     "entryId": "idiom-0055",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "卒業式で友達との思い出が次々によみがえり、感動で言葉が出なくなった。",
+    "blank": "胸",
+    "wrongFill": [
+      "首",
+      "肩",
+      "腕"
+    ],
     "distractors": [
       "idiom-0056",
       "idiom-0057",
@@ -3494,9 +4038,13 @@
   },
   {
     "entryId": "idiom-0056",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "道路を渡るときは、車が来ないか十分に注意するようにした。",
+    "blank": "気",
+    "wrongFill": [
+      "力",
+      "手",
+      "火"
+    ],
     "distractors": [
       "idiom-0055",
       "idiom-0057",
@@ -3508,9 +4056,13 @@
   },
   {
     "entryId": "idiom-0057",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "試合の最後、どちらが勝つか分からず、見ている人まで緊張して体に力が入った。",
+    "blank": "汗",
+    "wrongFill": [
+      "水",
+      "息",
+      "砂"
+    ],
     "distractors": [
       "idiom-0055",
       "idiom-0056",
@@ -3522,9 +4074,13 @@
   },
   {
     "entryId": "idiom-0058",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "忘れ物をしないようにと、家の人が毎日同じ注意を何度も繰り返した。",
+    "blank": "酸っぱく",
+    "wrongFill": [
+      "甘く",
+      "苦く",
+      "辛く"
+    ],
     "distractors": [
       "idiom-0055",
       "idiom-0056",
@@ -3536,9 +4092,13 @@
   },
   {
     "entryId": "idiom-0059",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "家族の生活を支えるため、長い間、休む暇もないほど懸命に働いた。",
+    "blank": "粉",
+    "wrongFill": [
+      "石",
+      "砂",
+      "土"
+    ],
     "distractors": [
       "idiom-0055",
       "idiom-0056",
@@ -3550,9 +4110,13 @@
   },
   {
     "entryId": "idiom-0060",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "苦手な発表が明日に迫っていて、やりたくないと思うと憂うつになった。",
+    "blank": "重い",
+    "wrongFill": [
+      "長い",
+      "明るい",
+      "短い"
+    ],
     "distractors": [
       "idiom-0055",
       "idiom-0056",
@@ -3564,9 +4128,13 @@
   },
   {
     "entryId": "idiom-0061",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "朝、目覚まし時計の音を聞いて眠りから起きた。",
+    "blank": "覚ます",
+    "wrongFill": [
+      "閉じる",
+      "そらす",
+      "細める"
+    ],
     "distractors": [
       "idiom-0063",
       "idiom-0064",
@@ -3580,9 +4148,13 @@
   },
   {
     "entryId": "idiom-0062",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "担当の仕事が終わったので時間ができ、ほかの人の手伝いができるようになった。",
+    "blank": "空く",
+    "wrongFill": [
+      "届く",
+      "止まる",
+      "動く"
+    ],
     "distractors": [
       "idiom-0034",
       "idiom-0035",
@@ -3594,9 +4166,13 @@
   },
   {
     "entryId": "idiom-0063",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "説明を聞いても理由がよく分からず、納得できないという表情をした。",
+    "blank": "首",
+    "wrongFill": [
+      "肩",
+      "腕",
+      "腰"
+    ],
     "distractors": [
       "idiom-0061",
       "idiom-0064",
@@ -3610,9 +4186,13 @@
   },
   {
     "entryId": "idiom-0064",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "新しく始めた活動を多くの人に知ってもらうため、いろいろな集まりで自己紹介をした。",
+    "blank": "売る",
+    "wrongFill": [
+      "洗う",
+      "伏せる",
+      "描く"
+    ],
     "distractors": [
       "idiom-0061",
       "idiom-0063",
@@ -3626,9 +4206,13 @@
   },
   {
     "entryId": "idiom-0065",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "旅行の前に、道順や集合時刻をよく読んで覚えておいた。",
+    "blank": "頭",
+    "wrongFill": [
+      "肩",
+      "耳",
+      "指"
+    ],
     "distractors": [
       "idiom-0061",
       "idiom-0063",
@@ -3642,9 +4226,13 @@
   },
   {
     "entryId": "idiom-0066",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "初めて作ったスープを少し飲み、味を確かめた。",
+    "blank": "口",
+    "wrongFill": [
+      "鼻",
+      "耳",
+      "目"
+    ],
     "distractors": [
       "idiom-0061",
       "idiom-0063",
@@ -3658,9 +4246,13 @@
   },
   {
     "entryId": "idiom-0067",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "高いところから下を見たら怖くて、足を前に出せなくなった。",
+    "blank": "すくむ",
+    "wrongFill": [
+      "伸びる",
+      "そろう",
+      "震える"
+    ],
     "distractors": [
       "idiom-0025",
       "idiom-0026",
@@ -3672,9 +4264,13 @@
   },
   {
     "entryId": "idiom-0068",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "友達が困っているのに、助けることも声をかけることもせず、ただ見ていた。",
+    "blank": "こまねく",
+    "wrongFill": [
+      "握る",
+      "振る",
+      "洗う"
+    ],
     "distractors": [
       "idiom-0061",
       "idiom-0063",
@@ -3688,9 +4284,13 @@
   },
   {
     "entryId": "idiom-0069",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "予想していなかったほど立派な作品を見て、驚きと感心で目を大きく開いた。",
+    "blank": "見張る",
+    "wrongFill": [
+      "閉じる",
+      "そらす",
+      "細める"
+    ],
     "distractors": [
       "idiom-0061",
       "idiom-0063",
@@ -3704,9 +4304,13 @@
   },
   {
     "entryId": "idiom-0070",
-    "context": "",
-    "blank": "",
-    "wrongFill": [],
+    "context": "友達が心を込めて書いた手紙を読み、深く感動した。",
+    "blank": "胸",
+    "wrongFill": [
+      "耳",
+      "首",
+      "腕"
+    ],
     "distractors": [
       "idiom-0061",
       "idiom-0063",
