@@ -10,6 +10,7 @@ export type PracticeCard={
   wrongFill:string[];
   distractors:string[];
   image:boolean;
+  imageReview?:{sha:string;hint:string;distractors:string[]};
   usage?:{wrong:string;explanation:string;correct?:string};
 };
 export type QuizSettings={
@@ -43,7 +44,7 @@ export const quizLabels:Record<QuizMode,string>={
   writing:'四字熟語の漢字入力',relation:'似た意味の言葉'
 };
 export const quizDescriptions:Record<QuizMode,string>={
-  mixed:'出題できる形式を組み合わせる','image-word':'かるた風の絵を見て答える','word-image':'4枚の絵から選ぶ',
+  mixed:'出題できる形式を組み合わせる','image-word':'絵を見て答える。意味のヒントが付くこともある','word-image':'4枚の絵から選ぶ',
   'meaning-word':'説明に合う言葉を探す','word-meaning':'言葉の正しい意味を選ぶ',fill:'□に入る言葉を選ぶ',
   reading:'図鑑に載っている読みを選ぶ',order:'4つの漢字を正しい順に並べる',
   context:'文章で示された場面に合う言葉を選ぶ',usage:'正しい用例・説明と誤った説明を見分ける',
@@ -101,6 +102,17 @@ function distractorEntries(bank:Bank,entry:Entry,card:PracticeCard):Entry[]{
     return e&&e.category===entry.category&&!confusable(entry,e)?[e]:[];
   });
 }
+// Newly reviewed images use only explicitly inspected, visually distinct peers.
+// Older image cards retain their existing behavior until individually reviewed.
+function imageDistractorEntries(bank:Bank,entry:Entry,card:PracticeCard):Entry[]{
+ if(!card.imageReview)return distractorEntries(bank,entry,card);
+ const reviewed=new Set(bank.cards.filter(c=>c.image&&c.imageReview).map(c=>c.entryId));
+ const byId=new Map(bank.entries.map(e=>[e.id,e]));
+ return [...new Set(card.imageReview.distractors)].flatMap(id=>{
+  const e=byId.get(id);
+  return e&&reviewed.has(id)&&e.category===entry.category&&!confusable(entry,e)&&getPicture(e)?[e]:[];
+ });
+}
 function similarEntries(bank:Bank,entry:Entry):Entry[]{
   return bank.entries.filter(e=>e.id!==entry.id&&entry.synonyms.includes(e.word));
 }
@@ -120,8 +132,12 @@ function availableTypes(bank:Bank,entry:Entry,card:PracticeCard):QuizType[]{
   const enough=new Set(others.map(e=>e.word)).size>=3;
   const distinct=(key:(e:Entry)=>string|undefined)=>new Set(others.map(key).filter(v=>v&&v!==key(entry))).size>=3;
   const types:QuizType[]=[];
+  if(card.image&&getPicture(entry)){
+    const peers=imageDistractorEntries(bank,entry,card);
+    if(new Set(peers.map(e=>e.word)).size>=3)types.push('image-word');
+    if(new Set(peers.map(e=>getPicture(e)?.path).filter(p=>p&&p!==getPicture(entry)?.path)).size>=3)types.push('word-image');
+  }
   if(enough){
-    if(card.image&&getPicture(entry)){types.push('image-word');if(distinct(e=>getPicture(e)?.path))types.push('word-image')}
     types.push('meaning-word');if(distinct(e=>e.meaning))types.push('word-meaning');
     if(new Set(others.map(e=>e.reading).filter(r=>r!==entry.reading)).size>=3)types.push('reading');
     if(card.context&&!card.context.includes(entry.word))types.push('context');
@@ -146,12 +162,12 @@ function targets(bank:Bank,settings:QuizSettings,scope?:readonly string[]){
 export function availableCount(bank:Bank,settings:QuizSettings,scope?:readonly string[]):number{
   return targets(bank,settings,scope).length;
 }
-function selectOthers(bank:Bank,entry:Entry,card:PracticeCard,rng:()=>number,kind:'word'|'meaning'|'reading'|'picture'='word'):Entry[]{
+function selectOthers(bank:Bank,entry:Entry,card:PracticeCard,rng:()=>number,kind:'word'|'meaning'|'reading'|'picture'='word',imageOnly=false):Entry[]{
   const seen=new Set<string>();
   const key=(e:Entry)=>kind==='picture'?getPicture(e)?.path:kind==='reading'?e.reading:kind==='meaning'?e.meaning:e.word;
   const first=key(entry);
   if(first)seen.add(first);
-  return shuffle(distractorEntries(bank,entry,card),rng)
+  return shuffle(imageOnly?imageDistractorEntries(bank,entry,card):distractorEntries(bank,entry,card),rng)
     .sort((a,b)=>Math.abs(a.level-entry.level)-Math.abs(b.level-entry.level))
     .filter(e=>{const v=key(e);if(!v||seen.has(v))return false;seen.add(v);return true})
     .slice(0,3);
@@ -176,13 +192,14 @@ export function buildQuestion(bank:Bank,entry:Entry,card:PracticeCard,type:QuizT
   };
   switch(type){
     case 'image-word':
-      q.prompt='絵が表している言葉を選ぼう。';q.picture=getPicture(entry);
-      if(!choose(wordChoice(entry),selectOthers(bank,entry,card,rng).map(wordChoice)))return null;
+      q.prompt=card.imageReview?.hint?'絵とヒントから言葉を選ぼう。':'絵が表している言葉を選ぼう。';q.picture=getPicture(entry);
+      q.display=card.imageReview?.hint||'';
+      if(!choose(wordChoice(entry),selectOthers(bank,entry,card,rng,'word',true).map(wordChoice)))return null;
       break;
     case 'word-image':{
-      q.prompt='この言葉に合う絵を選ぼう。';q.display=entry.word;
+      q.prompt='この言葉に合う絵を選ぼう。'+(card.imageReview?.hint?' ヒント：'+card.imageReview.hint:'');q.display=entry.word;
       const pic=(e:Entry):Choice=>({id:e.id,label:'',picture:getPicture(e)});
-      if(!choose(pic(entry),selectOthers(bank,entry,card,rng,'picture').map(pic)))return null;
+      if(!choose(pic(entry),selectOthers(bank,entry,card,rng,'picture',true).map(pic)))return null;
       break;
     }
     case 'meaning-word':
