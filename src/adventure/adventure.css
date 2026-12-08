@@ -127,3 +127,20 @@
 .adv-profile,.adv-media-settings,.adv-zone,.adv-record-hero{min-width:0}
 .adv-controls>*{min-width:0}
 @media(max-width:360px){.adventure{padding:9px;gap:10px}.adv-profile{padding:9px;gap:8px}.adv-profile-symbol{width:34px;height:34px;font-size:20px}.adv-crystals strong{font-size:14px}.adv-level strong{font-size:14px}.adv-zone-header{gap:7px}.adv-zone-header .adv-emblem{width:34px;height:34px}.adv-floor strong{font-size:12px}.adv-floor small{font-size:10px}.adv-menu-card{padding:11px;gap:8px}.adv-menu-card strong{font-size:16px}.adv-controls{flex-direction:column;align-items:stretch}.adv-media-settings button{font-size:12px;padding:8px 6px}}
+
+/* Home destinations: reuse registered watercolor assets; maintain a legible text fallback. */
+.adv-home-destinations,.adv-destination-group{display:grid;gap:12px;min-width:0}
+.adv-home-destinations{gap:22px}
+.adv-destination-group>h2{font-size:clamp(19px,4.5vw,24px);color:#ffe6ad!important;letter-spacing:.02em}
+.adv-destination-card{gap:12px;padding:11px;min-height:112px!important;align-items:center;overflow:hidden}
+.adv-destination-visual{position:relative;display:grid;place-items:center;flex:0 0 clamp(76px,12vw,112px);aspect-ratio:1;overflow:hidden;border-radius:12px;background:#192a40;border:1px solid #a6906b}
+.adv-destination-visual .adv-emblem{border:0;background:transparent}
+.adv-destination-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.adv-destination-image[hidden]{display:none}
+.adv-destination-card>span:nth-child(2){gap:4px;overflow-wrap:anywhere}
+.adv-destination-card strong{font-size:clamp(15px,3vw,18px);line-height:1.4}
+.adv-destination-card .adv-destination-purpose{font-size:13px;font-weight:700;color:#ffe2a4;opacity:1}
+.adv-destination-card>span:last-child{flex-shrink:0;color:#e4c78c;font-size:22px}
+.adv-home-resume{display:grid;gap:5px;border:1px solid #a6906b;border-radius:12px;padding:12px;background:#20334b;min-width:0}
+.adv-home-resume strong{font-size:16px;color:#fff5de}.adv-home-resume>span{font-size:13px}
+@media(max-width:600px){.adv-home-destinations{gap:16px}.adv-destination-group{gap:9px}.adv-destination-card{min-height:100px!important;gap:10px;padding:9px}.adv-destination-visual{flex-basis:76px}.adv-destination-card .adv-destination-purpose{font-size:12px}}

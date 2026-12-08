@@ -80,8 +80,11 @@ function VictoryCelebration({victory,known,level}:{victory:NonNullable<ReturnTyp
   {victory.final?<><p className="adv-ending-line">ことばをひとつずつ覚え、ついに星界の頂へ。きみが集めた知恵は、これからも冒険を照らす光になる。</p><div className="adv-victory-stats"><span>到達階<strong>100F</strong></span><span>発見したことば<strong>{known}語</strong></span><span>冒険者<strong>Lv.{level}</strong></span></div><p className="adv-ending-line">そして、星巡りの新しい物語が始まる。</p></>:<p>{victory.boss}の試練を乗り越えたよ。次の冒険へ進もう。</p>}
  </section>;
 }
-function MenuCard({title,mark,detail,onClick,children,disabled=false}:{title:string;mark:string;detail:string;onClick:()=>void;children?:ReactNode;disabled?:boolean}){
- return <button type="button" className="adv-menu-card" disabled={disabled} onClick={onClick}><span className="adv-emblem" aria-hidden="true">{mark}</span><span><strong>{title}</strong><small>{detail}</small>{children}</span><span aria-hidden="true">›</span></button>;
+function MenuCard({title,mark,detail,onClick,children,disabled=false,picture,purpose}:{title:string;mark:string;detail:string;onClick:()=>void;children?:ReactNode;disabled?:boolean;picture?:Picture;purpose?:string}){
+ return <button type="button" className={'adv-menu-card'+(purpose?' adv-destination-card':'')} disabled={disabled} onClick={onClick}>
+  {purpose?<span className="adv-destination-visual" aria-hidden="true"><span className="adv-emblem">{mark}</span>{picture&&<img className="adv-destination-image" src={import.meta.env.BASE_URL+picture.path} alt="" loading="lazy" decoding="async" onError={e=>{e.currentTarget.hidden=true}}/>}</span>:<span className="adv-emblem" aria-hidden="true">{mark}</span>}
+  <span><strong>{title}</strong>{purpose&&<small className="adv-destination-purpose">{purpose}</small>}<small>{detail}</small>{children}</span><span aria-hidden="true">›</span>
+ </button>;
 }
 function QuestionPanel({q,answer,onAnswer,busy,position}:{q:Question;answer:string|undefined;onAnswer:(v:string)=>void;busy:boolean;position:number}){
  const [tiles,setTiles]=useState<string[]>([]),[input,setInput]=useState('');
@@ -201,6 +204,8 @@ export function Adventure(){
  const wrongCount=wrongIds(state).filter(id=>byId.has(id)).length,dueCount=dueIds(state).filter(id=>byId.has(id)).length;
  const evolution=pendingEvolution(state,practiceBank,fullSpirits),victory=active?towerVictory(save,active):null;
  const showEvolution=!!evolution&&(view==='home'||view==='spirits'||(view==='battle'&&isResult));
+ const resumeLabel=active?(current?(current.endless?'無限の塔':'試練の塔')+' '+current.floor+'階':currentWorld?'冒険の大地 ステージ'+currentWorld.number:currentCase?currentCase.name:'ことばの修練'):'';
+ const homeTrainingDetail=dueCount||wrongCount?'復習予定 '+dueCount+'語 ・ 苦手 '+wrongCount+'語':'5問から気軽に練習';
  return <section className="adventure" data-frame={frame.id} aria-label="ことばの大冒険">
   <header className="adv-header"><div><p className="adv-kicker">まなびたね ・ ADVENTURE</p><h1>{view==='home'?'ことば遊び':view==='tower'?'試練の塔':view==='battle'?(current?(current.endless?'無限の塔 ':'試練の塔 ')+current.floor+'階':currentWorld?'冒険の大地 ステージ'+currentWorld.number:currentCase?currentCase.name:'ことばの修練'):view==='training'?'修練場':view==='collection'?'記憶の図書館':view==='world'?'冒険の大地':view==='lesson'?'ことばを見つけよう':view==='spirits'?'精霊の森':view==='detective'?'探偵ギルド':view==='wardrobe'?'装飾工房':view==='profile'?'冒険者プロフィール':'ことば遊び'}</h1></div>{view!=='home'&&<button className="adv-sub-button" disabled={busy} onClick={()=>go('home')}>冒険ホーム</button>}</header>
   {notice&&<p role="alert" className="adv-notice">{notice}</p>}
@@ -214,8 +219,31 @@ export function Adventure(){
   {showEvolution&&evolution&&<EvolutionCelebration key={evolution.id+':'+evolution.to} event={evolution} busy={busy} onDismiss={()=>void change(old=>acknowledgeEvolution(old,practiceBank,evolution.id,evolution.to,fullSpirits))}/>}
   {view==='home'&&<>
    <button className="adv-companion" onClick={()=>go('spirits')}><SpiritPicture id={companion.rule.id} stage={companion.stage} mark={companion.rule.mark} className="adv-spirit-mark"/><span><strong>{companion.rule.name} ・ {spiritStages[companion.stage]}</strong><small>{companion.count}語発見 ・ {companion.reviewed}語を別の日に復習</small></span><span aria-hidden="true">›</span></button>
-   <div className="adv-hero"><Art picture={adventureArt.tower} className="adv-world-art"/><div><p className="adv-kicker">THE WORD ADVENTURE</p><h2>ことばの大冒険</h2><p>ことばの力を集め、塔の頂上を目指そう。</p><button className="adv-main-button" onClick={()=>active?go('battle'):highest>=adventureAccess.floorLimit?go('tower'):begin(nextFloor)} disabled={busy}>{active?'冒険をつづける':highest>=adventureAccess.floorLimit?'試練の塔を見る':highest===0?'冒険をはじめる':'次の階へ挑戦'}</button></div></div>
-   <div className="adv-menu"><MenuCard title="試練の塔" mark="塔" detail={highest+' / 100階を攻略'} onClick={()=>go('tower')}/><MenuCard title="冒険の大地" mark="地" detail={worldDone+' / 36ステージ ・ 新しいことば'} onClick={()=>go('world')}/><MenuCard title="精霊の森" mark="竜" detail="学んだことばで仲間を育てよう" onClick={()=>go('spirits')}/><MenuCard title="探偵ギルド" mark="謎" detail="物語・会話からことばの謎を解く" onClick={()=>go('detective')}/><MenuCard title="修練場" mark="修" detail="苦手なことば・復習・5問練習" onClick={()=>go('training')}/><MenuCard title="記憶の図書館" mark="書" detail={owned+' / '+entries.length+'枚を発見'} onClick={()=>go('collection')}/><MenuCard title="冒険者プロフィール" mark="証" detail="勲章とこれまでの冒険の記録" onClick={()=>go('profile')}/><MenuCard title="装飾工房" mark="飾" detail="結晶でお気に入りの額縁を解放" onClick={()=>go('wardrobe')}/><MenuCard title="いつものことば遊び" mark="遊" detail="かるた・神経衰弱・4コマ・暗記カード・故事成語" onClick={()=>go('classic')}/></div>
+   <div className="adv-hero"><Art picture={adventureArt.tower} className="adv-world-art"/><div><p className="adv-kicker">THE WORD ADVENTURE</p><h2>ことばの大冒険</h2><p>ことばの力を集め、塔の頂上を目指そう。</p>{active&&<div className="adv-home-resume"><small>{isResult?'結果を確認できるよ':'続きから冒険できるよ'}</small><strong>{resumeLabel}</strong><span>{active.answers.length} / {active.questions.length}問 回答済み</span><progress max={active.questions.length} value={active.answers.length} aria-label="進行中の冒険の回答数"/></div>}<button className="adv-main-button" onClick={()=>active?go('battle'):highest>=adventureAccess.floorLimit?go('tower'):begin(nextFloor)} disabled={busy}>{active?'冒険をつづける':highest>=adventureAccess.floorLimit?'試練の塔を見る':highest===0?'冒険をはじめる':'次の階へ挑戦'}</button></div></div>
+   <div className="adv-home-destinations">
+    <section className="adv-destination-group" aria-labelledby="adv-learning-title">
+     <h2 id="adv-learning-title">学ぶ・挑戦する</h2>
+     <div className="adv-menu">
+      <MenuCard title="試練の塔" mark="塔" purpose="問題に答えて塔を登ろう" detail={highest+' / 100階を攻略'} picture={towerArtForFloor(nextFloor)?.guardian||adventureArt.guardian} onClick={()=>go('tower')}/>
+      <MenuCard title="冒険の大地" mark="地" purpose="絵と意味から新しいことばを学ぼう" detail={worldDone+' / 36ステージ'} picture={worldArt[0]} onClick={()=>go('world')}/>
+      <MenuCard title="探偵ギルド" mark="謎" purpose="物語・会話から謎を解こう" detail={detectiveCasesList.filter(c=>save.detectiveCases?.[c.id]?.cleared).length+' / '+detectiveCasesList.length+'事件を解決'} picture={optionalArt.detective} onClick={()=>go('detective')}/>
+      <MenuCard title="修練場" mark="修" purpose="苦手なことばを練習しよう" detail={homeTrainingDetail} picture={towerArtForFloor(60)?.hall} onClick={()=>go('training')}/>
+     </div>
+    </section>
+    <section className="adv-destination-group" aria-labelledby="adv-collection-title">
+     <h2 id="adv-collection-title">集める・育てる</h2>
+     <div className="adv-menu">
+      <MenuCard title="精霊の森" mark="竜" purpose="学んだことばで仲間を育てよう" detail={companion.rule.name+' ・ '+spiritStages[companion.stage]} picture={optionalArt.forest} onClick={()=>go('spirits')}/>
+      <MenuCard title="記憶の図書館" mark="書" purpose="集めたことばカードを見よう" detail={owned+' / '+entries.length+'枚を発見'} picture={towerArtForFloor(30)?.hall} onClick={()=>go('collection')}/>
+      <MenuCard title="冒険者プロフィール" mark="証" purpose="勲章と冒険の記録を見よう" detail={'Lv.'+level+' ・ 習得 '+masteredCount+'語'} picture={towerArtForFloor(100)?.guardian} onClick={()=>go('profile')}/>
+      <MenuCard title="装飾工房" mark="飾" purpose="集めた結晶で額縁を選ぼう" detail={save.crystals+'結晶を所持'} picture={adventureArt.chest} onClick={()=>go('wardrobe')}/>
+     </div>
+    </section>
+    <section className="adv-destination-group" aria-labelledby="adv-minigame-title">
+     <h2 id="adv-minigame-title">ミニゲームで遊ぶ</h2>
+     <MenuCard title="いつものことば遊び" mark="遊" purpose="好きなゲームで楽しく練習しよう" detail="かるた・神経衰弱・4コマ・暗記カード・故事成語" picture={towerArtForFloor(30)?.guardian} onClick={()=>go('classic')}/>
+    </section>
+   </div>
    <div className="adv-roadmap"><strong>これから広がる世界</strong><p>100階の先には無限の塔が待っているよ。</p><p>今は無料で1〜{adventureAccess.floorLimit}階、冒険の大地の最初の{adventureAccess.worldLimit}ステージ、精霊育成と既存のゲームを楽しめます。購入や会員登録は不要です。</p></div>
    <button className="adv-sub-button" disabled={busy} onClick={()=>void downloadCurrentLearning().catch(()=>setNotice('学習記録を読み込めません。再読み込みしてください。'))}>学習・冒険データをバックアップ</button>
   </>}

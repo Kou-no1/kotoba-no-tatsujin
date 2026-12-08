@@ -80,6 +80,11 @@ try{
   await p.goto(base+'#/games');await p.locator('.adv-hero').waitFor();
   async function check(label){const bad=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,small:[...document.querySelectorAll('.adventure button:not(:disabled)')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height<43).map(e=>e.textContent)}));assert(!bad.overflow,label+' horizontal overflow '+viewport.width);assert.deepEqual(bad.small,[],label+' undersized buttons')}
   await check('home');
+  const destinations=p.locator('.adv-home-destinations .adv-destination-card');
+  assert.equal(await destinations.count(),9);
+  for(const card of await destinations.all()){
+   const bounds=await card.boundingBox();assert(bounds&&bounds.height>=96,'destination card too small');
+  }
   for(const [name,heading] of [[/試練の塔.*攻略/,'試練の塔'],[/冒険の大地/,'冒険の大地'],[/精霊の森/,'精霊の森'],[/探偵ギルド/,'探偵ギルド'],[/修練場/,'修練場'],[/冒険者プロフィール/,'冒険者プロフィール'],[/装飾工房/,'装飾工房'],[/記憶の図書館/,'記憶の図書館']]){
    await p.getByRole('button',{name}).click();await p.getByRole('heading',{name:heading,exact:true}).waitFor();await check(heading);
    if(heading==='修練場'){assert(await p.getByRole('button',{name:/苦手特訓/}).isDisabled());assert(await p.getByRole('button',{name:/今日の復習/}).isDisabled())}

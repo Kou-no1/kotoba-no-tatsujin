@@ -35,6 +35,17 @@ try{
   }
   await page.goto(base+'#/games');
   await page.locator('.adv-hero img').waitFor();
+  const destinations=page.locator('.adv-home-destinations .adv-destination-card');
+  assert.equal(await destinations.count(),9);
+  assert.equal(await page.locator('.adv-home-destinations .adv-destination-group').count(),3);
+  for(const card of await destinations.all()){
+   await card.scrollIntoViewIfNeeded();
+   await card.locator('.adv-destination-image').waitFor({state:'visible'});
+   await card.locator('.adv-destination-image').evaluate(img=>img.decode());
+   assert(await card.locator('.adv-destination-image').evaluate(img=>img.naturalWidth>0&&img.alt===''));
+   assert(await card.locator('.adv-destination-purpose').isVisible());
+  }
+  assert.equal(await page.locator('.adv-home-resume').count(),0);
   assert.equal(await page.getByRole('button',{name:'BGM OFF',exact:true}).getAttribute('aria-pressed'),'false');
   await page.getByRole('button',{name:'BGM OFF',exact:true}).click();
   assert.equal(await page.locator('.adv-media-settings').getAttribute('data-music-track'),'home');
@@ -67,6 +78,8 @@ try{
   await answerCorrect(0);
   await page.locator('.adv-scene[data-pulse="hit"]').waitFor();
   await page.reload();
+  await page.locator('.adv-home-resume').getByText('試練の塔 1階',{exact:true}).waitFor();
+  assert.equal(await page.locator('.adv-home-resume progress').getAttribute('value'),'1');
   await page.getByRole('button',{name:'冒険をつづける'}).click();
   await page.locator('.adv-feedback').waitFor();
   assert.equal(await question.innerText(),prompt,'persisted question and answer');
