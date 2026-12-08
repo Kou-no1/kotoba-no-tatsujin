@@ -8,7 +8,7 @@ import {dueIds,wrongIds,mastered,ENDLESS_MAX_FLOOR} from '../engines/learning';
 import type {Learning,AdventureSession,DetectiveId} from '../engines/learning';
 import {downloadCurrentLearning,loadLearning,updateLearning} from '../storage/learningStore';
 import {Games} from '../features/games/Games';
-import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit,detectiveCase,detectiveCasesList,detectiveQuestions,endlessBest,endlessQuestions,frames,frameOwned,currentFrame,unlockFrame,equipFrame,adventurerTitle,pendingEvolution,acknowledgeEvolution,towerVictory,adventureProfile} from './core';
+import {adventure,highestFloor,adventurerLevel,xpThreshold,floorSpec,floorQuestions,trainingQuestions,missedReviewQuestions,startSession,answerSession,advanceSession,closeSession,score,cardRank,zones,sessionReward,worldRegions,worldStages,worldStage,worldCleared,worldQuestions,spirits,spiritProgress,spiritStages,equippedSpirit,equipSpirit,detectiveCase,detectiveCasesList,detectiveQuestions,endlessBest,endlessQuestions,frames,frameOwned,currentFrame,unlockFrame,equipFrame,adventurerTitle,pendingEvolution,acknowledgeEvolution,towerVictory,adventureProfile} from './core';
 import type {TrainingKind} from './core';
 import {adventureAccess} from './access';
 import {adventureArt,spiritArt,completeSpiritArt,optionalArt,worldArt,towerArtForFloor,endlessArt} from './art';
@@ -149,12 +149,14 @@ export function Adventure(){
   finally{pending.current=false;if(mounted.current)setBusy(false)}
  }
  function go(v:View){if(!pending.current){setNotice('');setView(v)}}
- async function begin(floor:number|null,kind:TrainingKind='mixed',finishedId?:string,stage?:number,caseId?:DetectiveId){
+ async function begin(floor:number|null,kind:TrainingKind='mixed',finishedId?:string,stage?:number,caseId?:DetectiveId,reviewMissed=false){
   const id=makeId(),startedAt=new Date().toISOString();
   if(await change(old=>{
    if(finishedId&&adventure(old).active?.id!==finishedId)throw Error('冒険の記録が更新されています。もう一度開いてね。');
+   const previous=adventure(old).active;
+   if(reviewMissed&&(!finishedId||!previous||previous.id!==finishedId))throw Error('復習する結果が見つかりません。');
    const base=finishedId?closeSession(old,finishedId):old;
-   const questions=caseId?detectiveQuestions(practiceBank,comics,caseId):stage!==undefined?worldQuestions(practiceBank,stage,Math.random,base):floor===null?trainingQuestions(practiceBank,base,kind):floor>100?endlessQuestions(practiceBank,base,floor):floorQuestions(practiceBank,floor,Math.random,base);
+   const questions=reviewMissed&&previous?missedReviewQuestions(practiceBank,previous):caseId?detectiveQuestions(practiceBank,comics,caseId):stage!==undefined?worldQuestions(practiceBank,stage,Math.random,base):floor===null?trainingQuestions(practiceBank,base,kind):floor>100?endlessQuestions(practiceBank,base,floor):floorQuestions(practiceBank,floor,Math.random,base);
    if(!questions.length)throw Error('今は対象のことばがありません。ほかの修練を選んでね。');
    return startSession(base,{id,kind:caseId?'detective':stage!==undefined?'world':floor===null?'training':floor>100?'endless':'tower',floor,stage,caseId,questions,answers:[],cursor:0,startedAt},adventureAccess.floorLimit,adventureAccess.worldLimit,adventureAccess.hasAccess('detective.full'),adventureAccess.hasAccess('tower.endless'));
   })){setPulse(null);setView('battle');window.scrollTo(0,0)}
@@ -195,6 +197,7 @@ export function Adventure(){
  const levelProgress=level===100?1:(save.xp-xpThreshold(level))/(xpThreshold(level+1)-xpThreshold(level));
  const card=selectedCard?byId.get(selectedCard):undefined;
  const reward=active?sessionReward(save,active):null;
+ const missedCount=active&&isResult?new Set(active.questions.filter((q,i)=>!isCorrect(q,active.answers[i])).map(q=>q.entryId)).size:0;
  const wrongCount=wrongIds(state).filter(id=>byId.has(id)).length,dueCount=dueIds(state).filter(id=>byId.has(id)).length;
  const evolution=pendingEvolution(state,practiceBank,fullSpirits),victory=active?towerVictory(save,active):null;
  const showEvolution=!!evolution&&(view==='home'||view==='spirits'||(view==='battle'&&isResult));
@@ -332,7 +335,7 @@ export function Adventure(){
    {current&&pass&&current.floor===adventureAccess.floorLimit&&!canEndless&&<p className="adv-hint">公開中の試練をすべてクリア！ 修練場やカード集めも楽しめるよ。</p>}
    <button className="adv-sub-button" disabled={busy} onClick={async()=>{if(await change(s=>closeSession(s,active.id)))go(resultView)}}>{current?'塔へ戻る':currentWorld?'冒険の大地へ戻る':currentCase?'探偵ギルドへ戻る':'修練場へ戻る'}</button>
    {!pass&&<button className="adv-sub-button" disabled={busy} onClick={async()=>{if(await change(s=>closeSession(s,active.id)))go('training')}}>苦手特訓へ</button>}
-   {active.answers.some((v,i)=>!isCorrect(active.questions[i],v))&&<div className="adv-paper"><h3>復習することば</h3>{active.questions.filter((q,i)=>!isCorrect(q,active.answers[i])).map(q=><p key={q.id}>{byId.get(q.entryId)?.word}：{q.explanation}</p>)}</div>}
+   {missedCount>0&&<div className="adv-paper"><h3>復習することば（{missedCount}語）</h3><p className="adv-hint">さっき間違えたことばを、別の問題で確かめよう。{missedCount>5?'一度に最大5語。残りは修練場でも練習できるよ。':''}</p><button className="adv-main-button" disabled={busy} onClick={()=>begin(null,'mixed',active.id,undefined,undefined,true)}>今回のまちがいを復習（{Math.min(5,missedCount)}問）</button>{active.questions.filter((q,i)=>!isCorrect(q,active.answers[i])).map(q=><p key={q.id}>{byId.get(q.entryId)?.word}：{q.explanation}</p>)}</div>}
   </>:<>
    <BattleScene session={active} spec={current} pulse={pulse}/>
    {pulse?.key===active.id+':'+active.cursor&&pulse.levelUp&&<p className="adv-level-flash" role="status">レベルアップ！ Lv.{pulse.level}</p>}

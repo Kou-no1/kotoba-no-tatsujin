@@ -64,6 +64,24 @@ export function trainingQuestions(bank:Bank,state:Learning,kind:TrainingKind,rng
  const scope=kind==='wrong'?wrongIds(state):kind==='due'?dueIds(state):undefined;
  return buildSession(bank,{category:'all',level:'all',mode:'mixed',count:5},scope,rng);
 }
+// Only completed sessions can seed this short, targeted review.
+export function missedReviewQuestions(bank:Bank,session:AdventureSession,rng:()=>number=Math.random):Question[]{
+ if(session.cursor!==session.questions.length||session.answers.length!==session.questions.length)return [];
+ const out:Question[]=[],seen=new Set<string>();
+ const entries=new Map(bank.entries.map(e=>[e.id,e])),cards=new Map(bank.cards.map(c=>[c.entryId,c]));
+ for(const [i,original] of session.questions.entries()){
+  if(out.length===5)break;
+  if(isCorrect(original,session.answers[i])||seen.has(original.entryId))continue;
+  const entry=entries.get(original.entryId),card=cards.get(original.entryId);
+  if(!entry||!card)continue;
+  const modes:QuizType[]=['word-meaning','meaning-word','reading',original.type];
+  for(const mode of [...new Set(modes)].filter(m=>m!==original.type).concat(original.type)){
+   const question=buildQuestion(bank,entry,card,mode,rng);
+   if(question){out.push(question);seen.add(original.entryId);break}
+  }
+ }
+ return out;
+}
 export function startSession(state:Learning,session:AdventureSession,limit:number,worldLimit=6,detectiveFull=false,endlessFull=false):Learning{
  const s=adventure(state);
  if(s.active)throw Error('先に進行中の冒険を終えてね。');

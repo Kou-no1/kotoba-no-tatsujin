@@ -226,6 +226,37 @@ try{
   assert.equal(await worldPage.locator('.adv-medal[data-earned="yes"]').filter({hasText:'最初のことば'}).count(),1);
   assert.deepEqual(worldErrors,[]);
   await worldContext.close();
+  // Clear a tower floor with one mistake and directly review just that word.
+  // The same hash does not reset the Adventure component's internal view.
+  await page.getByRole('button',{name:'冒険ホーム',exact:true}).click();
+  await page.locator('.adv-hero').getByRole('button',{name:'次の階へ挑戦',exact:true}).click();
+  await page.getByRole('heading',{name:'試練の塔 2階',exact:true}).waitFor();
+  let missedId;
+  for(let i=0;i<5;i++){
+   await page.getByText('第'+(i+1)+'問 / 5問',{exact:true}).waitFor();
+   const a=await readActive(),q=a.questions[i];assert.equal(q.mode,'choice');
+   if(i===0)missedId=q.entryId;
+   const idx=q.options.findIndex(o=>i===0?o.id!==q.answer:o.id===q.answer);
+   await page.locator('.adv-option').nth(idx).click();
+   await page.locator('.adv-feedback').waitFor();
+   await page.getByRole('button',{name:i===4?'結果を見る':'次の問題へ'}).click();
+  }
+  await page.getByRole('heading',{name:'クリア！',exact:true}).waitFor();
+  await page.getByRole('button',{name:'今回のまちがいを復習（1問）',exact:true}).click();
+  await page.getByRole('heading',{name:'ことばの修練',exact:true}).waitFor();
+  const targeted=await readActive();assert.equal(targeted.kind,'training');assert.equal(targeted.questions.length,1);assert.equal(targeted.questions[0].entryId,missedId);
+  await page.reload();
+  await page.getByRole('button',{name:'冒険をつづける'}).click();
+  await page.getByText('第1問 / 1問',{exact:true}).waitFor();
+  const resumed=await readActive();assert.equal(resumed.id,targeted.id);
+  assert.equal(resumed.questions[0].entryId,missedId);
+  await page.locator('.adv-option').nth(resumed.questions[0].options.findIndex(o=>o.id===resumed.questions[0].answer)).click();
+  await page.locator('.adv-feedback-good').waitFor();
+  await page.getByRole('button',{name:'結果を見る'}).click();
+  await page.getByRole('heading',{name:'修練おつかれさま！'}).waitFor();
+  assert.equal(await page.getByRole('button',{name:/今回のまちがいを復習/}).count(),0);
+  await page.getByRole('button',{name:'修練場へ戻る'}).click();
+  await page.getByRole('heading',{name:'修練場',exact:true}).waitFor();
   await page.goto(base+'#/quiz');
   await page.getByRole('button',{name:/すべてのことば/}).click();
   await page.getByRole('button',{name:/すべてのレベル/}).click();
